@@ -78,6 +78,7 @@
     "title": "Projects & Updates",
     "latest": "Latest",
     "details": "Details",
+    "caseStudy": "Read the case study",
     "askAi": "Ask AI about this",
     "askQuestion": "Tell me about \"{title}\".",
     "github": "GitHub",
@@ -272,6 +273,7 @@
       "github": "GitHub",
       "live": "Live demo",
       "details": "Open details",
+      "caseStudy": "Read the case study",
       "mainSite": "View on the main site"
     },
     "finale": {

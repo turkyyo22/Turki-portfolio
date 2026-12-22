@@ -3,8 +3,10 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 
+import CaseStudyLink from "@/components/projects/CaseStudyLink";
 import ProjectImage from "@/components/projects/ProjectImage";
 import ProjectLinks from "@/components/projects/ProjectLinks";
+import { hasCaseStudy } from "@/lib/caseStudies";
 import { lerpQuad, quadTransform, rectQuad } from "@/lib/explore/homography";
 import { format } from "@/lib/i18n";
 
@@ -229,6 +231,7 @@ export default function ExploreDetail({ lang, dict, cardDict, guideName, note, s
             {stop.description && <p className="mt-5 leading-relaxed text-white/85">{stop.description}</p>}
             {stop.content && <p className="mt-4 whitespace-pre-wrap leading-relaxed text-white/75">{stop.content}</p>}
             <div className="mt-7 flex flex-wrap items-center gap-2 border-t border-white/10 pt-5">
+              {hasCaseStudy(stop.slug) && <CaseStudyLink lang={lang} slug={stop.slug} label={cardDict.caseStudy} />}
               <ProjectLinks githubUrl={stop.githubUrl} liveUrl={stop.liveUrl} dict={cardDict} />
               {stop.slug && (
                 <Link

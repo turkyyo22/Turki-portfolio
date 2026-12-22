@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "title": "QuickCar: a case study | Turki Aloufi",
+    "description": "A car rental site in plain JavaScript and Firebase, with no framework: the booking journey, one price kept in four copies, and what a code review found."
+  },
+  "nav": {
+    "label": "Case study sections",
+    "back": "Projects",
+    "switchLanguage": "Switch to Arabic",
+    "sections": {
+      "journey": "Journey",
+      "try": "Try it",
+      "system": "System",
+      "price": "The price",
+      "inspection": "Inspection",
+      "role": "My role",
+      "next": "Road ahead"
+    }
+  },
+  "hero": {
+    "eyebrow": "Case study · University project",
+    "name": "QuickCar",
+    "title": "From picking a car to the invoice",
+    "lead": "A car rental site: sign up, browse 14 cars, and book with an invoice that includes VAT. We built it in plain JavaScript and Firebase, with no framework and no server of our own.",
+    "ask": "Ask my AI about it",
+    "askQuestion": "Tell me about the car rental web platform.",
+    "start": "Start the engine",
+    "stop": "Stop the engine",
+    "speed": "km/h",
+    "sceneAlt": "A car driving at night along a road, with a city skyline behind it",
+    "scroll": "Start the journey",
+    "facts": [
+      { "label": "Team", "value": "4 students" },
+      { "label": "My role", "value": "Most of it, front end and back end" },
+      { "label": "When", "value": "April 2025" },
+      { "label": "Size", "value": "8 pages, about 4,100 lines" }
+    ],
+    "stackLabel": "Built with"
+  },
+  "journey": {
+    "eyebrow": "The booking journey",
+    "title": "Four stops to a booking",
+    "lead": "Scroll down to drive the car. The pictures are the real site; the names and bookings in them are sample data.",
+    "stop": "Stop {n}",
+    "enlarge": "Enlarge the picture: {title}",
+    "close": "Close",
+    "stops": {
+      "signIn": {
+        "title": "Sign in",
+        "text": "Sign-up and login share one page. Once the account is created, the form switches to login with your email already filled in."
+      },
+      "browse": {
+        "title": "Pick a car",
+        "text": "Category and price work together. Here, luxury cars under 3,200 SAR leaves two of the four."
+      },
+      "receipt": {
+        "title": "Check the invoice",
+        "text": "The renter, the car, and the price before and after 15% VAT. The number of days can still change before confirming."
+      },
+      "rentals": {
+        "title": "Keep the booking",
+        "text": "Each booking gets a ten-digit number, and the page lists only the signed-in customer's own."
+      }
+    }
+  },
+  "try": {
+    "eyebrow": "Try it",
+    "title": "Book a car right now",
+    "lead": "A small version I rebuilt for this page, with the project's cars and prices. Press a car to flip its card, as on the site.",
+    "categoryLabel": "Category",
+    "categories": { "all": "All", "luxury": "Luxury", "eco": "Economy", "suv": "SUV", "offers": "Offers" },
+    "priceLabel": "Highest price per day",
+    "count": "{count} of {total} cars",
+    "empty": "No car at this price. Raise the limit a little.",
+    "currency": "SAR",
+    "perDay": "per day",
+    "was": "was {price}",
+    "openCar": "Details: {car}",
+    "closeCar": "Back",
+    "days": "Days",
+    "addDay": "Add a day",
+    "removeDay": "Remove a day",
+    "receiptTitle": "Booking invoice",
+    "receiptEmpty": "Pick a car to print its invoice",
+    "car": "Car",
+    "dailyPrice": "Price per day",
+    "beforeVat": "Before VAT",
+    "vat": "15% VAT",
+    "total": "Total",
+    "book": "Confirm booking",
+    "booked": "Booked",
+    "reference": "Booking number",
+    "again": "Book again",
+    "note": "This runs on this page only, and nothing is saved."
+  },
+  "cars": {
+    "CAMRY25": "Toyota Camry",
+    "SCLASS": "Mercedes S-Class",
+    "ACCENT": "Hyundai Accent",
+    "ARIZO": "Chery Arrizo 8",
+    "RIO": "Kia Rio",
+    "I760": "BMW i7",
+    "COROLLA": "Toyota Corolla",
+    "E200": "Mercedes E200",
+    "ELENTRA": "Hyundai Elantra",
+    "MAZDA6": "Mazda 6",
+    "RAV4": "Toyota RAV4",
+    "YUKON": "GMC Yukon",
+    "TUCSON": "Hyundai Tucson",
+    "G63": "Mercedes G63"
+  },
+  "system": {
+    "eyebrow": "Under the hood",
+    "title": "One door to Firebase",
+    "lead": "No page talks to Firebase directly. They all go through one file, which holds the settings, the sign-in state and the guard for protected pages. Pick a page to see what it reaches.",
+    "pagesLabel": "Pages",
+    "doorLabel": "The shared file",
+    "storesLabel": "Firebase services",
+    "pages": {
+      "signIn": "Sign in",
+      "confirm": "Checkout",
+      "rentals": "My rentals",
+      "account": "Account",
+      "contact": "Contact us"
+    },
+    "stores": {
+      "auth": "Sign-in",
+      "users": "Customers",
+      "cars": "Cars",
+      "rentals": "Rentals",
+      "contact": "Messages"
+    },
+    "catalogue": "One page stayed outside the door: the catalogue. Its cars and prices are written straight into the HTML, and that is where the story of the price begins.",
+    "trickTitle": "Try to trick the checkout",
+    "trickLead": "The catalogue sends you to checkout with a link that carries the car's code and the days. Change the link however you like.",
+    "trickLabel": "The checkout page's address",
+    "attempts": {
+      "normal": "A normal link",
+      "days": "999 days",
+      "price": "My own price",
+      "car": "A made-up car"
+    },
+    "checks": {
+      "carOk": "The code is known: {car}.",
+      "carUnknown": "There is no car with the code {car}. An error appears instead of the booking form.",
+      "carMissing": "There is no car in the link. The page asks you to go back and choose one.",
+      "daysOk": "The days are accepted: {days}.",
+      "daysReset": "The days are not valid, so the page went back to {days}.",
+      "daysRead": "The page read the days as {days}.",
+      "ignored": "The page ignored {names}. It reads only the car and the days from the link.",
+      "price": "The price came from the database, not from the link or the catalogue."
+    },
+    "trickTotal": "Total",
+    "trickNote": "This is the same logic as in the project's code. The prices here come from the catalogue, and this page does not connect to Firebase.",
+    "limitTitle": "The limits of this protection",
+    "limit": "The total is worked out in the browser and then saved. So Firestore's rules remain the real protection, and they need to check the price themselves.",
+    "decisionsTitle": "Three decisions I stand by",
+    "decisions": [
+      { "title": "One guard for four pages", "text": "A single sign-in listener sends visitors to the login page, instead of repeating the check on every page." },
+      { "title": "A booking is a snapshot", "text": "Each booking keeps the car's name and price as they were. If the price changes later, the old invoice stays correct." },
+      { "title": "Deleting an account deletes its data", "text": "The rentals and the profile go with the account, and nobody else's rentals are touched." }
+    ]
+  },
+  "price": {
+    "eyebrow": "The story of the price",
+    "title": "One price, four copies",
+    "lead": "We wrote each car's price three times in the HTML, and a fourth time in Firestore. Over time the copies drifted apart in {count} of the {total} cars.",
+    "pick": "Pick a car:",
+    "places": {
+      "front": { "title": "Front of the card", "text": "What the visitor sees first" },
+      "filter": { "title": "The number behind it", "text": "Used by the filter and the total" },
+      "back": { "title": "Back of the card", "text": "Written in the details" },
+      "store": { "title": "Firestore", "text": "The price that is charged" }
+    },
+    "unknown": "Not checked",
+    "different": "Different",
+    "effects": {
+      "RIO": "The front says 150. Turn the card over, and the total is 17 SAR.",
+      "TUCSON": "The front says 600. Turn the card over, and it says 650. Set the limit to 620, and the car disappears.",
+      "G63": "A sleeping bug: visitors never see it, because the total replaces it the moment the card turns. It is waiting for the next edit to the page."
+    },
+    "fix": "Make it one source",
+    "undo": "Bring back the four copies",
+    "fixed": "One price in the database, and everything else reads it. There is no second copy to disagree.",
+    "fixedNote": "This is the fix I suggest. It is not in the project yet.",
+    "lessonTitle": "What I learned",
+    "lesson": "This was not a typing mistake. When a fact has four copies, it is only a matter of time before they differ."
+  },
+  "inspection": {
+    "eyebrow": "The inspection",
+    "title": "Back to the workshop",
+    "lead": "In December 2026 we reviewed the code with the help of AI, and the site was run page by page. These are the main findings, and they are still in the current version.",
+    "point": "Finding {n}: {title}",
+    "levels": { "serious": "Important", "minor": "Minor" },
+    "effect": "What happens",
+    "repair": "The repair",
+    "items": {
+      "deletion": {
+        "part": "The engine",
+        "title": "Deleting an account in the wrong order",
+        "effect": "The rentals and the profile go first, then the account. If Firebase asks for a recent sign-in and refuses the last step, the data is gone and the account remains.",
+        "repair": "Confirm the password before deleting anything."
+      },
+      "folders": {
+        "part": "The tyres",
+        "title": "It only runs on Windows",
+        "effect": "We wrote the folder names in capitals, but the folders are lowercase. Windows does not mind. On a server that tells them apart, 7 of the 8 pages lose their styling.",
+        "repair": "Lowercase in every path. A fix of minutes."
+      },
+      "signals": {
+        "part": "The signals",
+        "title": "An error message in green",
+        "effect": "We passed true to the message function to mean \"error\", but it reads true as \"success\". So the account page's errors came out green.",
+        "repair": "Pass the kind of message by name, not true or false."
+      },
+      "phone": {
+        "part": "The windscreen",
+        "title": "The menu runs off a phone's screen",
+        "effect": "The content falls into one column, but the top menu is wider than a 390-pixel screen.",
+        "repair": "A menu that folds behind a button on small screens."
+      },
+      "identity": {
+        "part": "The boot",
+        "title": "Cargo we did not need",
+        "effect": "We stored the full national ID in the profile, then copied it into every booking.",
+        "repair": "Collect it only when it is needed, and keep it in one place."
+      }
+    }
+  },
+  "role": {
+    "eyebrow": "My role",
+    "title": "I worked on every part of it",
+    "lead": "We were four students, and I built most of the project: the pages, the connection to Firebase, and what lies between them.",
+    "gaugeLabel": "of the project",
+    "gaugeNote": "My own estimate of my share of the work.",
+    "gaugeAlt": "A gauge pointing between {from} and {to} percent",
+    "areas": {
+      "catalogue": { "title": "Browsing", "text": "The car cards, filtering by category and price, and the card flip." },
+      "invoice": { "title": "Booking and invoice", "text": "The checkout page, the VAT figures, and saving the booking." },
+      "accounts": { "title": "Accounts", "text": "Sign-up and login, the list of rentals, and deleting the account." },
+      "firebase": { "title": "Firebase", "text": "Sign-in, the database, and protecting the pages." }
+    }
+  },
+  "next": {
+    "eyebrow": "The road ahead",
+    "title": "If I drove it further",
+    "lead": "The order is deliberate: what blocks publishing first, then what protects the data, then new features.",
+    "steps": {
+      "folders": { "title": "One spelling for the folders", "text": "So the site runs on any server." },
+      "source": { "title": "A catalogue from Firestore", "text": "One template instead of 800 lines, and one price per car." },
+      "rules": { "title": "Rules that check the price", "text": "So the database decides, not the browser." },
+      "deletion": { "title": "Safe account deletion", "text": "Confirm who is asking before any data goes." },
+      "phone": { "title": "A menu that fits a phone", "text": "It folds away on small screens." },
+      "dates": { "title": "Pick-up and return dates", "text": "With a check that the car is free." }
+    },
+    "notBuiltTitle": "What we did not build",
+    "notBuilt": { "dates": "Booking dates and availability", "payment": "Online payment", "cancel": "Cancelling a booking", "admin": "An admin panel" },
+    "honest": "This is a university project, not an app ready for commercial use."
+  },
+  "end": {
+    "title": "A question about this project?",
+    "lead": "My assistant knows it. Pick a question, or write your own.",
+    "questions": [
+      "Tell me about the car rental platform",
+      "What technologies does the car rental platform use?",
+      "What is Turki's experience with Firebase?"
+    ],
+    "projects": "All projects",
+    "explore": "See it in the 3D city"
+  }
+}

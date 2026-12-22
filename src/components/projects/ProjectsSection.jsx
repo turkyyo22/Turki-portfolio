@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { ViewTransition, useState } from "react";
 import { motion } from "framer-motion";
 
 import Dialog from "@/components/Dialog";
 import SectionHeading from "@/components/SectionHeading";
+import { caseStudyTransition, hasCaseStudy } from "@/lib/caseStudies";
 import { localizePost } from "@/lib/content/normalize";
 import { format } from "@/lib/i18n";
 import AskAiButton from "./AskAiButton";
+import CaseStudyLink from "./CaseStudyLink";
 import ProjectImage from "./ProjectImage";
 import ProjectLinks from "./ProjectLinks";
 
@@ -60,15 +62,17 @@ function ProjectCard({ post, lang, dict, isLatest, index, onOpen }) {
       transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
       className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-glass backdrop-blur-md transition-colors duration-300 hover:border-cyan/40"
     >
-      <button
-        type="button"
-        onClick={onOpen}
-        aria-label={`${dict.enlarge}: ${title}`}
-        className="relative block aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-black/40"
-      >
-        <ProjectImage src={post.imageUrl} alt={title} sizes={CARD_IMAGE_SIZES} unavailableLabel={dict.imageUnavailable} />
-        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-      </button>
+      <CoverTransition slug={post.slug}>
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label={`${dict.enlarge}: ${title}`}
+          className="relative block aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-black/40"
+        >
+          <ProjectImage src={post.imageUrl} alt={title} sizes={CARD_IMAGE_SIZES} unavailableLabel={dict.imageUnavailable} />
+          <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        </button>
+      </CoverTransition>
 
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -98,6 +102,7 @@ function ProjectCard({ post, lang, dict, isLatest, index, onOpen }) {
         )}
 
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
+          {hasCaseStudy(post.slug) && <CaseStudyLink lang={lang} slug={post.slug} label={dict.caseStudy} />}
           <AskAiButton question={format(dict.askQuestion, { title })} label={dict.askAi} />
           {hasDetails && (
             <button
@@ -117,6 +122,16 @@ function ProjectCard({ post, lang, dict, isLatest, index, onOpen }) {
         </div>
       </div>
     </motion.article>
+  );
+}
+
+/** A project with a case study shares its cover with that page, so it grows into the page's hero. */
+function CoverTransition({ slug, children }) {
+  if (!hasCaseStudy(slug)) return children;
+  return (
+    <ViewTransition name={caseStudyTransition(slug)} share="case-morph" default="none">
+      {children}
+    </ViewTransition>
   );
 }
 
@@ -164,6 +179,7 @@ function ProjectDetails({ post, lang, dict, onClose }) {
           {content && <p className="mt-4 whitespace-pre-wrap leading-relaxed text-white/75">{content}</p>}
 
           <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-white/10 pt-6">
+            {hasCaseStudy(post.slug) && <CaseStudyLink lang={lang} slug={post.slug} label={dict.caseStudy} />}
             <AskAiButton question={format(dict.askQuestion, { title })} label={dict.askAi} onBeforeAsk={onClose} />
             <ProjectLinks githubUrl={post.githubUrl} liveUrl={post.liveUrl} dict={dict} />
           </div>
