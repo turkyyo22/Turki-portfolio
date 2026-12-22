@@ -12,7 +12,7 @@ export default function Loader({ label, tone = "dark", className = "" }) {
         <span className="loader-spin absolute inset-0 rounded-full border-[3px] border-transparent border-t-cyan border-r-cyan/60 shadow-[0_0_18px_rgb(var(--accent-cyan-rgb)/0.35)]" />
         <span className="loader-pulse h-2.5 w-2.5 rounded-full bg-cyan shadow-[0_0_10px_rgb(var(--accent-cyan-rgb)/0.9)]" />
       </span>
-      {label && <span className={`font-mono text-xs ${light ? "text-slate-500" : "text-white/60"}`}>{label}</span>}
+      {label && <span className={`font-label text-xs ${light ? "text-slate-500" : "text-white/60"}`}>{label}</span>}
     </div>
   );
 }

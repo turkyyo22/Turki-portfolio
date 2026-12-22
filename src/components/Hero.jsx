@@ -35,7 +35,7 @@ export default function Hero({ dict, lang, cvAvailable }) {
         transition={{ duration: 0.7, ease: "easeOut" }}
         className="space-y-6"
       >
-        <p className="text-cyan tracking-widest uppercase text-sm font-semibold drop-shadow-[0_0_8px_rgb(var(--accent-cyan-rgb)/0.8)]">
+        <p className="text-cyan tracking-widest rtl:tracking-normal uppercase text-sm font-semibold drop-shadow-[0_0_8px_rgb(var(--accent-cyan-rgb)/0.8)]">
           {dict.eyebrow}
         </p>
         <h1 className="text-6xl md:text-7xl font-bold text-white tracking-tight">
@@ -57,7 +57,7 @@ export default function Hero({ dict, lang, cvAvailable }) {
           {dict.facts.map((fact) => (
             <div key={fact.label} className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 sm:px-4">
               <dt className="text-[11px] sm:text-xs leading-snug text-muted">{fact.label}</dt>
-              <dd className="mt-1 font-mono text-base sm:text-lg font-bold text-white">
+              <dd className="mt-1 font-label text-base sm:text-lg font-bold text-white">
                 {/* Keeps "4.51 / 5" in reading order on the Arabic site. */}
                 <bdi dir="ltr">{fact.value}</bdi>
               </dd>
@@ -91,7 +91,7 @@ export default function Hero({ dict, lang, cvAvailable }) {
               <path d="M3 21V11h4v10H3zm6 0V4h6v17H9zm8 0v-8h4v8h-4z" />
             </svg>
             {dict.ctaExplore}
-            <span className="rounded-full bg-cyan px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wider text-[#050a15]">{dict.exploreBadge}</span>
+            <span className="rounded-full bg-cyan px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wider rtl:tracking-normal text-[#050a15]">{dict.exploreBadge}</span>
           </Link>
         </div>
         <button

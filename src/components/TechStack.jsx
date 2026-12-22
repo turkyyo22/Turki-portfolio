@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 
 import SectionHeading from "@/components/SectionHeading";
+import SkillIcon from "@/components/SkillIcon";
 
 export default function TechStack({ dict, lang, skills }) {
   return (
@@ -10,7 +11,7 @@ export default function TechStack({ dict, lang, skills }) {
       <SectionHeading id="tech-title" eyebrow={dict.eyebrow} title={dict.title} />
 
       {skills.length === 0 ? (
-        <p className="py-10 text-center font-mono text-white/60 border border-white/10 rounded-2xl bg-white/5">{dict.empty}</p>
+        <p className="py-10 text-center font-label text-white/60 border border-white/10 rounded-2xl bg-white/5">{dict.empty}</p>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {skills.map((category, index) => (
@@ -22,7 +23,7 @@ export default function TechStack({ dict, lang, skills }) {
               transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
               className="rounded-2xl border border-glass bg-glass p-6 backdrop-blur-md transition-colors hover:border-cyan/30 md:p-8"
             >
-              <h3 className="mb-6 flex items-center gap-3 font-mono uppercase tracking-widest text-cyan">
+              <h3 className="mb-6 flex items-center gap-3 font-label font-medium uppercase tracking-wider text-cyan rtl:tracking-normal">
                 <span className="h-2 w-2 rounded-full bg-cyan" aria-hidden="true" />
                 {(lang === "ar" ? category.arTitle : category.enTitle) || category.enTitle || category.arTitle}
               </h3>
@@ -30,8 +31,9 @@ export default function TechStack({ dict, lang, skills }) {
                 {category.items.map((skill) => (
                   <li
                     key={skill}
-                    className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white/85 transition-colors duration-300 hover:border-cyan/50 hover:bg-cyan/10 hover:text-cyan"
+                    className="group flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-sm font-medium text-white/85 transition-colors duration-300 hover:border-cyan/50 hover:bg-cyan/10 hover:text-cyan"
                   >
+                    <SkillIcon name={skill} className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
                     {skill}
                   </li>
                 ))}

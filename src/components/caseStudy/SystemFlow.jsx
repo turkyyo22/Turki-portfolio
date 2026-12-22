@@ -160,7 +160,7 @@ function Diagram({ shape, copy, isRtl, step }) {
                 <path d={ICONS[id]} />
               </svg>
               <span className="mt-1.5 text-sm font-bold leading-tight text-white">{copy.nodes[id].name}</span>
-              <span className="mt-0.5 font-mono text-[11px] text-muted">{copy.nodes[id].tech}</span>
+              <span className="mt-0.5 font-label text-[11px] text-muted">{copy.nodes[id].tech}</span>
             </motion.div>
           </div>
         );

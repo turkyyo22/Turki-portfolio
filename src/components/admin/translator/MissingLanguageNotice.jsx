@@ -1,10 +1,8 @@
 "use client";
 
-import { LANG_NAMES } from "@/lib/content/bilingual";
+import { format } from "@/lib/i18n";
+import { useAdminText } from "../AdminText";
 import TranslateButton from "./TranslateButton";
-
-const FIELD_LABELS = { title: "title", description: "description", content: "full content" };
-const listFields = (fields) => fields.map((field) => FIELD_LABELS[field] || field).join(", ");
 
 /**
  * Shown after a save attempt when a language is incomplete. It names what's
@@ -12,28 +10,30 @@ const listFields = (fields) => fields.map((field) => FIELD_LABELS[field] || fiel
  * `gaps` comes from bilingualGaps().
  */
 export default function MissingLanguageNotice({ gaps, busy, error, onTranslateAndSave }) {
+  const { lang: uiLang, t } = useAdminText();
   if (gaps.blank.length === 0 && gaps.missing.length === 0) return null;
+
+  const listFields = (fields) => fields.map((field) => t.translate.fields[field] || field).join(uiLang === "ar" ? "، " : ", ");
   const byLang = ["en", "ar"]
     .map((lang) => ({ lang, fields: gaps.missing.filter((gap) => gap.lang === lang).map((gap) => gap.field) }))
     .filter((entry) => entry.fields.length > 0);
 
   return (
-    <div role="alert" className="space-y-3 rounded-xl border border-amber-400/40 bg-amber-400/10 p-4 text-sm text-amber-100">
-      {gaps.blank.length > 0 && <p>Write the {listFields(gaps.blank)} first, in Arabic or English.</p>}
+    <div role="alert" className="space-y-2 rounded-md border border-tape/40 bg-tape/10 p-4 text-sm leading-6">
+      <p className="font-semibold">{t.translate.missingTitle}</p>
+      {gaps.blank.length > 0 && <p>{format(t.translate.blank, { fields: listFields(gaps.blank) })}</p>}
       {byLang.map(({ lang, fields }) => (
-        <p key={lang}>
-          The {LANG_NAMES[lang]} version is missing the {listFields(fields)}.
-        </p>
+        <p key={lang}>{format(t.translate.missing, { language: t.common.languages[lang], fields: listFields(fields) })}</p>
       ))}
       {gaps.blank.length === 0 && byLang.length > 0 && (
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 pt-1">
           <TranslateButton busy={busy} onClick={onTranslateAndSave}>
-            Translate missing and save
+            {t.translate.missingAction}
           </TranslateButton>
-          <span className="text-xs text-amber-100/70">or fill it in yourself in the other tab.</span>
+          <span className="text-xs">{t.translate.missingHint}</span>
         </div>
       )}
-      {error && <p className="text-xs text-red-300">{error}</p>}
+      {error && <p className="text-danger">{error}</p>}
     </div>
   );
 }

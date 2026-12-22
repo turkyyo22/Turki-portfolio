@@ -55,7 +55,7 @@ export default function AccentPicker({ dict }) {
           aria-label={dict.label}
           className="absolute end-0 top-full z-50 mt-3 rounded-xl border border-cyan/20 bg-[#050A15]/95 p-3 shadow-[0_0_24px_rgb(var(--accent-cyan-rgb)/0.18)] backdrop-blur-xl"
         >
-          <p className="mb-2.5 whitespace-nowrap text-[10px] font-mono uppercase tracking-widest text-white/60">{dict.label}</p>
+          <p className="mb-2.5 whitespace-nowrap font-label text-xs font-medium uppercase tracking-wider text-white/70 rtl:tracking-normal">{dict.label}</p>
           <div className="flex gap-2.5">
             {ACCENTS.map((option) => {
               const isCurrent = option.id === accent;

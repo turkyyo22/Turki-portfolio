@@ -64,7 +64,7 @@ export default function ChatPanel({ lang, dict, messages, isLoading, suggestions
         <div className="flex items-center gap-3">
           <CoreBot size={36} />
           <div>
-            <h2 className="text-sm font-bold tracking-widest text-white">{dict.name}</h2>
+            <h2 className="text-sm font-bold tracking-widest rtl:tracking-normal text-white">{dict.name}</h2>
             <p className="flex items-center gap-1.5 text-[11px] text-emerald-300">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
               {dict.status}

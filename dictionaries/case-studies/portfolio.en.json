@@ -10,6 +10,7 @@
     "sections": {
       "versions": "Versions",
       "base": "The base",
+      "views": "Dashboard",
       "prompts": "Prompts",
       "gates": "Gates",
       "review": "My reviews",
@@ -111,7 +112,7 @@
       "languages": {
         "title": "Two languages",
         "june": "Each language has its own address, and its text lives in separate files.",
-        "today": "The same structure now carries the city and three case studies."
+        "today": "The same structure now carries the city and four case studies."
       },
       "content": {
         "title": "Content in a database",
@@ -134,6 +135,73 @@
         "today": "Still my design. I asked for it back when an update removed it."
       }
     }
+  },
+  "views": {
+    "eyebrow": "Behind the site",
+    "title": "One site, two views",
+    "lead": "Visitors see the dark blue site. I see a dashboard with a look of its own. What I change there shows on the site as soon as I save, without touching the code. Try it: change something in the dashboard, and watch the site.",
+    "demo": {
+      "mine": "What I see",
+      "site": "What visitors see",
+      "pick": "Pick a part",
+      "partNames": {"progress":"Progress","skills":"Skills","questions":"Questions"},
+      "note": "This is only a demo. Nothing here is saved.",
+      "progress": "Project progress",
+      "progressHint": "At 100%, the project's name becomes a link.",
+      "menu": "Projects",
+      "project": "New project",
+      "open": "View project",
+      "skills": "Skills",
+      "skillPlaceholder": "Type a technology, like Docker",
+      "skillsHint": "Its logo appears on its own.",
+      "add": "Add",
+      "remove": "Remove {name}",
+      "full": "Six skills are enough for the demo. Remove one to add another.",
+      "added": "{name} is now on the site",
+      "removed": "{name} is no longer on the site",
+      "questions": "Order of the suggested questions",
+      "up": "Move up: {question}",
+      "moved": "“{question}” moved up on the site",
+      "assistant": "Ask my AI assistant",
+      "questionTexts": {
+        "roles": "What roles is he a fit for?",
+        "now": "What is he working on right now?",
+        "start": "When can he start?"
+      }
+    },
+    "partsTitle": "What I change without touching the code",
+    "parts": [
+      "Project cards",
+      "Projects menu",
+      "Skills",
+      "CV",
+      "Contact links",
+      "Suggested questions",
+      "The assistant's instructions",
+      "Buildings in the 3D city"
+    ],
+    "quote": {
+      "date": "23 December 2026",
+      "text": "The white screens are annoying. I want a calmer colour, like gray.",
+      "after": "The first redesign of the dashboard was white. After this note it became grey under a plum light, with the site's own network of dots in yellow."
+    },
+    "enlarge": "Enlarge the picture: {title}",
+    "close": "Close",
+    "shots": {
+      "overview": {
+        "title": "A map of the site",
+        "text": "The first page after signing in. I press any part of the site to edit it, and what is waiting for me is beside it."
+      },
+      "editor": {
+        "title": "I write in one language",
+        "text": "AI fills in the other one, and I see the card as visitors will see it before I save."
+      },
+      "assistant": {
+        "title": "I test the assistant first",
+        "text": "I edit its instructions and ask it like a visitor would, before publishing. The last 10 versions are kept, so I can go back."
+      }
+    },
+    "picturesNote": "The messages counted in these pictures are samples."
   },
   "prompts": {
     "eyebrow": "How I ask",

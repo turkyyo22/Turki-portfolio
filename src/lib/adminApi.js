@@ -2,43 +2,10 @@
 // Each request carries the signed-in admin's Firebase ID token.
 import { auth } from "@/lib/firebase";
 
-const UPLOAD_ERRORS = {
-  unsupported_type: "This image type isn't supported. Use JPG, PNG, WebP or GIF.",
-  image_too_large: "The image is still too large after compression (max 4 MB).",
-  upload_not_configured: "Image upload isn't configured on the server (IMGBB_API_KEY is missing).",
-  upload_failed: "The image host rejected the upload. Please try again.",
-  not_admin: "This account isn't allowed to upload images.",
-};
-
-const AI_ERRORS = {
-  rate_limited: "Too many AI requests in a short time. Wait a minute and try again.",
-  ai_busy: "Gemini's quota is used up right now. Try again in a minute.",
-  ai_unavailable: "The AI service isn't available right now. Try again shortly.",
-  ai_timeout: "The AI took too long to answer. Try again.",
-  ai_bad_output: "The AI's answer couldn't be used. Try again.",
-  translation_incomplete: "The translation came back incomplete. Try again.",
-  lines_incomplete: "The robot's lines came back incomplete. Try again.",
-  nothing_to_write: "Write the post's title and description first, so the robot knows what to say.",
-  too_long: "This text is too long to translate in one go.",
-  nothing_to_translate: "There's nothing to translate yet.",
-  body_too_large: "This text is too long to send in one go.",
-  ai_bad_plan: "The AI's suggestion didn't fit the prompt. Try again, or pick the section yourself.",
-  note_required: "Write something first.",
-  note_too_long: "The note is too long (max 2,000 characters).",
-  prompt_required: "The prompt is empty.",
-  prompt_too_long: "The prompt would be longer than 40,000 characters.",
-  unknown_section: "That section isn't in the prompt anymore. Pick it again.",
-  missing_token: "Your session expired. Sign in again.",
-  invalid_token: "Your session expired. Sign in again.",
-  not_admin: "This account isn't the site admin.",
-  admin_not_configured: "No admin email is configured on the server.",
-  network: "Can't reach the server. Check your connection and try again.",
-};
-
-/** A failed admin API call, with a readable message and a stable `code`. */
+/** A failed admin request. The dashboard shows its message for `code` (see "errors" in dictionaries/admin.*.json). */
 export class AdminApiError extends Error {
   constructor(code) {
-    super(AI_ERRORS[code] || `The request failed (${code}).`);
+    super(`Admin request failed (${code}).`);
     this.name = "AdminApiError";
     this.code = code;
   }
@@ -46,7 +13,7 @@ export class AdminApiError extends Error {
 
 export async function getAdminIdToken() {
   const user = auth.currentUser;
-  if (!user) throw new Error("You are signed out. Please sign in again.");
+  if (!user) throw new AdminApiError("missing_token");
   return user.getIdToken();
 }
 
@@ -117,14 +84,12 @@ export async function planPromptEdit({ mode, prompt, note, sectionId, action, si
   return body.plan;
 }
 
-/** Uploads a (pre-compressed) project image and returns its public URL. Throws a readable error. */
+/** Uploads a (pre-compressed) project image and returns its public URL. Throws an AdminApiError. */
 export async function uploadProjectImage(file) {
   const form = new FormData();
   form.append("image", file, file.name);
   const response = await postWithToken("/api/admin/upload-image", { body: form });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok || !body.url) {
-    throw new Error(UPLOAD_ERRORS[body.error] || `Image upload failed (${response.status}).`);
-  }
+  if (!response.ok || !body.url) throw new AdminApiError(body.error || "upload_failed");
   return body.url;
 }

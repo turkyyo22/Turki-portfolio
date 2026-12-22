@@ -57,7 +57,7 @@ export function ShotDialog({ open, onClose, shot, title, closeLabel }) {
             </svg>
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-auto bg-white">
+        <div className="min-h-0 flex-1 overflow-auto bg-[#0B1322]">
           <Image src={shot.src} alt={title} width={shot.width} height={shot.height} unoptimized className="mx-auto h-auto w-full" style={{ maxWidth: Math.min(shot.width, shot.height > shot.width ? 620 : 1400) }} />
         </div>
       </div>

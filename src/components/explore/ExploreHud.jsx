@@ -147,19 +147,22 @@ export default function ExploreHud({
         </nav>
 
         <div className="pointer-events-auto flex shrink-0 items-center gap-2">
-          <p className={`${chip} max-w-[38vw] truncate px-3 py-1.5 font-mono text-[11px] tracking-wide text-white/80 sm:max-w-[46vw] sm:text-xs`}>
+          <p className={`${chip} max-w-[38vw] truncate px-3 py-1.5 font-label text-[11px] tracking-wide rtl:tracking-normal text-white/80 sm:max-w-[46vw] sm:text-xs`}>
             <span className="text-cyan">{district}</span>
             {stop && (
-              <bdi dir="ltr" className="ms-2 text-white/50">
-                {stage.index + 1}/{total}
-              </bdi>
+              // The space is on the outside: inside, "start" would be the left in Arabic too.
+              <span className="ms-2 text-white/50">
+                <bdi dir="ltr">
+                  {stage.index + 1}/{total}
+                </bdi>
+              </span>
             )}
           </p>
           <Link
             href={`/${otherLang}/explore`}
             hrefLang={otherLang}
             lang={otherLang}
-            className={`${chip} px-3 py-1.5 font-mono text-[11px] text-cyan transition-colors hover:bg-cyan/15 sm:text-xs`}
+            className={`${chip} px-3 py-1.5 font-label text-[11px] text-cyan transition-colors hover:bg-cyan/15 sm:text-xs`}
           >
             {lang === "en" ? "عربي" : "English"}
           </Link>
@@ -180,7 +183,7 @@ export default function ExploreHud({
             <SpeakerIcon on={soundOn} />
           </button>
         )}
-        <div role="group" aria-label={controls.quality} title={controls.quality} className={`${chip} pointer-events-auto flex items-center p-1 font-mono text-[10px] uppercase tracking-wider`}>
+        <div role="group" aria-label={controls.quality} title={controls.quality} className={`${chip} pointer-events-auto flex items-center p-1 font-label text-[10px] uppercase tracking-wider rtl:tracking-normal`}>
           {["low", "high"].map((level) => (
             <button
               key={level}
@@ -240,7 +243,7 @@ export default function ExploreHud({
                 transition={{ duration: 0.18 }}
                 className="w-max max-w-[min(280px,calc(100vw-24px))] origin-bottom rounded-2xl border border-cyan/30 bg-[#050A15]/85 px-3.5 py-2.5 text-[13px] leading-snug text-white shadow-[0_0_18px_rgb(var(--accent-cyan-rgb)/0.18)] backdrop-blur-md"
               >
-                <span className="mb-0.5 block font-mono text-[10px] uppercase tracking-widest text-cyan">{dict.guide.name}</span>
+                <span className="mb-0.5 block font-label text-[11px] font-medium uppercase tracking-wider text-cyan rtl:text-xs rtl:tracking-normal">{dict.guide.name}</span>
                 {line.text}
               </motion.p>
             )}
@@ -257,7 +260,7 @@ export default function ExploreHud({
               {...fade}
               className={`${panel} pointer-events-auto fixed inset-x-3 bottom-3 z-20 p-4 sm:bottom-6 sm:w-[400px] sm:p-5 ${stop.side > 0 ? "sm:left-6 sm:right-auto" : "sm:left-auto sm:right-6"}`}
             >
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-widest text-cyan">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-label text-[11px] font-medium uppercase tracking-wider text-cyan rtl:text-xs rtl:tracking-normal">
                 <span>{format(dict.card.stop, { number: stage.index + 1, total })}</span>
                 {stop.date && (
                   <>
@@ -324,7 +327,7 @@ export default function ExploreHud({
       <AnimatePresence>
         {stage.kind === "finale" && (
           <motion.section key="finale" {...fade} className={`${panel} pointer-events-auto fixed inset-x-3 bottom-3 z-20 mx-auto max-w-xl p-5 text-center sm:bottom-8 sm:p-6`}>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-cyan">{dict.finale.eyebrow}</p>
+            <p className="font-label text-[11px] font-medium uppercase tracking-wider text-cyan rtl:text-xs rtl:tracking-normal">{dict.finale.eyebrow}</p>
             <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">{dict.finale.title}</h2>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">{dict.finale.text}</p>
             {tour.upcoming.length > 0 && (
@@ -332,7 +335,7 @@ export default function ExploreHud({
                 {tour.upcoming.map((item) => (
                   <li key={item.id} className="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs text-amber-200">
                     {item.name}{" "}
-                    <bdi dir="ltr" className="font-mono text-amber-300">
+                    <bdi dir="ltr" className="font-label text-amber-300">
                       {item.progress}%
                     </bdi>
                   </li>

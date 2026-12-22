@@ -1,0 +1,537 @@
+{
+  "common": {
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "close": "Close",
+    "edit": "Edit",
+    "delete": "Delete",
+    "undo": "Undo",
+    "optional": "optional",
+    "discard": "Discard changes",
+    "reload": "Load again",
+    "loading": "Loading…",
+    "languages": {
+      "en": "English",
+      "ar": "Arabic"
+    },
+    "loadFailed": "This part didn't load. Check your connection, then load it again."
+  },
+  "shell": {
+    "brand": "Backstage",
+    "tagline": "Turki Aloufi's site",
+    "skip": "Skip to the content",
+    "nav": "Sections",
+    "groups": {
+      "site": "On the site",
+      "assistant": "The assistant"
+    },
+    "sections": {
+      "overview": "Overview",
+      "inbox": "Inbox",
+      "logs": "System logs",
+      "projects": "Projects menu",
+      "skills": "Tech stack",
+      "cv": "CV",
+      "links": "Contact links",
+      "prompt": "Prompt",
+      "questions": "Questions"
+    },
+    "viewSite": "View the site",
+    "otherLanguage": "العربية",
+    "otherLanguageLabel": "Switch to Arabic",
+    "signOut": "Sign out",
+    "menu": "Menu",
+    "unsaved": "has unsaved changes",
+    "unread": "{count} unread",
+    "leaveTitle": "You have unsaved changes",
+    "leaveText": "Unsaved changes in these parts will be lost: {sections}.",
+    "leaveAction": "Leave without saving"
+  },
+  "login": {
+    "title": "Backstage",
+    "text": "This is where the site is edited. Only its owner has the key.",
+    "key": "Access key",
+    "submit": "Sign in",
+    "checking": "Checking…",
+    "wrong": "That key isn't right. Try again.",
+    "home": "Back to the site",
+    "stage": "What visitors see",
+    "robot": {
+      "idle": "Who's there?",
+      "typing": "I'm not looking.",
+      "wrong": "Hmm, not that one.",
+      "open": "Welcome back."
+    }
+  },
+  "overview": {
+    "title": "Overview",
+    "lead": "This is your site right now. Pick any part of it to edit it.",
+    "map": "Map of the home page",
+    "edit": "Edit",
+    "assistantLive": "The assistant is live",
+    "version": "Version {version}",
+    "builtIn": "Built-in version",
+    "noLogs": "No logs yet",
+    "noProjects": "The menu is empty",
+    "noSkills": "No categories yet",
+    "noCv": "No CV published",
+    "noLinks": "No links yet",
+    "messages": "Messages: {count}",
+    "moreLogs": "+{count} more",
+    "waiting": "Waiting for you",
+    "notLoaded": "Didn't load",
+    "failed": "Some parts didn't load, so this list may be incomplete.",
+    "clear": "Nothing is waiting. The site shows your latest changes.",
+    "tasks": {
+      "unread": "Unread messages: {count}",
+      "language": "“{title}” is missing its {language} text",
+      "prompt": "The prompt has changes you haven't published",
+      "questions": "The questions have unsaved changes",
+      "links": "The contact links have unsaved changes",
+      "log": "A log is open with unsaved changes",
+      "cv": "There is no CV on the site"
+    },
+    "live": "Live now",
+    "facts": {
+      "prompt": "Assistant prompt",
+      "questions": "Suggested questions",
+      "cv": "CV",
+      "latest": "Newest log"
+    },
+    "questionsYours": "Your list, {count} questions",
+    "questionsBuiltIn": "Built-in list, {count} questions"
+  },
+  "inbox": {
+    "title": "Inbox",
+    "lead": "Messages sent from the contact form.",
+    "list": "Messages",
+    "empty": "No messages yet. New ones from the contact form will appear here.",
+    "markRead": "Mark as read",
+    "reply": "Reply by email",
+    "unread": "Unread",
+    "back": "All messages",
+    "pick": "Pick a message to read it."
+  },
+  "logs": {
+    "title": "System logs",
+    "lead": "The project cards on the home page, newest first. The assistant and the 3D city use them too.",
+    "add": "New log",
+    "empty": "No logs yet. Add the first one and it appears on the home page.",
+    "noTag": "no tag",
+    "noImage": "No picture",
+    "complete": "Both languages",
+    "missing": "Missing {language}",
+    "confirmDelete": "Delete “{title}”?",
+    "confirmDeleteText": "It disappears from the site, the assistant and the 3D city. This can't be undone.",
+    "deleted": "Log deleted.",
+    "deleteFailed": "The log wasn't deleted. Try again."
+  },
+  "logEditor": {
+    "newTitle": "New log",
+    "editTitle": "Edit log",
+    "back": "All logs",
+    "save": "Save log",
+    "add": "Publish log",
+    "saved": "Log updated. The site shows it now.",
+    "added": "Log added. The site shows it now.",
+    "discardTitle": "Leave without saving?",
+    "discardText": "Your changes here will be lost.",
+    "discardAction": "Leave without saving",
+    "preview": "What visitors see",
+    "previewEmptyTitle": "The title goes here",
+    "previewEmptyText": "The short description goes here.",
+    "text": {
+      "title": "Text",
+      "hint": "Write one language, then let the AI fill in the other."
+    },
+    "picture": {
+      "title": "Picture",
+      "hint": "It is made smaller (1920 px at most, WebP) before it is uploaded.",
+      "choose": "Choose a picture",
+      "replace": "Replace the picture",
+      "current": "The current picture stays until you choose a new one.",
+      "size": "{name}, {size} KB"
+    },
+    "details": {
+      "title": "Details",
+      "date": "Date",
+      "slug": "Unique tag",
+      "slugHint": "It identifies the log in links. Use “coop” for the co-op log so the Co-op link finds it. A finished project links here when it uses the same tag.",
+      "tags": "Technologies",
+      "tagsHint": "Separate them with commas.",
+      "github": "GitHub link",
+      "live": "Live demo link",
+      "expand": "Has a details window",
+      "expandHint": "Adds the full text, opened from the card."
+    },
+    "errors": {
+      "slug": "The unique tag can only have lowercase letters, numbers and hyphens, like coop or munset.",
+      "slugTaken": "Another log already uses this unique tag.",
+      "github": "The GitHub link must be a full address that starts with https://",
+      "live": "The live demo link must be a full address that starts with https://"
+    }
+  },
+  "city": {
+    "title": "3D city",
+    "hint": "Where this log's building stands in Explore mode, how it looks, and what the guide robot says there. All of it is optional.",
+    "place": "Place",
+    "placeAuto": "Automatic (older projects first, newer after the milestones)",
+    "pinned": "pinned: {title}",
+    "building": "Building",
+    "size": "Size",
+    "placeDefault": "The place's own",
+    "neon": "Neon colour",
+    "neonAuto": "Automatic",
+    "neonReset": "Use the automatic colour",
+    "standsAt": "Stands at {place}.",
+    "standsByDate": "Stands at {place} (chosen by date).",
+    "landmark": "Stands at {place} (a landmark; it always stands there).",
+    "full": "No free place left: the city holds up to 10 posts, so this one isn't shown.",
+    "lines": "Robot lines",
+    "linesHint": "Empty lines are fine: the robot then uses its general ones.",
+    "write": "Write with AI",
+    "rewrite": "Rewrite with AI",
+    "writing": "Writing…",
+    "drafted": "The AI wrote these from the log. Read each line, change what you like, then save the log.",
+    "replaceTitle": "Replace the robot's lines?",
+    "replaceText": "The AI will write new ones over the lines you have.",
+    "replaceAction": "Replace the lines",
+    "kinds": {
+      "arrival": {
+        "title": "Arriving",
+        "hint": "said when the visitor reaches the building"
+      },
+      "fact": {
+        "title": "Facts",
+        "hint": "said when the visitor stays a while"
+      },
+      "detail": {
+        "title": "Details",
+        "hint": "shown at the top of the project's details"
+      }
+    },
+    "tagline": "Tagline",
+    "taglineHint": "said when the building is clicked from afar",
+    "districts": {
+      "start": "City Gate",
+      "old": "Old Town",
+      "mid": "Midtown",
+      "centre": "City Centre",
+      "new": "New District",
+      "frontier": "The Frontier"
+    },
+    "placeLabel": "{id} · {district}, {where} · {type}",
+    "mainStreet": "main street ({side})",
+    "sideStreet": "{kind} off the {crossing} crossing ({side})",
+    "square": "square",
+    "court": "court",
+    "right": "right",
+    "left": "left",
+    "crossings": {
+      "j1": "1st",
+      "j2": "2nd",
+      "j3": "3rd"
+    },
+    "landmarks": {
+      "graduation": "the Academy on Graduation Square",
+      "coop": "the Bank tower on Co-op Square"
+    },
+    "types": {
+      "workshop": "workshop",
+      "studio": "studio",
+      "lab": "lab",
+      "tower": "tower"
+    },
+    "sizes": {
+      "small": "small",
+      "medium": "medium",
+      "large": "large"
+    }
+  },
+  "projects": {
+    "title": "Projects menu",
+    "lead": "The list that opens from “Projects” in the site's top bar.",
+    "add": "New project",
+    "empty": "The menu is empty. Add a project to show it in the top bar.",
+    "newTitle": "New project",
+    "editTitle": "Edit project",
+    "name": "Project name",
+    "namePlaceholders": {
+      "en": "English name",
+      "ar": "الاسم بالعربية"
+    },
+    "progress": "Progress",
+    "slug": "Log tag",
+    "slugPlaceholder": "The log's own tag, like munset",
+    "slugHint": "The name becomes a link when progress is 100% and a log with this tag exists.",
+    "linked": "Links to its log",
+    "notLinked": "No link yet",
+    "save": "Save project",
+    "saved": "Project saved.",
+    "confirmDelete": "Delete “{name}”?",
+    "confirmDeleteText": "It leaves the menu in the site's top bar. This can't be undone.",
+    "deleted": "Project deleted.",
+    "deleteFailed": "The project wasn't deleted. {reason}",
+    "errors": {
+      "slug": "The log tag can only have lowercase letters, numbers and hyphens, or stay empty.",
+      "slugTaken": "Another project already uses this log tag."
+    }
+  },
+  "skills": {
+    "title": "Tech stack",
+    "lead": "The skill groups on the home page, in this order.",
+    "add": "New category",
+    "empty": "No categories yet. Add one to fill the Tech Stack section.",
+    "newTitle": "New category",
+    "editTitle": "Edit category",
+    "order": "Position",
+    "orderHint": "1 comes first.",
+    "name": "Category title",
+    "namePlaceholders": {
+      "en": "English title",
+      "ar": "العنوان بالعربية"
+    },
+    "items": "Skills",
+    "itemsHint": "Separate them with commas. Each one gets its logo on its own.",
+    "save": "Save category",
+    "saved": "Category saved.",
+    "count": "Skills: {count}",
+    "confirmDelete": "Delete “{name}”?",
+    "confirmDeleteText": "The category and its skills leave the site. This can't be undone.",
+    "deleted": "Category deleted.",
+    "deleteFailed": "The category wasn't deleted. Try again."
+  },
+  "cv": {
+    "title": "CV",
+    "lead": "The PDF visitors view and download. The assistant can read it too.",
+    "live": "On the site",
+    "none": "No CV is published yet.",
+    "updated": "Published {date}",
+    "drop": "Drop a PDF here, or choose one",
+    "limit": "PDF, up to 700 KB",
+    "selected": "Ready to publish",
+    "publish": "Publish CV",
+    "replace": "Replace CV",
+    "publishing": "Publishing…",
+    "saved": "The CV is published. Visitors get this file now.",
+    "errors": {
+      "type": "That isn't a PDF. Choose a PDF file.",
+      "size": "This PDF is over 700 KB. Make it smaller, then try again.",
+      "failed": "The CV wasn't published. Try again."
+    }
+  },
+  "links": {
+    "title": "Contact links",
+    "lead": "The buttons beside the contact form. Leave one empty to hide it.",
+    "github": "GitHub link",
+    "linkedin": "LinkedIn link",
+    "phone": "Phone number",
+    "email": "Email address",
+    "save": "Save links",
+    "saved": "Links updated."
+  },
+  "prompt": {
+    "title": "Assistant prompt",
+    "lead": "Who T.A Core is, what it knows about you, and how it answers. Published changes reach visitors within seconds.",
+    "live": "Live, version {version}",
+    "liveSince": "since {date}",
+    "liveDefault": "Live, built-in version",
+    "dirty": "Unpublished changes",
+    "loadFailed": "Couldn't load the saved prompt. You're seeing the built-in one. Publishing still works if Firestore allows it.",
+    "tabs": {
+      "label": "Prompt views",
+      "edit": "Prompt",
+      "history": "Versions",
+      "rules": "Safety rules"
+    },
+    "field": "Assistant prompt",
+    "count": "{count} of {max} characters",
+    "useProjects": "Add my logs automatically",
+    "useProjectsHint": "The assistant always knows the newest projects.",
+    "useCv": "Let it read my CV",
+    "useCvHint": "The PDF you published in the CV section.",
+    "publish": "Publish",
+    "publishing": "Publishing…",
+    "reset": "Load the built-in prompt",
+    "published": "Version {version} is live. Visitors get it on their next message.",
+    "publishedSoon": "Version {version} is saved. It reaches visitors within a minute.",
+    "applied": "Updated “{label}”. The change is highlighted. Test it, then publish.",
+    "appliedNew": "Added the section “{label}”. It is highlighted. Test it, then publish.",
+    "undone": "Change undone.",
+    "loaded": "Version {version} is in the editor. Test it, then publish.",
+    "loadedDefault": "The built-in prompt is in the editor. Test it, then publish.",
+    "replaceTitle": "Replace your unpublished changes?",
+    "replaceText": "The text in the editor will be replaced.",
+    "replaceAction": "Replace the text",
+    "rulesText": "The code adds these rules after your prompt on every request, so nothing written here can remove them. Your logs and CV go between the prompt and these rules.",
+    "historyText": "The last {max} published versions. Load one into the editor to bring it back.",
+    "historyEmpty": "You haven't published a version yet.",
+    "historyEntry": "Version {version}",
+    "historyMeta": "{count} characters, by {author}",
+    "historyLoad": "Load into the editor",
+    "current": "Live"
+  },
+  "assist": {
+    "add": "Add info",
+    "edit": "Edit a section",
+    "hint": "The AI suggests, you approve. Nothing goes live until you publish.",
+    "addTitle": "What should T.A Core know or do?",
+    "addHint": "Write it in Arabic or English. The AI finds the right section and matches its style.",
+    "addPlaceholder": "Example: I earned the AWS Cloud Practitioner certificate.",
+    "find": "Find the right place",
+    "section": "Section",
+    "modes": {
+      "label": "How to edit",
+      "change": "Describe a change",
+      "direct": "Edit directly"
+    },
+    "currentText": "Current text of this section",
+    "emptySection": "(empty)",
+    "change": "The change or the new text",
+    "changePlaceholder": "Example: Answers must be two lines at most.",
+    "polish": "Polish with AI",
+    "polishHint": "Matches the style and avoids duplicates and contradictions.",
+    "addTo": "Add to it",
+    "replaceIt": "Replace it",
+    "directLabel": "Text of {label}",
+    "previewDirect": "Preview changes",
+    "thinking": "Thinking…",
+    "suggestion": "Suggested change",
+    "covered": "Already covered",
+    "coveredIn": "Already covered in “{label}”",
+    "newSection": "New section “{label}”",
+    "willChange": "Will change “{label}”",
+    "willAdd": "Will be added to “{label}”",
+    "apply": "Apply to the draft",
+    "editText": "Edit the text",
+    "editLabel": "Edit the new text",
+    "moveTo": "Put it in another section…",
+    "addAnyway": "Add it anyway to…",
+    "errors": {
+      "notApplied": "This change couldn't be applied to the prompt. Try again.",
+      "noChange": "That doesn't change anything in this section yet.",
+      "stale": "The prompt changed while you were reviewing. Run it again so nothing is overwritten."
+    }
+  },
+  "test": {
+    "title": "Test the draft",
+    "hint": "It answers from the text in the editor. Visitors aren't affected.",
+    "site": "Visitor's language",
+    "clear": "Clear",
+    "empty": "Ask what a visitor might ask, in English or Arabic.",
+    "field": "Test question",
+    "placeholder": "Ask a test question…",
+    "send": "Send"
+  },
+  "questions": {
+    "title": "Suggested questions",
+    "lead": "Questions visitors can press to ask the assistant.",
+    "liveYours": "Live, your list",
+    "liveDefault": "Live, built-in list",
+    "dirty": "Unsaved changes",
+    "loadFailed": "Couldn't load your saved questions. You're seeing the built-in ones. Saving still works if Firestore allows it.",
+    "tabs": "Question list",
+    "lists": {
+      "card": {
+        "name": "AI card",
+        "hint": "The card at the top of the home page shows three at a time. “More questions” shows the next three."
+      },
+      "chat": {
+        "name": "Chat",
+        "hint": "The chat shows three of these at random, and new ones after each answer."
+      }
+    },
+    "limit": "Up to {max} questions, {chars} characters each.",
+    "add": "New question",
+    "empty": "This list is empty, so the site uses the built-in questions.",
+    "placeholders": {
+      "en": "The question in English",
+      "ar": "السؤال بالعربية"
+    },
+    "number": "Question {number}",
+    "up": "Move up",
+    "down": "Move down",
+    "translateMissing": "Translate missing",
+    "save": "Save questions",
+    "reset": "Load the built-in questions",
+    "resetTitle": "Replace your unsaved changes?",
+    "resetText": "The built-in questions will take the place of the ones in the editor.",
+    "resetAction": "Replace the questions",
+    "resetDone": "The built-in questions are in the editor. Save to use them.",
+    "saved": "Questions saved. The site shows them now.",
+    "savedSoon": "Questions saved. The site shows them within 5 minutes.",
+    "oneLanguage": "Question {number} in “{list}” has only one language. Translate it, or write the other one.",
+    "preview": "What visitors see"
+  },
+  "translate": {
+    "action": "Translate",
+    "busy": "Translating…",
+    "from": "Translate from {language}",
+    "to": "Translate to {language}",
+    "again": "Translate to {language} again",
+    "tag": "AI",
+    "check": "The AI translated this. Check it, and edit it if needed.",
+    "replaceTitle": "Translate again?",
+    "replaceText": "The {to} text will be replaced with a new translation of the {from} text.",
+    "replaceAction": "Translate again",
+    "missingTitle": "One language isn't finished",
+    "blank": "Write the {fields} first, in Arabic or English.",
+    "missing": "The {language} text is missing the {fields}.",
+    "missingAction": "Translate and save",
+    "missingHint": "or write it yourself above.",
+    "fields": {
+      "title": "title",
+      "description": "short description",
+      "content": "full text"
+    },
+    "placeholders": {
+      "title": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "description": {
+        "en": "Short description, shown on the card",
+        "ar": "وصف مختصر يظهر على البطاقة"
+      },
+      "content": {
+        "en": "Full text, shown in the details window",
+        "ar": "النص الكامل الذي يظهر في نافذة التفاصيل"
+      }
+    }
+  },
+  "errors": {
+    "default": "Something went wrong. Try again.",
+    "permission-denied": "Firebase blocked this. Allow signed-in writes to /settings/{document} in your Firestore rules.",
+    "unsupported_type": "This kind of picture isn't supported. Use JPG, PNG, WebP or GIF.",
+    "image_too_large": "The picture is still over 4 MB after it was made smaller. Choose a smaller one.",
+    "upload_not_configured": "Picture upload isn't set up on the server (IMGBB_API_KEY is missing).",
+    "upload_failed": "The picture host rejected the upload. Try again.",
+    "rate_limited": "Too many AI requests in a short time. Wait a minute, then try again.",
+    "ai_busy": "Gemini's quota is used up for now. Try again in a minute.",
+    "ai_unavailable": "The AI service isn't available right now. Try again soon.",
+    "ai_timeout": "The AI took too long to answer. Try again.",
+    "ai_bad_output": "The AI's answer couldn't be used. Try again.",
+    "translation_incomplete": "The translation came back incomplete. Try again.",
+    "lines_incomplete": "The robot's lines came back incomplete. Try again.",
+    "nothing_to_write": "Write the log's title and description first, so the robot knows what to say.",
+    "too_long": "This text is too long to translate in one go.",
+    "nothing_to_translate": "There's nothing to translate yet.",
+    "body_too_large": "This text is too long to send in one go.",
+    "ai_bad_plan": "The AI's suggestion didn't fit the prompt. Try again, or pick the section yourself.",
+    "note_required": "Write something first.",
+    "note_too_long": "The note is too long (2,000 characters at most).",
+    "prompt_required": "The prompt is empty.",
+    "prompt_too_long": "The prompt would be over 40,000 characters.",
+    "draft_prompt_required": "The prompt is empty.",
+    "draft_prompt_too_long": "The prompt is too long.",
+    "unknown_section": "That section isn't in the prompt anymore. Pick it again.",
+    "missing_token": "Your session ended. Sign in again.",
+    "invalid_token": "Your session ended. Sign in again.",
+    "not_admin": "This account isn't the site's admin.",
+    "admin_not_configured": "No admin email is set up on the server.",
+    "interrupted": "The answer was cut off.",
+    "empty_response": "The model returned an empty answer.",
+    "network": "Can't reach the server. Check your connection, then try again."
+  }
+}

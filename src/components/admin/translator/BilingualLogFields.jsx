@@ -2,56 +2,62 @@
 
 import { useState } from "react";
 
-import { LANG_NAMES, OTHER_LANG } from "@/lib/content/bilingual";
+import { OTHER_LANG } from "@/lib/content/bilingual";
+import { directionOf, format } from "@/lib/i18n";
+import { useAdminText } from "../AdminText";
+import { useFeedback } from "../ui/Feedback";
+import { inputClass } from "../ui/Field";
+import { Note } from "../ui/Page";
+import Tape from "../ui/Tape";
 import TranslateButton from "./TranslateButton";
 import { useTranslator } from "./useTranslator";
 
-const TABS = ["ar", "en"];
-const PLACEHOLDERS = {
-  title: { en: "Title", ar: "العنوان" },
-  description: { en: "Short description", ar: "وصف مختصر" },
-  content: { en: "Full content (Markdown supported)", ar: "المحتوى الكامل (يدعم Markdown)" },
-};
+const BOX_HEIGHTS = { description: "min-h-24", content: "min-h-48" };
 
 const hasText = (value) => typeof value === "string" && value.trim() !== "";
 
 /**
- * The Arabic and English text of a log, one tab per language, with the AI
- * translator: write one language, then fill the other with one click. The
- * translation stays editable and is marked until you change it.
+ * The English and Arabic text of a log, side by side, with the AI translator:
+ * write one language, then fill the other with one click. A translation stays
+ * editable and is marked until you change it.
  *
  * `value` is { ar: {...}, en: {...} }; `onChange(lang, patch)` merges `patch`
  * into that language. `missing` ([{ field, lang }]) outlines fields to fill.
  */
 export default function BilingualLogFields({ value, onChange, fields, missing = [] }) {
-  const [tab, setTab] = useState("ar");
+  const { lang: uiLang, t } = useAdminText();
+  const { confirm } = useFeedback();
   const [aiFields, setAiFields] = useState([]); // ["en.title", ...]
   const [undo, setUndo] = useState(null); // { lang, previous: { field: text } }
   const { translate, busy, error, clearError } = useTranslator();
 
-  const other = OTHER_LANG[tab];
+  const languages = [uiLang, OTHER_LANG[uiLang]];
+  const nameOf = (lang) => t.common.languages[lang];
   const filled = (lang, field) => hasText(value[lang]?.[field]);
-  const toOther = fields.filter((field) => filled(tab, field) && !filled(other, field));
-  const fromOther = fields.filter((field) => filled(other, field) && !filled(tab, field));
-  const canRetranslate = toOther.length === 0 && fields.some((field) => filled(tab, field));
+  const emptyIn = (lang) => fields.filter((field) => filled(OTHER_LANG[lang], field) && !filled(lang, field));
   const isAi = (lang, field) => aiFields.includes(`${lang}.${field}`);
   const isMissing = (lang, field) => missing.some((gap) => gap.lang === lang && gap.field === field) && !filled(lang, field);
+  const somethingToFill = languages.some((lang) => emptyIn(lang).length > 0);
+  const isComplete = fields.some((field) => filled("en", field) && filled("ar", field));
 
-  const run = async (from, to, list, { overwrite = false } = {}) => {
-    if (overwrite && !window.confirm(`Replace the ${LANG_NAMES[to]} text with a new translation of the ${LANG_NAMES[from]}?`)) return;
+  const run = async (to, list, { overwrite = false } = {}) => {
+    const from = OTHER_LANG[to];
+    if (overwrite) {
+      const text = format(t.translate.replaceText, { from: nameOf(from), to: nameOf(to) });
+      if (!(await confirm({ title: t.translate.replaceTitle, text, action: t.translate.replaceAction }))) return;
+    }
     const source = Object.fromEntries(list.map((field) => [field, value[from][field]]));
     const result = await translate({ from, to, context: "log", fields: source });
     if (!result) return;
     setUndo({ lang: to, previous: Object.fromEntries(list.map((field) => [field, value[to]?.[field] || ""])) });
     onChange(to, result);
     setAiFields((current) => [...new Set([...current, ...list.map((field) => `${to}.${field}`)])]);
-    setTab(to);
   };
 
-  const edit = (field, text) => {
+  const edit = (lang, field, text) => {
     clearError();
-    setAiFields((current) => current.filter((key) => key !== `${tab}.${field}`));
-    onChange(tab, { [field]: text });
+    setAiFields((current) => current.filter((key) => key !== `${lang}.${field}`));
+    onChange(lang, { [field]: text });
   };
 
   const undoTranslation = () => {
@@ -61,106 +67,72 @@ export default function BilingualLogFields({ value, onChange, fields, missing = 
     setUndo(null);
   };
 
-  const inputClass = (field) =>
-    `w-full rounded-lg border bg-black/50 p-3 text-white transition-colors focus:outline-none ${
-      isAi(tab, field)
-        ? "border-cyan/60 shadow-[0_0_0_1px_rgb(var(--accent-cyan-rgb)/0.35)]"
-        : isMissing(tab, field)
-          ? "border-amber-400/70"
-          : "border-white/10 focus:border-cyan/50"
-    }`;
-
-  const showAiNote = fields.some((field) => isAi(tab, field));
-
   return (
-    <div className="space-y-4">
-      <div role="tablist" aria-label="Language" className="flex border-b border-white/10">
-        {TABS.map((lang) => {
-          const needsText = fields.some((field) => filled(OTHER_LANG[lang], field) && !filled(lang, field));
-          const aiCount = fields.filter((field) => isAi(lang, field)).length;
+    <div className="space-y-5">
+      <div className="flex min-h-8 flex-wrap items-center gap-2">
+        {languages.map((to) => {
+          const list = emptyIn(to);
+          if (list.length > 0) {
+            return (
+              <TranslateButton key={to} busy={busy} onClick={() => run(to, list)}>
+                {format(t.translate.to, { language: nameOf(to) })}
+              </TranslateButton>
+            );
+          }
+          if (somethingToFill || !isComplete || busy) return null;
           return (
             <button
-              key={lang}
+              key={to}
               type="button"
-              role="tab"
-              aria-selected={tab === lang}
-              onClick={() => setTab(lang)}
-              className={`flex flex-1 items-center justify-center gap-2 py-3 ${tab === lang ? "border-b-2 border-cyan text-cyan" : "text-white/50 hover:text-white/80"}`}
+              onClick={() => run(to, fields.filter((field) => filled(OTHER_LANG[to], field)), { overwrite: true })}
+              className="me-3 min-h-8 text-xs text-soft underline underline-offset-4 transition-colors hover:text-ink"
             >
-              {lang.toUpperCase()}
-              {aiCount > 0 && <span className="rounded bg-cyan/20 px-1.5 text-[10px] font-bold text-cyan">AI</span>}
-              {needsText && <span className="h-2 w-2 rounded-full bg-amber-400" title={`${LANG_NAMES[lang]} is missing some text`} />}
+              {format(t.translate.again, { language: nameOf(to) })}
             </button>
           );
         })}
+        {busy && !somethingToFill && <TranslateButton busy />}
       </div>
 
-      <div className="flex min-h-[2rem] flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-2">
-          {fromOther.length > 0 && (
-            <TranslateButton busy={busy} onClick={() => run(other, tab, fromOther)}>
-              Fill from {LANG_NAMES[other]}
-            </TranslateButton>
-          )}
-          {toOther.length > 0 && (
-            <TranslateButton busy={busy} onClick={() => run(tab, other, toOther)}>
-              Translate to {LANG_NAMES[other]}
-            </TranslateButton>
-          )}
-        </div>
-        {canRetranslate && !busy && (
-          <button
-            type="button"
-            onClick={() => run(tab, other, fields.filter((field) => filled(tab, field)), { overwrite: true })}
-            className="text-xs text-white/50 transition-colors hover:text-cyan"
-          >
-            ↻ Re-translate to {LANG_NAMES[other]}
-          </button>
-        )}
-      </div>
-
-      {showAiNote && (
-        <p className="rounded-lg border border-cyan/30 bg-cyan/5 px-3 py-2 text-xs text-white/70">
-          ✨ Translated by AI. Read it through and edit anything you like before saving.{" "}
-          {undo?.lang === tab && (
-            <button type="button" onClick={undoTranslation} className="font-semibold text-cyan hover:underline">
-              Undo
+      {aiFields.length > 0 && (
+        <Note tone="ai">
+          {t.translate.check}{" "}
+          {undo && (
+            <button type="button" onClick={undoTranslation} className="font-medium underline underline-offset-2">
+              {t.common.undo}
             </button>
           )}
-        </p>
+        </Note>
       )}
-      {error && (
-        <p role="alert" className="text-xs text-red-400">
-          {error}
-        </p>
-      )}
+      {error && <Note>{error}</Note>}
 
-      <div className="space-y-4" dir={tab === "ar" ? "rtl" : "ltr"} lang={tab}>
-        <input
-          type="text"
-          aria-label={`Title (${LANG_NAMES[tab]})`}
-          placeholder={PLACEHOLDERS.title[tab]}
-          value={value[tab]?.title || ""}
-          onChange={(event) => edit("title", event.target.value)}
-          className={inputClass("title")}
-        />
-        <textarea
-          aria-label={`Description (${LANG_NAMES[tab]})`}
-          placeholder={PLACEHOLDERS.description[tab]}
-          value={value[tab]?.description || ""}
-          onChange={(event) => edit("description", event.target.value)}
-          className={`${inputClass("description")} h-24`}
-        />
-        {fields.includes("content") && (
-          <textarea
-            aria-label={`Full content (${LANG_NAMES[tab]})`}
-            placeholder={PLACEHOLDERS.content[tab]}
-            value={value[tab]?.content || ""}
-            onChange={(event) => edit("content", event.target.value)}
-            className={`${inputClass("content")} h-40`}
-          />
-        )}
-      </div>
+      {fields.map((field) => (
+        <div key={field} className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          {languages.map((lang) => {
+            const Box = field === "title" ? "input" : "textarea";
+            return (
+              <div key={lang} className="flex min-w-0 flex-col">
+                <span className="mb-1.5 flex min-h-6 flex-wrap items-center gap-2 text-sm">
+                  <span className="font-medium first-letter:uppercase">{t.translate.fields[field]}</span>
+                  <span className="text-soft">{nameOf(lang)}</span>
+                  {isAi(lang, field) && <Tape ai>{t.translate.tag}</Tape>}
+                </span>
+                <Box
+                  {...(field === "title" && { type: "text" })}
+                  lang={lang}
+                  dir={directionOf(lang)}
+                  aria-label={`${t.translate.fields[field]} (${nameOf(lang)})`}
+                  aria-invalid={isMissing(lang, field) || undefined}
+                  placeholder={t.translate.placeholders[field][lang]}
+                  value={value[lang]?.[field] || ""}
+                  onChange={(event) => edit(lang, field, event.target.value)}
+                  className={`${inputClass} flex-1 [field-sizing:content] ${BOX_HEIGHTS[field] ?? ""} ${isMissing(lang, field) ? "border-tape bg-tape/10" : ""}`}
+                />
+              </div>
+            );
+          })}
+        </div>
+      ))}
     </div>
   );
 }

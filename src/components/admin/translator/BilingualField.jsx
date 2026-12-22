@@ -2,21 +2,28 @@
 
 import { useState } from "react";
 
-import { LANG_NAMES, OTHER_LANG } from "@/lib/content/bilingual";
+import { OTHER_LANG } from "@/lib/content/bilingual";
+import { directionOf, format } from "@/lib/i18n";
+import { useAdminText } from "../AdminText";
+import { inputClass } from "../ui/Field";
+import Tape from "../ui/Tape";
 import TranslateButton from "./TranslateButton";
 import { useTranslator } from "./useTranslator";
 
-const ORDER = ["ar", "en"];
-
 /**
- * An Arabic and an English box for the same short text (a name, a title, a
- * question). Fill one, and the empty one offers ✨ Translate. The result stays
- * editable and is marked "AI" until you change it.
+ * An English and an Arabic box for the same short text (a name, a title, a
+ * question). Fill one, and the empty one offers to translate it. The result
+ * stays editable and is marked "AI" until you change it. `grow` is for longer
+ * texts: the box wraps and gets taller instead of hiding the end of the line.
  */
-export default function BilingualField({ label, value, onChange, context, required = false, maxLength = 200, placeholders = {} }) {
+export default function BilingualField({ label, hideLabel = false, value, onChange, context, required = false, grow = false, maxLength = 200, placeholders = {} }) {
+  const { lang: uiLang, t } = useAdminText();
   const { translate, busy, error, clearError } = useTranslator();
   const [aiLang, setAiLang] = useState(null);
   const [undo, setUndo] = useState(null); // { lang, previous }
+
+  const Box = grow ? "textarea" : "input";
+  const oneLine = (text) => text.replace(/\s*\n\s*/g, " ");
 
   const run = async (to) => {
     const from = OTHER_LANG[to];
@@ -44,58 +51,51 @@ export default function BilingualField({ label, value, onChange, context, requir
   };
 
   return (
-    <div className="space-y-1.5">
-      {label && <p className="font-mono text-xs text-cyan">{label}</p>}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {ORDER.map((lang) => {
+    <div role="group" aria-label={label}>
+      {!hideLabel && <p className="mb-1.5 text-sm font-medium">{label}</p>}
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {[uiLang, OTHER_LANG[uiLang]].map((lang) => {
           const other = OTHER_LANG[lang];
           const canTranslate = !value[lang].trim() && Boolean(value[other].trim());
-          const isAi = aiLang === lang;
           return (
-            <div key={lang} className="relative">
-              <input
-                type="text"
+            <div key={lang} dir={directionOf(lang)} className="relative min-w-0">
+              <Box
+                {...(grow ? { rows: 1 } : { type: "text" })}
                 lang={lang}
-                dir={lang === "ar" ? "rtl" : "ltr"}
-                aria-label={`${label || "Text"} (${LANG_NAMES[lang]})`}
+                aria-label={`${label} (${t.common.languages[lang]})`}
                 value={value[lang]}
                 maxLength={maxLength}
                 required={required}
-                placeholder={placeholders[lang] || LANG_NAMES[lang]}
-                onChange={(event) => edit(lang, event.target.value)}
-                className={`w-full rounded-lg border bg-black/50 p-3 text-white transition-colors focus:outline-none ${
-                  isAi ? "border-cyan/60 shadow-[0_0_0_1px_rgb(var(--accent-cyan-rgb)/0.35)]" : "border-white/10 focus:border-cyan/50"
-                } ${canTranslate ? (lang === "ar" ? "pl-28" : "pr-28") : ""}`}
+                placeholder={canTranslate ? "" : placeholders[lang]}
+                onChange={(event) => edit(lang, oneLine(event.target.value))}
+                className={`${inputClass} block ${grow ? "h-full resize-none [field-sizing:content]" : ""} ${aiLang === lang ? "pe-14" : ""}`}
               />
               {canTranslate && (
-                <span className={`absolute top-1/2 -translate-y-1/2 ${lang === "ar" ? "left-2" : "right-2"}`}>
-                  <TranslateButton compact busy={busy} onClick={() => run(lang)} title={`Translate from ${LANG_NAMES[other]}`}>
-                    Translate
+                <span className="absolute end-1 top-1" dir={directionOf(uiLang)}>
+                  <TranslateButton busy={busy} onClick={() => run(lang)} title={format(t.translate.from, { language: t.common.languages[other] })}>
+                    {t.translate.action}
                   </TranslateButton>
                 </span>
               )}
-              {isAi && (
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute -top-2 rounded bg-cyan px-1.5 text-[10px] font-bold leading-4 text-black ${lang === "ar" ? "left-3" : "right-3"}`}
-                >
-                  AI
-                </span>
+              {aiLang === lang && (
+                <Tape ai className="pointer-events-none absolute end-2 top-2">
+                  {t.translate.tag}
+                </Tape>
               )}
             </div>
           );
         })}
       </div>
       {aiLang && (
-        <p className="text-[11px] text-white/50">
-          Translated by AI. Check it and edit if needed.{" "}
-          <button type="button" onClick={undoTranslation} className="text-cyan hover:underline">
-            Undo
+        <p className="mt-1.5 text-xs leading-5 text-soft">
+          {t.translate.check}{" "}
+          <button type="button" onClick={undoTranslation} className="font-medium text-ink underline underline-offset-2">
+            {t.common.undo}
           </button>
         </p>
       )}
       {error && (
-        <p role="alert" className="text-xs text-red-400">
+        <p role="alert" className="mt-1.5 text-xs leading-5 text-danger">
           {error}
         </p>
       )}

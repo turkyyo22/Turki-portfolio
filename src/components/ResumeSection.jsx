@@ -49,7 +49,7 @@ function PdfPages({ bytes, failedLabel, loadingLabel }) {
     };
   }, [bytes]);
 
-  if (failed) return <p className="py-8 text-center font-mono text-sm text-slate-500">{failedLabel}</p>;
+  if (failed) return <p className="py-8 text-center font-label text-sm text-slate-500">{failedLabel}</p>;
   return (
     <div className="relative min-h-[320px]">
       {!rendered && <Loader tone="light" label={loadingLabel} className="absolute inset-0" />}
@@ -107,10 +107,10 @@ export default function ResumeSection({ dict, cv }) {
         <SectionHeading id="resume-title" eyebrow={dict.eyebrow} title={dict.title} />
 
         {!cv.available ? (
-          <p className="py-10 text-center font-mono text-sm text-white/60">{dict.empty}</p>
+          <p className="py-10 text-center font-label text-sm text-white/60">{dict.empty}</p>
         ) : (
           <>
-            <p className="mb-3 truncate font-mono text-xs text-white/60">{cv.fileName}</p>
+            <p className="mb-3 truncate font-label text-xs text-white/60">{cv.fileName}</p>
             {/* The preview scrolls, so it is a clickable region rather than a <button>. */}
             <div
               role="button"
@@ -130,7 +130,7 @@ export default function ResumeSection({ dict, cv }) {
                 {status === "ready" ? (
                   <PdfPages bytes={bytes} failedLabel={dict.previewFailed} loadingLabel={dict.loading} />
                 ) : (
-                  <div className="flex min-h-[320px] items-center justify-center font-mono text-sm text-slate-500">
+                  <div className="flex min-h-[320px] items-center justify-center font-label text-sm text-slate-500">
                     {status === "error" ? dict.previewFailed : <Loader tone="light" label={dict.loading} />}
                   </div>
                 )}
@@ -148,7 +148,7 @@ export default function ResumeSection({ dict, cv }) {
                 type="button"
                 onClick={handleDownload}
                 disabled={isDownloading}
-                className="rounded-lg border border-white/15 px-5 py-2.5 font-mono text-sm text-white/85 transition-colors hover:border-cyan/50 hover:text-cyan disabled:opacity-50"
+                className="rounded-lg border border-white/15 px-5 py-2.5 font-label text-sm text-white/85 transition-colors hover:border-cyan/50 hover:text-cyan disabled:opacity-50"
               >
                 {isDownloading ? dict.downloading : dict.download}
               </button>
@@ -156,7 +156,7 @@ export default function ResumeSection({ dict, cv }) {
                 type="button"
                 onClick={() => setIsViewerOpen(true)}
                 disabled={status !== "ready"}
-                className="rounded-lg px-5 py-2.5 font-mono text-sm text-white/70 transition-colors hover:text-cyan disabled:opacity-40"
+                className="rounded-lg px-5 py-2.5 font-label text-sm text-white/70 transition-colors hover:text-cyan disabled:opacity-40"
               >
                 {dict.enlarge}
               </button>

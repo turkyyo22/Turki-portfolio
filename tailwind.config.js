@@ -13,6 +13,23 @@ module.exports = {
         cyan: "rgb(var(--accent-cyan-rgb) / <alpha-value>)",
         blue: "rgb(var(--accent-blue-rgb) / <alpha-value>)",
         muted: "rgb(var(--text-muted-rgb) / <alpha-value>)",
+        // The admin area's colours.
+        floor: "rgb(var(--floor-rgb) / <alpha-value>)",
+        paper: "rgb(var(--paper-rgb) / <alpha-value>)",
+        ink: "rgb(var(--ink-rgb) / <alpha-value>)",
+        soft: "rgb(var(--soft-rgb) / <alpha-value>)",
+        rule: "rgb(var(--rule-rgb) / <alpha-value>)",
+        edge: "rgb(var(--edge-rgb) / <alpha-value>)",
+        tape: "rgb(var(--tape-rgb) / <alpha-value>)",
+        "tape-ink": "rgb(var(--tape-ink-rgb) / <alpha-value>)",
+        spike: "rgb(var(--spike-rgb) / <alpha-value>)",
+        danger: "rgb(var(--danger-rgb) / <alpha-value>)",
+        good: "rgb(var(--good-rgb) / <alpha-value>)",
+      },
+      fontFamily: {
+        label: ["var(--font-label)", "sans-serif"],
+        // For code. Tailwind's own list ends in Courier New, whose Arabic is hard to read.
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "var(--font-label)", "monospace"],
       },
       backgroundColor: {
         glass: "var(--glass-panel)",
