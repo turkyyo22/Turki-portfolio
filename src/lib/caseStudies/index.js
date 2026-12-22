@@ -1,0 +1,10 @@
+// Which projects have a full case-study page, by the project's slug.
+// The page itself lives in src/app/[lang]/projects/<slug>/page.js.
+export const CASE_STUDIES = ["munset"];
+
+export const hasCaseStudy = (slug) => CASE_STUDIES.includes(slug);
+
+export const caseStudyPath = (lang, slug) => `/${lang}/projects/${slug}`;
+
+/** Pairs a project card's cover with its case study's hero, so one morphs into the other. */
+export const caseStudyTransition = (slug) => `case-study-${slug}`;

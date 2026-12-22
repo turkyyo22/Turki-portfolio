@@ -1,0 +1,285 @@
+{
+  "meta": {
+    "title": "Munset: a case study | Turki Aloufi",
+    "description": "How five students turned a guided conversation into small daily tasks: the survey, the system, the tests, and Turki Aloufi's part in it."
+  },
+  "nav": {
+    "label": "Case study sections",
+    "back": "Projects",
+    "switchLanguage": "Switch to Arabic",
+    "sections": {
+      "problem": "Problem",
+      "market": "Other apps",
+      "solution": "Solution",
+      "system": "System",
+      "role": "My role",
+      "diagrams": "Diagrams",
+      "result": "Result"
+    }
+  },
+  "hero": {
+    "eyebrow": "Case study · Graduation project",
+    "name": "Munset",
+    "title": "From a conversation to daily steps",
+    "lead": "Munset is an Arabic mobile app for self-guided emotional support, based on the principles of cognitive behavioral therapy (CBT). You talk with an AI assistant, and the session turns into small tasks to follow during the week.",
+    "note": "It is a self-help tool. It does not diagnose, and it does not replace a professional.",
+    "ask": "Ask AI about Munset",
+    "askQuestion": "Tell me about the Munset project and Turki's role in it.",
+    "code": "Code on GitHub",
+    "scroll": "Start the story",
+    "logoAlt": "Munset logo: a brain listening above the word Munset in Arabic",
+    "breath": {
+      "in": "Breathe in",
+      "hold": "Hold",
+      "out": "Breathe out",
+      "hint": "The rhythm of a breathing exercise from the app's task library: in for 4 seconds, hold for 2, out for 6."
+    },
+    "facts": [
+      { "label": "Team", "value": "5 students" },
+      { "label": "University", "value": "Software Engineering, University of Jeddah" },
+      { "label": "Supervisor", "value": "Dr. Mohammed Naji Alharbi" },
+      { "label": "Development", "value": "Aug to Dec 2025" }
+    ],
+    "stackLabel": "Built with"
+  },
+  "problem": {
+    "eyebrow": "The problem",
+    "title": "Many people need support and never reach it",
+    "scenes": {
+      "asked": { "title": "We asked 53 people", "text": "The team ran a survey of 11 questions over two days. Each figure here is one person who answered." },
+      "needed": { "title": "23 needed a professional", "text": "They said they had faced difficulties that called for professional help." },
+      "treated": { "title": "Only 11 had ever had therapy", "text": "That is 11 of all 53 people, not 11 of the 23." },
+      "wouldUse": { "title": "45 would talk to a specialized AI", "text": "They said they would use a conversation with an AI model made for this." }
+    },
+    "ofTotal": "of {total}",
+    "barriersTitle": "What stands in the way?",
+    "barriersNote": "Number of people out of 53. More than one answer was allowed.",
+    "barriers": {
+      "access": "Hard to reach a therapist",
+      "stigma": "Social stigma",
+      "stranger": "Uneasy talking to a stranger",
+      "distrust": "Distrust of the therapist",
+      "none": "Nothing"
+    },
+    "wantedTitle": "What should the app have?",
+    "wantedNote": "Number of people out of 53. More than one answer was allowed.",
+    "wanted": {
+      "arabic": "Arabic support",
+      "progress": "Daily progress tracking",
+      "exercises": "Interactive exercises",
+      "notifications": "Notifications"
+    },
+    "comfortTitle": "Who would you be comfortable talking to?",
+    "comfortRows": { "human": "A human therapist", "ai": "An AI model" },
+    "comfortScale": ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"],
+    "comfortAgree": "comfortable",
+    "comfortNote": "When asked to pick one way to get help, a session in person still came first (22 people), ahead of an AI model (17).",
+    "tooltip": "{count} of 53 ({percent}%)",
+    "caveat": "The sample is small and does not represent the population, but it supported our priorities: Arabic first, daily follow-up second."
+  },
+  "market": {
+    "eyebrow": "Other apps",
+    "title": "No app we reviewed covered it all",
+    "lead": "During planning, the team compared seven apps on 13 criteria. Point at an app, or tap it, to follow its column.",
+    "criterion": "Criterion",
+    "yes": "Yes",
+    "no": "No",
+    "total": "Total",
+    "planned": "planned",
+    "note": "This is the team's own comparison from early 2025. Munset's column is the scope we planned, and not all of it was built.",
+    "criteria": {
+      "arabic": "Arabic",
+      "agent": "AI conversation",
+      "journaling": "AI journaling",
+      "tasks": "Tasks and exercises",
+      "reminders": "Reminders",
+      "reinforcement": "Positive reinforcement",
+      "patterns": "Pattern analysis",
+      "selfGuided": "Fully self-guided",
+      "progress": "Progress tracking",
+      "gamification": "Gamification",
+      "leastBurden": "Low effort to use",
+      "helpline": "Helpline contact",
+      "assessment": "Psychological assessment"
+    }
+  },
+  "solution": {
+    "eyebrow": "The solution",
+    "title": "Every session ends with something to do",
+    "steps": [
+      { "title": "First assessment", "text": "A PHQ-9 questionnaire on first login." },
+      { "title": "Eight sessions", "text": "Each has its own phases and goal, instead of an open-ended chat." },
+      { "title": "From session to tasks", "text": "The model sums up the session and picks one to three tasks." },
+      { "title": "Follow-up", "text": "A journal, habits, and charts that show progress." }
+    ],
+    "demoTitle": "See how a session becomes tasks",
+    "demoLead": "Pick a sentence:",
+    "demoBadge": "Illustration",
+    "demoNote": "No AI model runs here, and the conversations were written as examples. The 20 tasks are the app's real library.",
+    "stages": ["Conversation", "Summary", "Choosing from the library", "This week's tasks"],
+    "libraryLabel": "The task library: 20 tasks",
+    "listLabel": "This week's tasks",
+    "listEmpty": "The tasks will appear here",
+    "done": "All done, nice work!",
+    "markDone": "Mark as done: {task}",
+    "examples": {
+      "exam": {
+        "chip": "I have an exam and can't focus",
+        "user": "I have an exam in two days, and every time I open the book I feel I'm going to fail.",
+        "reply": "What goes through your mind the moment you open it?",
+        "summary": "Worry before an exam, and expecting failure before starting."
+      },
+      "sleep": {
+        "chip": "I sleep late and wake up tired",
+        "user": "I stay up on my phone, then I wake up exhausted.",
+        "reply": "What does the last hour before you sleep look like?",
+        "summary": "Irregular sleep, with a screen right before bed."
+      },
+      "mistakes": {
+        "chip": "I only see my mistakes",
+        "user": "Whatever I do, I only remember what went wrong.",
+        "reply": "Can you recall one thing that went well this week?",
+        "summary": "Focusing on mistakes and overlooking what went well."
+      }
+    },
+    "library": {
+      "relax_deep_breathing": "Deep breathing",
+      "relax_progressive_muscle": "Muscle relaxation",
+      "grounding_54321": "5-4-3-2-1 grounding",
+      "relax_safe_place_visualization": "Picture a safe place",
+      "thought_record_basic": "Thought record",
+      "distortion_spotting_log": "Spot thinking traps",
+      "gratitude_journal": "Gratitude journal",
+      "evidence_log_self_worth": "Evidence of self-worth",
+      "emotion_vs_fact_journal": "Feelings vs. facts",
+      "should_to_preference_practice": "\"Must\" to \"prefer\"",
+      "behavioral_experiment_social": "Small social experiment",
+      "fear_ladder_step": "One step on the fear ladder",
+      "experiment_failure_prediction": "Test a fear of failing",
+      "anger_delay_experiment": "Delay an angry reaction",
+      "pleasant_activity_scheduling": "Schedule enjoyable things",
+      "mastery_activity_scheduling": "Schedule small wins",
+      "physical_exercise_routine": "Light exercise",
+      "sleep_hygiene_plan": "Healthy sleep plan",
+      "daily_strengths_log": "Strengths log",
+      "self_compassion_letter": "A kind letter to yourself"
+    },
+    "decisionTitle": "A key team decision",
+    "decision": "The model does not write tasks from scratch. It chooses them from a fixed library, which makes it less likely to suggest an exercise with no basis."
+  },
+  "system": {
+    "eyebrow": "How it works",
+    "title": "The journey of one message",
+    "nodes": {
+      "app": { "name": "The app", "tech": "Flutter" },
+      "server": { "name": "The server", "tech": "FastAPI" },
+      "openai": { "name": "Language model", "tech": "OpenAI API" },
+      "chroma": { "name": "CBT references", "tech": "ChromaDB" },
+      "supabase": { "name": "The database", "tech": "Supabase" }
+    },
+    "direct": "Direct link: accounts, habits, journal",
+    "path": {
+      "send": "The user's message leaves the app for the server.",
+      "history": "The server reads the session and the conversation so far.",
+      "context": "It looks up matching passages in a CBT manual and counseling dialogues.",
+      "model": "It sends the message and those passages to the model.",
+      "save": "It saves the reply and the session's next phase.",
+      "reply": "The reply reaches the screen."
+    },
+    "play": "Play",
+    "pause": "Pause",
+    "step": "Step {n}",
+    "swapTitle": "What changed along the way",
+    "swapText": "At the design stage we planned to use Firebase and DeepSeek. The finished app runs on Supabase and OpenAI. The layers were designed for this: a provider can be replaced without redesigning the whole system.",
+    "planned": "Planned",
+    "shipped": "Shipped",
+    "layers": {
+      "presentation": "Presentation layer",
+      "logic": "Business logic layer",
+      "data": "Data layer"
+    },
+    "parts": { "screens": "App screens", "model": "Language model", "storage": "Accounts and storage" }
+  },
+  "role": {
+    "eyebrow": "My role",
+    "title": "Analysis first, then the interface",
+    "lead": "I worked on two sides: analyzing and documenting the project, then building the app's interface in Flutter.",
+    "backendTitle": "And the backend?",
+    "backend": "I took part in its analysis and documentation. Two teammates implemented it, and I contributed small code snippets.",
+    "timelineTitle": "The project's path, and my tasks in it",
+    "timelineNote": "The dates and tasks of the first phase are from the team's plan in the report.",
+    "mineLabel": "Assigned to me",
+    "phases": {
+      "planning": { "title": "Planning", "date": "26–30 Jan 2025" },
+      "understanding": { "title": "Understanding the problem", "date": "2–6 Feb" },
+      "analysis": { "title": "Analysis", "date": "9–27 Feb" },
+      "design": { "title": "Design", "date": "2–20 Mar" },
+      "conclusion": { "title": "Closing the first report", "date": "13–17 Apr" },
+      "development": { "title": "Development and testing", "date": "Aug to Dec" }
+    },
+    "tasks": {
+      "outline": "Report outline",
+      "criteria": "Comparison criteria",
+      "functional": "Functional requirements",
+      "hardware": "Hardware requirements",
+      "activity": "Activity diagram",
+      "conclusion": "Conclusion",
+      "future": "Future work and references",
+      "restructure": "Project restructure",
+      "screens": "Redesign of 11 screens",
+      "tasksTable": "Tasks separated from habits"
+    },
+    "filesTitle": "24 files, each in its place",
+    "filesText": "I moved the project from scattered folders to a structure split by feature, so five people could work together more easily.",
+    "before": "Before",
+    "after": "After",
+    "screensTitle": "11 screens, one theme",
+    "screensText": "I rebuilt the screens on shared colors and styles, and the code became shorter.",
+    "linesLabel": "fewer lines of code",
+    "screensNote": "A drawing to explain the idea, not the app's screens.",
+    "unify": "Unify the theme",
+    "scatter": "Undo"
+  },
+  "diagrams": {
+    "eyebrow": "From the report",
+    "title": "The diagrams behind the app",
+    "lead": "Original diagrams from the project report. Some details changed during development. Open one to read it in full.",
+    "mine": "Assigned to me",
+    "open": "Open the diagram: {title}",
+    "close": "Close",
+    "items": {
+      "activity": { "title": "Activity diagram", "text": "What a user does, from opening the app to logging out." },
+      "state": { "title": "State diagram", "text": "The states the app moves through, and what triggers each move." },
+      "class": { "title": "Class diagram", "text": "The user, sessions, tasks, habits and journal, and how they relate." },
+      "useCase": { "title": "Use case diagram", "text": "What the user can do, and where the model steps in." },
+      "deployment": { "title": "Deployment diagram", "text": "Where each part runs, and how the parts connect." }
+    }
+  },
+  "result": {
+    "eyebrow": "The result",
+    "title": "A working app, from sign-up to follow-up",
+    "testsTitle": "documented test cases",
+    "testsText": "All of them passed, according to the project report.",
+    "replay": "Run again",
+    "groups": { "signup": "Sign-up", "login": "Login", "activities": "Activities" },
+    "honestTitle": "What we can't claim",
+    "honest": "The app has not been through a clinical study, and we have no data on its effect on users.",
+    "nextTitle": "What should come next",
+    "next": [
+      { "title": "Clinical validation", "text": "A study with professionals before any claim about effectiveness." },
+      { "title": "Privacy", "text": "Conversations about mental health need a full security review before any public release." },
+      { "title": "Accessibility", "text": "Adjustable text size, higher contrast and screen reader support." }
+    ]
+  },
+  "end": {
+    "title": "Got a question about Munset?",
+    "lead": "My assistant knows the project. Pick a question, or ask your own.",
+    "questions": [
+      "What was Turki's role in Munset?",
+      "Which technologies does Munset use?",
+      "What did Turki change in the app's interface?"
+    ],
+    "projects": "All projects",
+    "explore": "See it in the 3D city"
+  }
+}

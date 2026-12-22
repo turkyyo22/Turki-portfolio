@@ -78,6 +78,7 @@
     "title": "المشاريع والتحديثات",
     "latest": "الأحدث",
     "details": "التفاصيل",
+    "caseStudy": "اقرأ دراسة الحالة",
     "askAi": "اسأل المساعد عن هذا",
     "askQuestion": "حدثني عن \"{title}\".",
     "github": "GitHub",
@@ -272,6 +273,7 @@
       "github": "GitHub",
       "live": "نسخة مباشرة",
       "details": "عرض التفاصيل",
+      "caseStudy": "اقرأ دراسة الحالة",
       "mainSite": "عرضه في الموقع الأساسي"
     },
     "finale": {
