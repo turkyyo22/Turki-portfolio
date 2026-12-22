@@ -12,6 +12,14 @@ const texts = {
     en: () => import("../../../dictionaries/case-studies/car-rental.en.json"),
     ar: () => import("../../../dictionaries/case-studies/car-rental.ar.json"),
   },
+  portfolio: {
+    en: () => import("../../../dictionaries/case-studies/portfolio.en.json"),
+    ar: () => import("../../../dictionaries/case-studies/portfolio.ar.json"),
+  },
+  "cv-builder": {
+    en: () => import("../../../dictionaries/case-studies/cv-builder.en.json"),
+    ar: () => import("../../../dictionaries/case-studies/cv-builder.ar.json"),
+  },
 };
 
 /** A case study's text in one language. */

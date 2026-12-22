@@ -6,7 +6,7 @@ import { motion, useInView, useScroll, useSpring, useTransform } from "framer-mo
 import { JOURNEY } from "@/lib/caseStudies/carRental";
 import { format } from "@/lib/i18n";
 import { EASE, SmallMotion } from "../motionKit";
-import Shot from "./Shot";
+import Shot from "../Shot";
 
 /** The booking as a road: scrolling drives the car down it, past the four screens of a booking. */
 export default function BookingJourney({ copy, isRtl }) {

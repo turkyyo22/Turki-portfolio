@@ -7,7 +7,7 @@ import { FINDINGS } from "@/lib/caseStudies/carRental";
 import { format } from "@/lib/i18n";
 import { EASE, Reveal, SmallMotion, cardClass } from "../motionKit";
 import CarArt from "./CarArt";
-import Shot from "./Shot";
+import Shot from "../Shot";
 
 const LEVEL_STYLE = {
   serious: "border-rose-400/60 bg-rose-400/10 text-rose-200",

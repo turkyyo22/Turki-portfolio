@@ -24,7 +24,7 @@ const durationFor = (distance) => Math.min(900, Math.max(380, 250 + Math.sqrt(di
 // every frame so the scroll still lands correctly if content above the target
 // shifts (lazy images, entrance animations) mid-flight. Resolves true when the
 // scroll finishes, false when it is interrupted by the user or a newer scroll.
-function animateScroll(getTarget) {
+function animateScroll(getTarget, wantedDuration) {
   activeScroll?.cancel();
   clearHash();
 
@@ -37,7 +37,7 @@ function animateScroll(getTarget) {
     return Promise.resolve(true);
   }
 
-  const duration = durationFor(distance);
+  const duration = wantedDuration ?? durationFor(distance);
 
   return new Promise((resolve) => {
     let frame = 0;
@@ -103,8 +103,9 @@ export function holdHashTarget(duration = 2500) {
   return stop;
 }
 
-export function scrollToY(targetY) {
-  return animateScroll(() => targetY);
+/** `duration` (ms) is for a scroll that plays an animation; leave it out for a plain jump. */
+export function scrollToY(targetY, duration) {
+  return animateScroll(() => targetY, duration);
 }
 
 export function scrollToId(id, fallbackId) {

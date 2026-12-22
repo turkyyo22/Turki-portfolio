@@ -1,0 +1,329 @@
+{
+  "meta": {
+    "title": "Seven Seconds: a case study | Turki Aloufi",
+    "description": "An Arabic and English web app that turns a weak CV into a clear, honest one: how it checks every fact, what broke in Arabic PDFs, and what I led."
+  },
+  "nav": {
+    "label": "Case study sections",
+    "back": "Projects",
+    "switchLanguage": "Switch to Arabic",
+    "sections": {
+      "test": "7 seconds",
+      "path": "Product",
+      "facts": "Facts",
+      "arabic": "Arabic",
+      "engine": "Engine",
+      "locks": "Locks",
+      "look": "Look",
+      "role": "My role",
+      "status": "Status"
+    }
+  },
+  "hero": {
+    "eyebrow": "Case study · In development",
+    "name": "Seven Seconds",
+    "title": "A weak CV in. A clear, honest one out.",
+    "lead": "A web app in Arabic and English for job seekers in Saudi Arabia. It finds what weakens a CV, suggests fixes, asks about the gaps, and never invents a fact.",
+    "ask": "Ask my AI about it",
+    "askQuestion": "Tell me about Seven Seconds.",
+    "scroll": "Take the 7-second test",
+    "sceneAlt": "A messy CV: its pieces fly into place while seven seconds count down",
+    "wordmarkAlt": "The Seven Seconds logo, written in Arabic",
+    "ready": "Ready",
+    "replay": "Play again",
+    "chips": { "ats": "ATS-friendly", "digits": "Digits 0–9", "invented": "Nothing invented" },
+    "facts": [
+      { "label": "My role", "value": "Co-founder, backend and platform lead" },
+      { "label": "Team", "value": "2 founders and a volunteer" },
+      { "label": "When", "value": "October 2026 to now" },
+      { "label": "Status", "value": "Main path built, not launched yet" }
+    ],
+    "stackLabel": "Built with"
+  },
+  "test": {
+    "eyebrow": "The problem",
+    "title": "You're the recruiter. You have seven seconds.",
+    "lead": "In a 2018 eye-tracking study by Ladders, recruiters spent 7.4 seconds on average on their first look at a CV. Try it on Sara's. She's made up, like everyone on this page.",
+    "idle": { "title": "Sara's CV is face down", "text": "It turns over when you start, and back when the time is up. Then come three easy questions.", "start": "Start the timer", "skip": "Skip to the answer" },
+    "reading": { "title": "Read fast", "text": "What does she do, where, and since when?" },
+    "asking": { "title": "Time's up. What did you catch?", "right": "Right.", "wrong": "Not quite.", "next": "See the same CV after" },
+    "questions": {
+      "city": { "title": "Which city does she live in?", "options": { "riyadh": "Riyadh", "jeddah": "Jeddah", "missing": "It didn't say" }, "answer": "There is no city on it, and many employers filter by city." },
+      "team": { "title": "How many people did she lead?", "options": { "two": "2", "four": "4", "missing": "It didn't say" }, "answer": "Four. It was there, buried in the text." },
+      "left": { "title": "When did she leave her latest job?", "options": { "year": "In 2023", "march": "In March 2025", "missing": "It didn't say" }, "answer": "The CV gave a start date and no end." }
+    },
+    "score": "{score} of {total}",
+    "compare": { "title": "The same person, after", "text": "The same facts, in an order people and software can follow. The city and the missing dates came from her own answers, not from the AI.", "hint": "Drag across the CV to compare.", "slider": "Compare the CV before and after", "before": "Before", "after": "After", "again": "Try again" },
+    "cv": {
+      "name": "Sara Ahmed",
+      "email": "sara@example.com",
+      "experience": "Experience",
+      "weak": {
+        "title": "Sales",
+        "job": "Worked in sales",
+        "jobDates": "Jan 2022 –",
+        "text": "I am a hard-working person who loves teamwork, always seeks growth and achieving goals, with excellent communication skills and the ability to work under pressure. I was responsible for a team of 4 people in sales, among many other tasks.",
+        "oldJob": "Rep at a store",
+        "oldDates": "2019-21"
+      },
+      "clear": {
+        "title": "Sales Associate",
+        "city": "Riyadh",
+        "summary": "Summary",
+        "summaryText": "Sales associate with 3 years in electronics retail; led a team of 4.",
+        "job": "Sales Associate",
+        "jobPlace": "Al Waha Electronics, Riyadh",
+        "jobDates": "Jan 2022 to Mar 2025",
+        "jobPoints": ["Led a sales team of 4 people", "Trained new staff on the point-of-sale system"],
+        "oldJob": "Sales Rep",
+        "oldPlace": "Al Nokhba Store, Jeddah",
+        "oldDates": "Jun 2019 to Dec 2021",
+        "education": "Education",
+        "educationText": "Diploma, Marketing, Sample College"
+      }
+    },
+    "reasons": {
+      "skim": { "title": "People skim", "text": "A vague title, a long summary or a missing date uses up the few seconds a CV gets." },
+      "software": { "title": "Software reads the text", "text": "Applicant tracking systems (ATS) pull the words out of the file. Columns and tables can come out in the wrong order." },
+      "arabic": { "title": "Arabic is harder", "text": "Our own first Arabic PDF looked perfect, yet software read it back with words cut in half." }
+    },
+    "rule": {
+      "title": "So the product has one rule: nothing invented",
+      "text": "AI tools can rewrite a CV in moments, but they also make things up: a better title, a bigger team, a number nobody can defend in an interview. Here, every line comes from the person's CV or their own answers. If a detail is missing, the app asks for it or leaves a blank."
+    }
+  },
+  "path": {
+    "eyebrow": "The product",
+    "title": "From a weak CV to a PDF, one step at a time",
+    "lead": "These are real screens from the app, with made-up data.",
+    "step": "Step {n}",
+    "otherWay": "The other way in",
+    "enlarge": "Enlarge the picture: {title}",
+    "close": "Close",
+    "steps": {
+      "start": { "title": "“Do you have a CV?”", "text": "Upload one, or start without it. Both ways lead to the same finished CV." },
+      "upload": { "title": "A file or a phone photo", "text": "PDF, Word or a picture. Nothing is processed before the person agrees to it." },
+      "diagnosis": { "title": "A score that can explain itself", "text": "The AI finds the problems. Plain code turns them into the score, so the same problems always give the same number, and the page can say why." },
+      "fixes": { "title": "You decide each one", "text": "Every suggestion shows the old text, the new text and the reason. When the CV doesn't say how many years, the app leaves a blank, and the fix can't be accepted until the person fills it in." },
+      "questions": { "title": "Questions only about the gaps", "text": "The app never asks for something the CV already says. Answers save while the person types, so they can close the page and carry on later." },
+      "review": { "title": "Read it before you get it", "text": "Nothing can be downloaded until the person has read the CV and confirmed that it's correct." },
+      "download": { "title": "A PDF, and its source too", "text": "A PDF to send to employers, plus the LaTeX source for anyone who wants to change the layout." },
+      "noCv": { "title": "No CV yet? The same path, from zero", "text": "About 17 short questions build the first CV. It then goes through the same checks as every other one." }
+    },
+    "output": { "title": "What comes out", "text": "Two PDFs from our own templates: one column, plain headings and real text. Digits are always 0–9, in Arabic too, because that is what the app promises on every CV.", "en": "The English CV", "ar": "The Arabic CV" }
+  },
+  "facts": {
+    "eyebrow": "Nothing invented",
+    "title": "Try to sneak a lie past it",
+    "lead": "“Please don't make things up” is a request, not a guarantee. So before anyone sees the finished CV, code traces every name, date, number and job title back to what the person wrote. Pick a change and send it through.",
+    "pick": "Pick a change",
+    "wrote": "The person wrote",
+    "says": "The new CV says",
+    "claims": {
+      "title": { "name": "A better title", "wrote": "Data Analyst", "says": "Senior Data Analyst", "why": "Nobody wrote “Senior”. A better title is still a wrong title." },
+      "month": { "name": "An extra month", "wrote": "2023", "says": "Mar 2023", "why": "The person gave a year. Nobody said March." },
+      "format": { "name": "The same date, rewritten", "wrote": "01/2023", "says": "Jan 2023", "why": "It's the same date, written another way, so it goes through." },
+      "meaning": { "name": "A bigger role", "wrote": "Was part of a team", "says": "Led a team", "why": "There is no name, date or number here to trace. A second check, done by an AI model, reads for meaning. It's written, and stays off until it passes its own evaluation." }
+    },
+    "verdicts": { "held": "Held back", "passes": "Passes", "unsure": "Code can't tell" },
+    "gates": {
+      "code": { "title": "Check by code", "text": "Can we trace each fact?" },
+      "ai": { "title": "Check by AI", "text": "Does it mean the same?", "tag": "Not switched on yet" },
+      "person": { "title": "The person", "text": "Is it correct?" }
+    },
+    "pattern": ["Let the AI suggest.", "Let code verify.", "Let the person decide."],
+    "patternText": "When something goes wrong, the safe result is a delay or a plainer sentence, never a false claim on someone's CV."
+  },
+  "arabic": {
+    "eyebrow": "The bug nobody could see",
+    "title": "It looked right and read wrong",
+    "lead": "Our first Arabic CVs looked fine on screen. But hiring software reads the text inside the file, not the picture. Search the file the way a recruiter would, then turn the fixes on.",
+    "looks": "What people see",
+    "pdfAlt": "An Arabic CV made by the app, in one column with plain headings",
+    "reads": "What software reads",
+    "search": "Search for",
+    "words": { "riyadh": "Riyadh", "kingdom": "the Kingdom", "dates": "January 2023 to now" },
+    "found": "Found",
+    "missing": "Nothing found",
+    "fixesTitle": "The fixes",
+    "fixes": {
+      "spacing": { "title": "Turn off letter spacing", "text": "The font leaves a gap after some letters, and tools read it as a space." },
+      "stretching": { "title": "Turn off stretched letters", "text": "Decorative stretching came through as an extra character." },
+      "dash": { "title": "Use a word, not a dash", "text": "A dash next to a number is ambiguous in right-to-left text." }
+    },
+    "after": "We pulled the text out with three different tools to find this. The letters are a little plainer now, and that was the right trade. An automatic check reads the text back from every template, and stops a change that would bring the problem back."
+  },
+  "engine": {
+    "eyebrow": "How it works underneath",
+    "title": "One CV, nine steps, and room to fail",
+    "lead": "The browser never waits for slow work. The web app takes the request, background jobs do it, and the page shows each step as it finishes.",
+    "parts": {
+      "browser": { "title": "Browser", "text": "Arabic and English" },
+      "web": { "title": "Web app", "text": "Next.js: pages, API, sign-in" },
+      "jobs": { "title": "Background jobs", "text": "Inngest: slow work, in steps" },
+      "database": { "title": "Database", "text": "Postgres: CVs, choices, log" },
+      "files": { "title": "Private files", "text": "Cloudflare R2" },
+      "ai": { "title": "AI layer", "text": "The one door to Claude" },
+      "pdf": { "title": "PDF service", "text": "LaTeX in a locked box" }
+    },
+    "stepsLabel": "The steps of one CV",
+    "steps": {
+      "read": { "title": "Read", "text": "A background job takes the text out of the PDF, Word file or photo." },
+      "diagnose": { "title": "Diagnose", "text": "The AI finds what weakens the CV, and code turns that into a score." },
+      "suggest": { "title": "Suggest", "text": "The AI suggests fixes, each with its reason." },
+      "decide": { "title": "Decide", "text": "The person accepts, edits or rejects each fix." },
+      "answer": { "title": "Answer", "text": "The person fills the gaps the CV left." },
+      "build": { "title": "Build", "text": "Code puts the CV together. The AI may only tidy the wording." },
+      "check": { "title": "Check facts", "text": "Every fact is traced back to the CV or the answers." },
+      "confirm": { "title": "Confirm", "text": "The person reads it all and confirms that it's correct." },
+      "pdf": { "title": "PDF", "text": "The PDF service turns the checked CV into a file." }
+    },
+    "by": { "app": "The app does this", "person": "The person does this" },
+    "play": "Run it again",
+    "break": "Make a step fail",
+    "failed": "“Suggest” failed halfway. Reading and diagnosis are already saved, so the retry starts here and doesn't pay for the same AI answer twice.",
+    "note": "A simplified view. The jobs also read and write the database and the files.",
+    "whys": {
+      "jobs": { "title": "Why background jobs", "text": "Reading and judging a CV takes a minute or two and can fail halfway. Each step saves its result, so a retry starts from the last good one." },
+      "pdf": { "title": "Why a separate PDF service", "text": "LaTeX can be told to read files or run commands, and here it handles text from strangers. So it runs alone, in a container that holds almost nothing and can reach very little." },
+      "door": { "title": "Why one door to the AI", "text": "Every call goes through the same code. It checks the answer's shape, sets a time limit and records what ran. No answer is used without a record." },
+      "latex": { "title": "Why the AI never writes LaTeX", "text": "Asking a model for LaTeX would be easy, and fragile. Code fills a fixed template instead. If the AI's wording loses a fact, the person gets the version the code made." }
+    }
+  },
+  "locks": {
+    "eyebrow": "Rules, not reminders",
+    "title": "Change one letter and the lock shuts",
+    "lead": "Two parts of the app rely on fingerprints: short codes worked out from the exact content. Change the content and its code changes too. Try to break them.",
+    "prompt": {
+      "title": "No prompt runs without approval",
+      "text": "A small edit to a prompt can change every answer. So a person approves the fingerprint of its exact words, model and answer format, and the app runs nothing else. A new environment starts with every AI feature off.",
+      "field": "A sample prompt. Edit it:",
+      "sample": "Suggest clearer wording. Never add a fact that is not in the CV.",
+      "now": "These words",
+      "approved": "Approved",
+      "open": "They match. The app may run it.",
+      "shut": "They don't match. The call is blocked.",
+      "approve": "Approve it",
+      "undo": "Put it back"
+    },
+    "log": {
+      "title": "A log that shows tampering",
+      "text": "Every action that changes data is written to a log, and each entry carries the fingerprint of the one before it. The log holds what happened and when, never the text of a CV.",
+      "entries": {
+        "uploaded": { "text": "CV uploaded", "forged": "CV deleted" },
+        "accepted": { "text": "Fix accepted", "forged": "Fix rejected" },
+        "confirmed": { "text": "CV confirmed", "forged": "CV changed" },
+        "made": { "text": "PDF made", "forged": "PDF removed" }
+      },
+      "change": "Change",
+      "remove": "Delete",
+      "changeLabel": "Change the entry: {entry}",
+      "removeLabel": "Delete the entry: {entry}",
+      "whole": "The chain adds up.",
+      "broken": "Caught. The chain breaks at “{entry}”.",
+      "undo": "Put it back"
+    },
+    "note": "The fingerprints here are short ones made in your browser, for this page only."
+  },
+  "look": {
+    "eyebrow": "The look",
+    "title": "I drew it as one working page first",
+    "lead": "Before the redesign, I drew the whole site as a single HTML page that everyone could click. It fixed the look, the structure and the motion. Arabic is the default language, and the whole layout mirrors for it.",
+    "language": "Language",
+    "languages": { "ar": "Arabic", "en": "English" },
+    "theme": "Theme",
+    "themes": { "light": "Light", "dark": "Dark" },
+    "shotAlt": "The Seven Seconds home page",
+    "coloursLabel": "The colours",
+    "colours": { "cream": "Cream", "forest": "Forest", "copper": "Copper", "sand": "Sand", "deep": "Deep green", "ink": "Ink" },
+    "phonesTitle": "Phones first, in both directions",
+    "phonesText": "Styles say “start” and “end”, never “left” and “right”, so a screen built once works both ways.",
+    "phones": { "analysisArabic": "The analysis, in Arabic", "analysisEnglish": "The analysis, in English", "fixes": "Suggested fixes, in the dark theme", "review": "Reviewing an Arabic CV" },
+    "numbers": {
+      "texts": "texts in each language. A test fails if one has a text that the other lacks.",
+      "width": "is the narrowest screen the tests walk the main path on. They fail if anything spills over the edge.",
+      "model": "is the size of the 3D CV on the home page. It loads after the page is ready, and slow or weak devices get a still picture."
+    },
+    "access": "Every colour pair is tested for contrast in light and dark, and automatic checks of the main path against WCAG 2.1 A and AA found no problems. A person still has to test it with a screen reader."
+  },
+  "role": {
+    "eyebrow": "My role",
+    "title": "I lead what happens behind the screen",
+    "lead": "I co-founded Seven Seconds and lead its backend and platform. My co-founder leads the frontend and the design system, and a volunteer helps with customers and guides.",
+    "leadsTitle": "What I lead",
+    "leads": {
+      "data": "The data model, the APIs and the background jobs",
+      "ai": "The AI layer and the checks around it",
+      "pdf": "The service that makes the PDFs",
+      "hosting": "Hosting, deployment and security",
+      "prototype": "The design prototype that set the look, the layout and the motion"
+    },
+    "agentsTitle": "AI agents wrote most of the code",
+    "agentsText": "{agents} of the {merged} merged pull requests carry our “agent” label. My work was to decide what to build, set the rules, and judge the result.",
+    "squares": "Each square is a merged pull request. The bright ones carry the label.",
+    "neverTitle": "What an agent may not do",
+    "never": { "merge": "Merge", "deploy": "Deploy", "settings": "Change production settings", "cv": "See a real CV", "prompt": "Approve a product prompt" },
+    "neverText": "An agent opens a pull request that says how it tested the change and what it didn't test. A person takes it from there.",
+    "timelineTitle": "How the work went",
+    "timeline": {
+      "october": { "date": "October", "title": "The base", "text": "The plan, the project setup, Arabic and English routing, automated checks, and a first PDF service." },
+      "november": { "date": "November", "title": "The rules", "text": "A project brief and working rules that people and agents both follow." },
+      "foundations": { "date": "7–8 December", "title": "Foundations", "text": "Database, activity log, sign-in, private storage, the AI layer, and the first CV templates." },
+      "reading": { "date": "9–17 December", "title": "Reading a CV", "text": "Text from PDF, Word and photos, background jobs, the diagnosis, suggested fixes, and the first screens." },
+      "path": { "date": "19–22 December", "title": "The whole path", "text": "Questions, building the CV, preview and download, the no-CV path, a full redesign from my prototype, accounts, and admin tools." }
+    },
+    "decisions": "Each structural choice has a short record: the context, the decision, what it costs, and what we turned down. Either founder, or an agent, can pick up any part and know why it is the way it is."
+  },
+  "status": {
+    "eyebrow": "On 22 December 2026",
+    "title": "Built and tested, not launched yet",
+    "lead": "It has no users or results to show yet. This is what exists, and what has to happen before the launch.",
+    "counts": { "unit": "unit tests, all passing", "browser": "browser tests, all passing, in Arabic and English", "merged": "pull requests merged", "decisions": "written decision records" },
+    "builtTitle": "Built",
+    "built": {
+      "home": "Home page with the 3D CV, and the introduction",
+      "accounts": "Sign-in and accounts, in both languages",
+      "upload": "Upload, and reading PDF, Word and photo CVs",
+      "diagnosis": "Diagnosis, suggested fixes and questions",
+      "cv": "Building the CV, the fact check, preview and download",
+      "noCv": "The no-CV path",
+      "data": "My CVs, delete my data and export my data",
+      "admin": "Admin tools, activity log and safety limits",
+      "waitlist": "Waitlist and Learn hub, ready but not open"
+    },
+    "reviewTitle": "Built, in final review",
+    "review": { "email": "“Your CV is ready” email and a private rating", "sharing": "Search engine basics and sharing pictures", "tests": "The whole-path and accessibility tests" },
+    "todoTitle": "Still to do",
+    "todo": {
+      "together": "Run the whole path on the real AI, database and PDF service together. Browser tests use simulated answers so far",
+      "prompts": "Test each AI prompt on made-up CVs, approve it, then switch it on",
+      "pdf": "Put the PDF service online",
+      "email": "Connect email and open the waitlist",
+      "guides": "Write and fact-check four career guides in both languages",
+      "interviews": "Interview job seekers and watch them use it",
+      "devices": "Test with a screen reader and a mid-range phone",
+      "security": "Security review, backup drill, monitoring and load test",
+      "beta": "A small beta, then the public launch"
+    },
+    "ticketsTitle": "{closed} of {planned} tickets closed",
+    "ticketsText": "The plan shows less than the code. A ticket closes only when a person has run its final check, and many of those checks need the real services. Some tickets are interviews, testing and launch work, not code.",
+    "bugTitle": "A bug that good tests missed",
+    "bugText": "Each screen had its own passing tests. Then one new test walked the whole path like a person, pressing only what was on the screen, and got stuck: nothing led from the fixes to the questions. Every part worked, but the product didn't. That test now runs in both languages on every change.",
+    "bugFrom": "Fixes",
+    "bugTo": "Questions",
+    "lessonsTitle": "What I learned",
+    "lessons": {
+      "rules": { "title": "Rules beat reminders", "text": "Telling a model or an agent to be careful helps a little. A check that stops the work when a rule is broken helps every time." },
+      "screen": { "title": "Look past the screen", "text": "A file can look perfect and still fail. Now I check what the next reader gets, even if it's software." },
+      "journey": { "title": "Test the journey", "text": "One test that behaves like a person was worth many small ones." },
+      "speed": { "title": "Building fast moves the bottleneck", "text": "With agents, code came quickly. Judging it, trying it on real services and talking to users didn't. Next time I'd plan those from the first week." }
+    }
+  },
+  "end": {
+    "title": "Want to know more about Seven Seconds?",
+    "lead": "My assistant knows the project. Pick a question, or write your own.",
+    "questions": ["What is Seven Seconds?", "Who is Seven Seconds for?", "What is Seven Seconds built with?"],
+    "projects": "All projects",
+    "explore": "Enter the 3D city"
+  }
+}

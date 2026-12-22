@@ -1,5 +1,6 @@
 import "server-only";
 
+import { withCover } from "@/lib/caseStudies";
 import { getDocument, listDocuments } from "@/lib/firestore/rest";
 import {
   normalizeCvMeta,
@@ -18,7 +19,7 @@ const CONTENT_CACHE = { revalidate: 300, tags: [CONTENT_TAG] };
 
 export async function getPosts() {
   const documents = await listDocuments("posts", { orderBy: "createdAt desc", cache: CONTENT_CACHE });
-  return documents.map(normalizePost);
+  return documents.map((document) => withCover(normalizePost(document)));
 }
 
 export async function getSkills() {

@@ -376,6 +376,71 @@ html:has(.explore-track)::-webkit-scrollbar {
     linear-gradient(#000, #000) 0 0 / 100% 51% no-repeat;
 }
 
+/* This site's own case study opens as a simple page (see ClassicPage.jsx). The bar,
+   the assistant and the cursor light wait until the visitor upgrades it. */
+body:has([data-plain-page]) .case-chrome {
+  visibility: hidden;
+}
+
+@keyframes classic-wave {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0);
+  }
+  10%,
+  30% {
+    transform: rotate(18deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes classic-float {
+  0%,
+  100% {
+    transform: rotate(1.5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes classic-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes classic-nudge {
+  0%,
+  100% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.classic-wave {
+  transform-origin: 70% 75%;
+  animation: classic-wave 2.6s ease-in-out infinite;
+}
+
+.classic-float {
+  animation: classic-float 5s ease-in-out infinite;
+}
+
+.classic-caret {
+  animation: classic-caret 1.1s step-end infinite;
+}
+
+.classic-nudge {
+  animation: classic-nudge 1.4s ease-in-out infinite;
+}
+
 /* Honour the visitor's "reduce motion" setting for CSS animations too */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -416,4 +481,15 @@ html:has(.explore-track)::-webkit-scrollbar {
   .case-diagram {
     transition-duration: 0.5s !important;
   }
+}
+
+/* The Seven Seconds page: dashes running along the wires between the parts in use. */
+@keyframes seven-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.seven-flow {
+  animation: seven-flow 0.8s linear infinite;
 }
