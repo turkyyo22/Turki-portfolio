@@ -8,6 +8,10 @@ const texts = {
     en: () => import("../../../dictionaries/case-studies/munset.en.json"),
     ar: () => import("../../../dictionaries/case-studies/munset.ar.json"),
   },
+  "car-rental": {
+    en: () => import("../../../dictionaries/case-studies/car-rental.en.json"),
+    ar: () => import("../../../dictionaries/case-studies/car-rental.ar.json"),
+  },
 };
 
 /** A case study's text in one language. */

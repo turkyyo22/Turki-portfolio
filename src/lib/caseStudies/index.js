@@ -1,6 +1,6 @@
 // Which projects have a full case-study page, by the project's slug.
 // The page itself lives in src/app/[lang]/projects/<slug>/page.js.
-export const CASE_STUDIES = ["munset"];
+export const CASE_STUDIES = ["munset", "car-rental"];
 
 export const hasCaseStudy = (slug) => CASE_STUDIES.includes(slug);
 
