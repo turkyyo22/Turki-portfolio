@@ -1,0 +1,304 @@
+{
+  "meta": {
+    "title": "This website: a case study | Turki Aloufi",
+    "description": "I built the first version of this site myself, then took it further with AI tools: my real prompts, the gates every change passes, and who wrote what."
+  },
+  "nav": {
+    "label": "Case study sections",
+    "back": "Projects",
+    "switchLanguage": "Switch to Arabic",
+    "sections": {
+      "versions": "Versions",
+      "base": "The base",
+      "prompts": "Prompts",
+      "gates": "Gates",
+      "review": "My reviews",
+      "share": "Who wrote it",
+      "next": "Next"
+    }
+  },
+  "hero": {
+    "classic": {
+      "name": "Turki Aloufi",
+      "role": "Software Engineer",
+      "home": "Home",
+      "projects": "Projects",
+      "contact": "Contact",
+      "switch": "العربية",
+      "hello": "Hello, I'm",
+      "intro": "Welcome to my website. Have a look at my projects, or send me a message.",
+      "contactMe": "Contact me",
+      "listTitle": "My projects",
+      "links": {
+        "munset": { "name": "Munset", "text": "My graduation project" },
+        "car-rental": { "name": "QuickCar", "text": "A car rental site" }
+      },
+      "open": "View project",
+      "here": { "name": "This website", "text": "You are here" },
+      "rights": "© 2026 Turki Aloufi",
+      "button": "Upgrade this page",
+      "strip": {
+        "title": "This page is simple on purpose",
+        "text": "It's an example of where a website starts. Scroll down to see what mine looks like today."
+      }
+    },
+    "eyebrow": "Case study · This website",
+    "title": "From a simple page to a 3D city",
+    "lead": "I'm a software engineer, and I built the first version of this site myself. Then I took it further with AI tools. This page shows what changed, and how I keep the code from being random.",
+    "ask": "Ask my AI about it",
+    "askQuestion": "Tell me about Turki's portfolio website.",
+    "scroll": "See the versions",
+    "windowAlt": "The gate of the site's 3D city at night, with neon signs, palm trees and cars",
+    "facts": [
+      { "label": "Started", "value": "June 2026" },
+      { "label": "My role", "value": "Owner, engineer and reviewer" },
+      { "label": "AI tools", "value": "Claude Code, Codex and Cursor" },
+      { "label": "Size today", "value": "Over 27,000 lines and 250 tests" }
+    ],
+    "stackLabel": "Built with"
+  },
+  "versions": {
+    "eyebrow": "Five versions",
+    "title": "The same site, as it grew",
+    "lead": "Each picture is that version's real code, run again in December 2026 with today's content. Each dot is one commit.",
+    "lines": "Lines of code",
+    "tests": "Tests",
+    "commits": "{count} commits",
+    "enlarge": "Enlarge the picture: {title}",
+    "close": "Close",
+    "makers": {
+      "self": "On my own",
+      "cursor": "With Cursor",
+      "claude": "With Claude Code"
+    },
+    "items": {
+      "june": {
+        "date": "June 2026",
+        "title": "The version I built",
+        "text": "Two languages, a database, an admin dashboard with a login, and an assistant that answers visitors. It took less than a week.",
+        "missing": "Still missing: tests, clear navigation, and a limit on questions to the assistant."
+      },
+      "october": {
+        "date": "September to October 2026",
+        "title": "First help from an AI tool",
+        "text": "A navigation bar, a CV preview, and a projects menu I manage from the dashboard.",
+        "missing": "Still missing: tests."
+      },
+      "november": {
+        "date": "8 to 13 November 2026",
+        "title": "A rebuild, piece by piece",
+        "text": "A 3D card for the assistant, a translator and a prompt editor in the dashboard, colours the visitor picks, and lighter pages. Tests arrived here too."
+      },
+      "city": {
+        "date": "14 to 16 November 2026",
+        "title": "A city you can fly through",
+        "text": "Every project became a building. All the shapes are drawn by code, with no ready-made models."
+      },
+      "december": {
+        "date": "December 2026",
+        "title": "The stories behind the projects",
+        "text": "Case studies for Munset and QuickCar, with demos the visitor can try."
+      }
+    }
+  },
+  "base": {
+    "eyebrow": "The base",
+    "title": "AI builds better on a solid base",
+    "lead": "I studied software engineering at the University of Jeddah. So the first version already had the parts that are hard to change later. All five are still in the site today.",
+    "june": "In June",
+    "today": "Today",
+    "layers": {
+      "languages": {
+        "title": "Two languages",
+        "june": "Each language has its own address, and its text lives in separate files.",
+        "today": "The same structure now carries the city and three case studies."
+      },
+      "content": {
+        "title": "Content in a database",
+        "june": "Projects, skills and messages live in Firestore, so I edit them without touching the code.",
+        "today": "The server reads them and keeps a copy. Pages open faster, and update as soon as I save."
+      },
+      "dashboard": {
+        "title": "An admin dashboard",
+        "june": "One place, behind a login, for projects, skills, messages and contact links.",
+        "today": "It also translates between the two languages, and edits the assistant's instructions with a preview first."
+      },
+      "assistant": {
+        "title": "An assistant that answers",
+        "june": "Gemini's answers appear while they are being written. They pass through my server, so the key stays hidden.",
+        "today": "It also reads my projects and CV, and limits how much each visitor can ask."
+      },
+      "background": {
+        "title": "The network of dots",
+        "june": "A background of linked dots that reach for the cursor.",
+        "today": "Still my design. I asked for it back when an update removed it."
+      }
+    }
+  },
+  "prompts": {
+    "eyebrow": "How I ask",
+    "title": "A clear request gets clear code",
+    "lead": "Three of my real prompts, shortened and with the wording tidied. Each part led to something you can see in the site.",
+    "pick": "Pick a prompt",
+    "promptLabel": "My prompt",
+    "ledTo": "What it led to",
+    "kinds": {
+      "context": "Context",
+      "goal": "Goal",
+      "rule": "Rule",
+      "question": "Question",
+      "quality": "Quality",
+      "proof": "Proof",
+      "approval": "Approval"
+    },
+    "items": {
+      "features": {
+        "date": "7 November 2026",
+        "name": "New features",
+        "parts": [
+          { "text": "I want clickable text on my projects that asks the AI about them directly.", "effect": "An “Ask AI about this” button on every project card." },
+          { "text": "If I want to add more details about me, is a PDF with RAG better, or is the prompt enough?", "effect": "The prompt was enough. The site adds my projects and CV to it, with no extra system to look after." },
+          { "text": "Before doing anything, tell me what you are going to do and what my options are. Then I will give you my approval.", "effect": "A plan with options came first. The code came after my yes." },
+          { "text": "Work as a senior software engineer, and apply the best practices.", "effect": "The site's first tests, a check on every request, and a limit on the assistant." }
+        ]
+      },
+      "translator": {
+        "date": "11 November 2026",
+        "name": "A translator",
+        "parts": [
+          { "text": "I want to write a project in one language only, then a button translates it into the other.", "effect": "One click fills the other language, and keeps links, code and technical names as they are." },
+          { "text": "I want it to be editable if I want to change something.", "effect": "The translation is marked “AI” until I change it, and I can undo it." },
+          { "text": "Tell me what approach we are going to use: my Gemini key, or another way?", "effect": "We compared the options first, then used the key the site already had." },
+          { "text": "Keep security, reliability and performance in mind.", "effect": "Only the admin can use it, 20 times a minute at most, and it stops after 25 seconds." }
+        ]
+      },
+      "city": {
+        "date": "16 November 2026",
+        "name": "The city's graphics",
+        "parts": [
+          { "text": "Branch: feature/explore-mode, not merged. Design notes: docs/explore-city-assessment.md. Main code: src/lib/explore/", "effect": "The tool started from the right files, not from guesses." },
+          { "text": "Commit and push only when I ask. Never merge without my approval.", "effect": "Nothing reaches the live site until I say so." },
+          { "text": "It looks like a 2001 game. The buildings are just glass and colours, with too little detail.", "effect": "New lighting, brick and stone walls, shop fronts, and cars and robots with real shapes." },
+          { "text": "The scrolling is too fast. Make the distance of each scroll shorter.", "effect": "One notch of the mouse wheel now moves about 7 metres. It was 15 to 40." },
+          { "text": "Testing: run npm run lint, npm test and npm run build.", "effect": "All three passed before the pull request, with 222 tests." }
+        ]
+      }
+    }
+  },
+  "gates": {
+    "eyebrow": "Not random code",
+    "title": "Five gates before anything goes live",
+    "lead": "Pick a change and send it. One of them is good. The others stop where they should.",
+    "pick": "Send a change",
+    "live": "Live",
+    "stopped": "Stopped",
+    "passed": "Live on the site",
+    "moving": "On its way…",
+    "gates": {
+      "plan": { "title": "Plan", "text": "The tool explains the change and the options." },
+      "approval": { "title": "My approval", "text": "No code before I say yes." },
+      "checks": { "title": "Checks", "text": "Code rules, tests and a full build." },
+      "preview": { "title": "Preview", "text": "I open the site and try it." },
+      "merge": { "title": "Merge", "text": "Only after I say so." }
+    },
+    "changes": {
+      "good": { "name": "A case study page", "result": "The plan is clear, I approved it, the checks pass and the preview works. So it goes live." },
+      "rush": { "name": "Code before a plan", "result": "My prompts say: before doing anything, tell me what you are going to do. No approval, no code." },
+      "colour": { "name": "A fixed colour", "result": "One test fails if any part of the site writes the main colour directly, because it would ignore the colour the visitor picked." },
+      "background": { "name": "A lost background", "result": "This one happened. No test caught it, but I did: the background I built was gone. It came back the same day." },
+      "merge": { "name": "A merge without me", "result": "The tool can open a pull request, but nothing is merged until I say so." }
+    },
+    "alwaysTitle": "Checks that stay on after launch",
+    "always": {
+      "roles": { "title": "Visitors ask, not command", "text": "The assistant's server refuses any message that pretends to be the system." },
+      "limit": { "title": "A limit for each visitor", "text": "10 questions a minute and 60 an hour." },
+      "plan": { "title": "AI suggests, code applies", "text": "In the dashboard, the AI may change one section of the assistant's instructions. The code refuses anything more." }
+    }
+  },
+  "review": {
+    "eyebrow": "What I sent back",
+    "title": "The first result is not the last",
+    "lead": "AI tools write quickly. My job is to look closely and ask again. These four cases are real, with the wording tidied.",
+    "myWords": "My words",
+    "city": {
+      "date": "16 November 2026",
+      "quote": "It looks like a 2001 game plus a glowing and lighting engine.",
+      "text": "The same spot in the city, before my note and after it. Drag the line to compare.",
+      "before": "Before",
+      "after": "After",
+      "slider": "How much of the older picture is shown",
+      "beforeAlt": "The city's gate before the redesign: flat walls and an empty road",
+      "afterAlt": "The city's gate after the redesign: brick walls, palm trees, a wet road and cars"
+    },
+    "cases": {
+      "background": {
+        "date": "8 November 2026",
+        "quote": "The main background I built myself got changed.",
+        "text": "The dots and the light around the cursor had disappeared. Both came back the same day."
+      },
+      "phone": {
+        "date": "12 November 2026",
+        "quote": "In phone view, the back-to-top button is above the send button.",
+        "text": "It now stays under the chat. The page also stopped zooming in when you tap the text field."
+      },
+      "colour": {
+        "date": "13 November 2026",
+        "quote": "Be honest, is it a good colour, or are there better options?",
+        "text": "The silver looked empty and gloomy to me, so neon mint took its place."
+      }
+    }
+  },
+  "share": {
+    "eyebrow": "Who wrote it",
+    "title": "AI wrote most of the lines. The decisions were mine.",
+    "lead": "Each square is 1% of the site's code, coloured by the commit that last changed it. I counted on 22 December 2026, before adding this page.",
+    "chartAlt": "Of every 100 lines, {self} come from my own commits, {cursor} from commits with Cursor and {claude} from commits with Claude Code",
+    "makers": {
+      "self": "On my own",
+      "cursor": "With Cursor",
+      "claude": "With Claude Code"
+    },
+    "lines": "{count} lines",
+    "commits": "{count} commits",
+    "codexNote": "I also used Codex. The commits do not carry its name, so it has no count here.",
+    "mineTitle": "My part",
+    "mine": [
+      "The idea, the structure and the first version",
+      "What to build, and in what order",
+      "Choosing between the options",
+      "Trying the results, and sending back what was not good enough",
+      "The final word on every merge"
+    ],
+    "toolsTitle": "The tools' part",
+    "tools": [
+      "Writing most of the code and its tests",
+      "Explaining the options and what each one costs",
+      "Finding the cause of a bug",
+      "Building this page too, from the site's real history"
+    ]
+  },
+  "next": {
+    "eyebrow": "What comes next",
+    "title": "Next, I audit the code myself",
+    "lead": "So far I approved the plans and tested the results. The next step is to read the code part by part, and check it against what I asked for.",
+    "status": "Not started yet",
+    "areas": {
+      "assistant": { "title": "The assistant", "text": "Its instructions, its limits and its answers." },
+      "dashboard": { "title": "The dashboard", "text": "Who can sign in, and who can change what." },
+      "content": { "title": "The content", "text": "Every fact about me, in both languages." },
+      "city": { "title": "The 3D city", "text": "Nearly half of the code, and the hardest part to read." },
+      "devices": { "title": "Real devices", "text": "Different phones, and Safari." }
+    }
+  },
+  "end": {
+    "title": "Have a question about this site?",
+    "lead": "My assistant lives here. Pick a question, or write your own.",
+    "questions": [
+      "Tell me about Turki's portfolio website",
+      "What is this website built with?",
+      "How does Turki work with AI tools?"
+    ],
+    "projects": "All projects",
+    "explore": "Enter the 3D city"
+  }
+}

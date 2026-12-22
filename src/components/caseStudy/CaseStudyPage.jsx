@@ -18,7 +18,10 @@ export default function CaseStudyPage({ lang, slug, copy, dict, children }) {
         {dict.a11y.skipToContent}
       </a>
       <NetworkBackground />
-      <CaseStudyNav lang={lang} slug={slug} copy={copy.nav} accentDict={dict.nav.accent} />
+      {/* "case-chrome" is hidden while a page shows itself as a plain one (see globals.css). */}
+      <div className="case-chrome">
+        <CaseStudyNav lang={lang} slug={slug} copy={copy.nav} accentDict={dict.nav.accent} />
+      </div>
 
       <main id="main" tabIndex={-1} className="relative z-10 mx-auto w-full max-w-6xl px-4 outline-none sm:px-8">
         {children}
@@ -26,9 +29,11 @@ export default function CaseStudyPage({ lang, slug, copy, dict, children }) {
       </main>
 
       <Footer dict={dict.footer} lang={lang} />
-      <MouseSpotlight />
-      <AssistantWidget lang={lang} dict={{ ...dict.assistant, suggestions: copy.end.questions }} />
-      <ScrollToTop label={dict.nav.home} />
+      <div className="case-chrome">
+        <MouseSpotlight />
+        <AssistantWidget lang={lang} dict={{ ...dict.assistant, suggestions: copy.end.questions }} />
+        <ScrollToTop label={dict.nav.home} />
+      </div>
     </div>
   );
 }
