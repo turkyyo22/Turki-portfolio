@@ -103,7 +103,7 @@ export default function Contact({ dict, socials }) {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
               </div>
-              <h3 className="mb-2 text-xl font-bold tracking-wide text-white">{dict.successTitle}</h3>
+              <h3 className="mb-2 text-xl font-bold tracking-wide rtl:tracking-normal text-white">{dict.successTitle}</h3>
               <p className="text-white/70">{dict.successText}</p>
             </div>
           ) : (
@@ -144,7 +144,7 @@ export default function Contact({ dict, socials }) {
               <button
                 type="submit"
                 disabled={status === "sending" || !form.name.trim() || !form.email.trim() || !form.message.trim()}
-                className="flex w-full items-center justify-center gap-3 rounded-lg border border-cyan/50 bg-cyan/10 py-4 font-bold uppercase tracking-widest text-cyan transition-all duration-300 hover:bg-cyan hover:text-black disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-3 rounded-lg border border-cyan/50 bg-cyan/10 py-4 font-bold uppercase tracking-widest rtl:tracking-normal text-cyan transition-all duration-300 hover:bg-cyan hover:text-black disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {status === "sending" ? (
                   <>

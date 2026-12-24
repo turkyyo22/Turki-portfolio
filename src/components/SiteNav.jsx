@@ -10,7 +10,7 @@ import { format } from "@/lib/i18n";
 import { clearHash, holdHashTarget, scrollToId, scrollToY } from "@/lib/smoothScroll";
 
 const itemClass =
-  "shrink-0 whitespace-nowrap text-xs sm:text-sm font-bold tracking-wider uppercase text-white/80 px-2 sm:px-3 py-1.5 rounded-lg transition-all duration-200 hover:text-cyan hover:bg-cyan/15 hover:shadow-[0_0_16px_rgb(var(--accent-cyan-rgb)/0.35)] active:scale-95";
+  "shrink-0 whitespace-nowrap text-xs sm:text-sm font-bold tracking-wider rtl:tracking-normal uppercase text-white/80 px-2 sm:px-3 py-1.5 rounded-lg transition-all duration-200 hover:text-cyan hover:bg-cyan/15 hover:shadow-[0_0_16px_rgb(var(--accent-cyan-rgb)/0.35)] active:scale-95";
 
 export default function SiteNav({ lang, dict, projects, publishedSlugs, askQuestionTemplate }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -125,7 +125,7 @@ export default function SiteNav({ lang, dict, projects, publishedSlugs, askQuest
               className="absolute top-full z-50 mt-3 w-80 max-w-[calc(100vw-1.5rem)] start-0 rounded-xl border border-cyan/20 bg-[#050A15]/95 backdrop-blur-xl p-3 shadow-[0_0_24px_rgb(var(--accent-cyan-rgb)/0.18)]"
             >
               {projects.length === 0 ? (
-                <p className="text-white/60 text-xs font-mono text-center py-4">{dict.emptyProjects}</p>
+                <p className="text-white/60 text-xs font-label text-center py-4">{dict.emptyProjects}</p>
               ) : (
                 <ul className="flex flex-col gap-1">
                   {projects.map((project) => {
@@ -138,7 +138,7 @@ export default function SiteNav({ lang, dict, projects, publishedSlugs, askQuest
                       <>
                         <span className="flex items-center justify-between gap-3 mb-1.5">
                           <span className={`truncate text-sm ${canOpen ? "text-white" : "text-white/80"}`}>{label}</span>
-                          <span className={`shrink-0 text-[10px] font-mono ${isComplete ? "text-cyan" : "text-white/50"}`}>{project.progress}%</span>
+                          <span className={`shrink-0 font-label text-[11px] ${isComplete ? "text-cyan" : "text-white/50"}`}>{project.progress}%</span>
                         </span>
                         <span className="block h-1 w-full rounded-full bg-white/10 overflow-hidden">
                           <span className="block h-full rounded-full bg-cyan" style={{ width: `${project.progress}%` }} />
@@ -180,7 +180,7 @@ export default function SiteNav({ lang, dict, projects, publishedSlugs, askQuest
           hrefLang={otherLang}
           lang={otherLang}
           title={dict.switchLanguage}
-          className="shrink-0 whitespace-nowrap text-cyan text-xs sm:text-sm font-mono border border-cyan/50 px-2 sm:px-3 py-1.5 rounded-lg bg-glass backdrop-blur-md transition-all duration-200 hover:bg-cyan/15 hover:shadow-[0_0_16px_rgb(var(--accent-cyan-rgb)/0.35)]"
+          className="shrink-0 whitespace-nowrap text-cyan text-xs sm:text-sm font-label border border-cyan/50 px-2 sm:px-3 py-1.5 rounded-lg bg-glass backdrop-blur-md transition-all duration-200 hover:bg-cyan/15 hover:shadow-[0_0_16px_rgb(var(--accent-cyan-rgb)/0.35)]"
         >
           {toggleText}
         </Link>

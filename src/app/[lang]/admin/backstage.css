@@ -1,0 +1,247 @@
+/* The admin area ("Backstage"). Everything here is scoped to [data-backstage],
+   the wrapper in layout.js; the colours are in globals.css. */
+
+html:has([data-backstage]) {
+  color-scheme: dark;
+  /* What gets the focus never hides behind the top bar or the save bar. */
+  scroll-padding-block: 4.5rem 5.5rem;
+}
+
+body:has([data-backstage]) {
+  background-color: var(--floor);
+}
+
+[data-backstage] {
+  color: var(--ink);
+}
+
+/* The grey under a plum light: it falls from above the content and fades into a
+   darker grey. Plum is yellow's opposite, so the tape stands out against it, and
+   it is far from the public site's navy. The network of dots drifts in front. */
+.workshop-light {
+  --lamp: 78%;
+  z-index: -2;
+  background: radial-gradient(80rem 52rem at var(--lamp) -12rem, rgb(142 104 158 / 0.4), transparent 72%),
+    linear-gradient(165deg, #403f45 0%, #37393f 42%, #2a2d33 100%);
+}
+
+.workshop-light:dir(rtl) {
+  --lamp: 22%;
+}
+
+/* Text that sits on the background itself. A dot drifting past Arabic letters
+   reads as one of their own dots, so the network melts away behind the text. */
+.over-network {
+  position: relative;
+  isolation: isolate;
+}
+
+.over-network::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem;
+  z-index: -1;
+  border-radius: 1rem;
+  backdrop-filter: blur(14px);
+}
+
+[data-backstage] :focus-visible {
+  outline-color: var(--ink);
+}
+
+[data-backstage] ::selection {
+  background: var(--tape);
+  color: var(--tape-ink);
+}
+
+/* A new section moves the focus to its start; a ring around the whole page says nothing. */
+[data-backstage] main:focus-visible {
+  outline: none;
+}
+
+/* "What visitors see": the public site's own look, darker than the workshop around it. */
+[data-backstage] [data-stage] {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+}
+
+[data-backstage] [data-stage] :focus-visible {
+  outline-color: var(--tape);
+}
+
+/* A strip of tape: straight along its length, torn at both ends. A .tape-label
+   is only taped down while the .group around it is pointed at or focused. */
+.tape,
+.tape-label {
+  --tear: 5px;
+  -webkit-mask: linear-gradient(#000 0 0) center / calc(100% - 2 * var(--tear)) 100% no-repeat,
+    conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) left / var(--tear) 7px repeat-y,
+    conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) right / var(--tear) 7px repeat-y;
+  mask: linear-gradient(#000 0 0) center / calc(100% - 2 * var(--tear)) 100% no-repeat,
+    conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) left / var(--tear) 7px repeat-y,
+    conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) right / var(--tear) 7px repeat-y;
+}
+
+.tape,
+.group:hover .tape-label,
+.group:focus-visible .tape-label {
+  background-color: var(--tape);
+  color: var(--tape-ink);
+}
+
+.tape-ai {
+  background-color: var(--spike);
+}
+
+/* A part of the overview's stage coming up out of the dark, one after another. */
+@keyframes stage-up {
+  from {
+    opacity: 0;
+    filter: brightness(0.2);
+  }
+}
+
+.stage-up {
+  animation: stage-up 0.7s ease-out backwards;
+  animation-delay: calc(var(--cue, 0) * 90ms + 120ms);
+}
+
+@keyframes backstage-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* A section, or a view inside one, as it opens. */
+.backstage-in {
+  animation: backstage-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Dialogs: a centred one rises, a side sheet slides in from the end of the line. */
+@keyframes sheet-in {
+  from {
+    transform: translateX(var(--sheet-from, 100%));
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.backstage-dialog[open] {
+  animation: backstage-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.backstage-sheet[open] {
+  animation: sheet-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.backstage-sheet[data-side="end"]:dir(rtl),
+.backstage-sheet[data-side="start"]:dir(ltr) {
+  --sheet-from: -100%;
+}
+
+@media (max-width: 639px) {
+  .backstage-sheet[data-side="end"][open] {
+    animation-name: sheet-up;
+  }
+}
+
+.backstage-dialog::backdrop,
+.backstage-sheet::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+/* The progress slider: --filled is how far along the thumb is. */
+.backstage-slider {
+  height: 1.75rem;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.backstage-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--tape) var(--filled), var(--paper) var(--filled));
+}
+
+.backstage-slider:dir(rtl)::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--tape) var(--filled), var(--paper) var(--filled));
+}
+
+.backstage-slider::-webkit-slider-thumb {
+  width: 16px;
+  height: 26px;
+  margin-top: -9px;
+  appearance: none;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--paper) 45%, var(--ink) 45% 55%, var(--paper) 55%);
+}
+
+.backstage-slider::-moz-range-track {
+  height: 8px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper);
+}
+
+.backstage-slider::-moz-range-progress {
+  height: 8px;
+  border-radius: 3px;
+  background: var(--tape);
+}
+
+.backstage-slider::-moz-range-thumb {
+  width: 14px;
+  height: 24px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--paper) 45%, var(--ink) 45% 55%, var(--paper) 55%);
+}
+
+/* The wrong key: the form shakes its head. */
+@keyframes backstage-no {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.backstage-no {
+  animation: backstage-no 0.4s ease-in-out;
+}
+
+/* Messages about what just happened sit above the save bar, when there is one. */
+.backstage-toast {
+  bottom: 1rem;
+}
+
+[data-backstage]:has(main > :not([hidden]) [data-save-bar]) .backstage-toast {
+  bottom: 5rem;
+}
+
+@media (max-width: 639px) {
+  [data-backstage]:has(main > :not([hidden]) [data-save-bar]) .backstage-toast {
+    bottom: 8rem;
+  }
+}
+
+/* Fields are see-through; the lists that open from them are not. */
+[data-backstage] option {
+  background-color: var(--paper);
+}
+
+/* An empty dir="auto" field reads left to right; its Arabic placeholder should not. */
+[dir="rtl"] [data-backstage] :is(input, textarea)[dir="auto"]:placeholder-shown {
+  direction: rtl;
+}

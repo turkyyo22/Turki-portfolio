@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
+import { ASSISTANT_HISTORY_SIZE } from "@/lib/assistant/limits";
 import { validateChatRequest } from "@/lib/assistant/validateChatRequest";
 import ar from "../../../dictionaries/case-studies/portfolio.ar.json";
 import en from "../../../dictionaries/case-studies/portfolio.en.json";
@@ -8,18 +9,25 @@ import {
   AUDIT_AREAS,
   BASE_LAYERS,
   CHANGES,
+  DEMO_QUESTIONS,
+  DEMO_SKILLS,
   GATES,
   LINES_BY_MAKER,
   LIVE_CHECKS,
   MAKERS,
+  MOST_DEMO_SKILLS,
   PROMPTS,
   REVIEW_CASES,
   VERSIONS,
+  VIEW_SHOTS,
+  addSkill,
   commitsBy,
   gateStates,
   lastStep,
+  moveUp,
   shareSquares,
   versionShot,
+  viewShot,
 } from "./portfolio";
 import { expectNamed, expectSameTexts } from "./testing";
 
@@ -33,6 +41,8 @@ describe("the texts", () => {
       expectNamed(copy.versions.items, VERSIONS.map(({ id }) => id));
       expectNamed(copy.versions.makers, MAKERS);
       expectNamed(copy.base.layers, BASE_LAYERS);
+      expectNamed(copy.views.shots, VIEW_SHOTS);
+      expectNamed(copy.views.demo.questionTexts, DEMO_QUESTIONS);
       expectNamed(copy.gates.gates, GATES);
       expectNamed(copy.gates.changes, CHANGES.map(({ id }) => id));
       expectNamed(copy.gates.always, LIVE_CHECKS);
@@ -69,6 +79,25 @@ describe("the site's history", () => {
     for (const id of [...VERSIONS.map((version) => version.id), "gate-before", "gate-after"]) {
       for (const lang of ["en", "ar"]) expect(existsSync(`public${versionShot(id, lang).src}`), `${id}.${lang}`).toBe(true);
     }
+  });
+});
+
+describe("the small dashboard", () => {
+  it("adds a skill once, tidied, and stops at the limit", () => {
+    expect(addSkill(DEMO_SKILLS, "  Git   & GitHub ")).toEqual([...DEMO_SKILLS, "Git & GitHub"]);
+    for (const name of ["", "   ", "flutter"]) expect(addSkill(DEMO_SKILLS, name)).toBe(DEMO_SKILLS);
+    const full = Array.from({ length: MOST_DEMO_SKILLS }, (_, index) => `Skill ${index}`);
+    expect(addSkill(full, "Docker")).toBe(full);
+  });
+
+  it("moves a question one place up, and never past the top", () => {
+    expect(moveUp(DEMO_QUESTIONS, 2)).toEqual(["roles", "start", "now"]);
+    expect(moveUp(DEMO_QUESTIONS, 0)).toBe(DEMO_QUESTIONS);
+  });
+
+  it("has its pictures in both languages, and tells how many versions are kept", () => {
+    for (const id of VIEW_SHOTS) for (const lang of ["en", "ar"]) expect(existsSync(`public${viewShot(id, lang).src}`), `${id}.${lang}`).toBe(true);
+    for (const copy of [en, ar]) expect(copy.views.shots.assistant.text).toContain(String(ASSISTANT_HISTORY_SIZE));
   });
 });
 

@@ -544,7 +544,7 @@ export default function ExploreMode({ lang, dict, city }) {
               transition={{ duration: 0.45, delay: 0.15, ease: "easeOut" }}
               className="w-full max-w-sm rounded-3xl border border-cyan/25 bg-[#050A15]/85 p-6 text-center shadow-[0_0_60px_rgb(var(--accent-cyan-rgb)/0.18)] backdrop-blur-xl sm:p-7"
             >
-              <p className="font-mono text-[11px] uppercase tracking-widest text-cyan">{dict.districts.start}</p>
+              <p className="font-label text-[11px] font-medium uppercase tracking-wider text-cyan rtl:text-xs rtl:tracking-normal">{dict.districts.start}</p>
               <h2 id="explore-start-title" className="mt-2 text-2xl font-bold text-white">
                 {dict.start.title}
               </h2>

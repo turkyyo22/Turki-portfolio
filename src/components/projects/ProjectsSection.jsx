@@ -25,7 +25,7 @@ export default function ProjectsSection({ dict, lang, posts }) {
       <SectionHeading id="projects-title" eyebrow={dict.eyebrow} title={dict.title} />
 
       {posts.length === 0 ? (
-        <p className="py-16 text-center text-white/60 font-mono border border-white/10 rounded-2xl bg-white/5">{dict.empty}</p>
+        <p className="py-16 text-center text-white/60 font-label border border-white/10 rounded-2xl bg-white/5">{dict.empty}</p>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {posts.map((post, index) => (
@@ -77,12 +77,12 @@ function ProjectCard({ post, lang, dict, isLatest, index, onOpen }) {
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           {post.date && (
-            <time dateTime={post.date} className="rounded-full border border-cyan/30 bg-cyan/5 px-3 py-1 font-mono text-xs tracking-widest text-cyan">
+            <time dateTime={post.date} className="rounded-full border border-cyan/30 bg-cyan/5 px-3 py-1 font-label text-xs tracking-widest rtl:tracking-normal text-cyan">
               {post.date}
             </time>
           )}
           {isLatest && (
-            <span className="rounded-full bg-cyan px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#050a15]">
+            <span className="rounded-full bg-cyan px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest rtl:tracking-normal text-[#050a15]">
               {dict.latest}
             </span>
           )}
@@ -94,7 +94,7 @@ function ProjectCard({ post, lang, dict, isLatest, index, onOpen }) {
         {post.tags.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-2">
             {post.tags.map((tag) => (
-              <li key={tag} className="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-mono text-[11px] text-white/70">
+              <li key={tag} className="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-label text-[11px] text-white/70">
                 {tag}
               </li>
             ))}
@@ -108,7 +108,7 @@ function ProjectCard({ post, lang, dict, isLatest, index, onOpen }) {
             <button
               type="button"
               onClick={onOpen}
-              className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wider text-white/75 transition-colors hover:text-cyan"
+              className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wider rtl:tracking-normal text-white/75 transition-colors hover:text-cyan"
             >
               {dict.details}
               <span aria-hidden="true" className="rtl:rotate-180">
@@ -162,14 +162,14 @@ function ProjectDetails({ post, lang, dict, onClose }) {
         </div>
 
         <div className="p-6 md:p-8">
-          {post.date && <time dateTime={post.date} className="font-mono text-xs tracking-widest text-cyan">{post.date}</time>}
+          {post.date && <time dateTime={post.date} className="font-label text-xs tracking-widest rtl:tracking-normal text-cyan">{post.date}</time>}
           <h3 id="project-dialog-title" className="mt-2 text-2xl font-bold text-white md:text-3xl">
             {title}
           </h3>
           {post.tags.length > 0 && (
             <ul className="mt-4 flex flex-wrap gap-2">
               {post.tags.map((tag) => (
-                <li key={tag} className="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-mono text-[11px] text-white/70">
+                <li key={tag} className="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-label text-[11px] text-white/70">
                   {tag}
                 </li>
               ))}

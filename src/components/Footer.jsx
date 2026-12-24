@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 
+import { format } from "@/lib/i18n";
+import { SITE_VERSION } from "@/lib/site";
+
 export default function Footer({ dict, lang }) {
   if (!dict) return null;
 
@@ -12,12 +15,12 @@ export default function Footer({ dict, lang }) {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8 }}
-      className="w-full border-t border-white/5 bg-black/20 backdrop-blur-md py-6 mt-10 z-10 relative"
+      className="w-full border-t border-white/5 bg-black/20 backdrop-blur-md pt-6 pb-24 md:pb-6 mt-10 z-10 relative"
     >
-      <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 md:px-24 min-[1480px]:px-4 flex flex-col md:flex-row items-center justify-between gap-4">
         
         {/* حقوق النشر */}
-        <p className="text-muted text-sm font-mono tracking-wide">
+        <p className="font-label text-sm text-muted">
           {dict.copyright}
         </p>
 
@@ -26,7 +29,7 @@ export default function Footer({ dict, lang }) {
           <div className="flex items-center gap-2 group cursor-default">
             {/* النقطة النابضة */}
             <span className="w-2 h-2 rounded-full bg-cyan animate-pulse shadow-[0_0_8px_rgb(var(--accent-cyan-rgb))]"></span>
-            <span className="text-cyan text-xs font-mono tracking-widest uppercase transition-colors group-hover:text-white">
+            <span className="font-label text-xs font-medium uppercase tracking-wider text-cyan transition-colors group-hover:text-white rtl:text-sm rtl:tracking-normal">
               {dict.status}
             </span>
           </div>
@@ -38,9 +41,9 @@ export default function Footer({ dict, lang }) {
           <Link
             href={`/${lang}/admin`}
             aria-label={dict.admin}
-            className="text-muted/50 text-xs font-mono tracking-widest transition-colors hover:text-cyan"
+            className="font-label text-xs text-muted transition-colors hover:text-cyan rtl:text-sm"
           >
-            {dict.version}
+            {format(dict.version, { version: SITE_VERSION })}
           </Link>
         </div>
 

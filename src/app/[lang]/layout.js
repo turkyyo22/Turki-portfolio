@@ -1,4 +1,4 @@
-import { Tajawal } from "next/font/google";
+import { Readex_Pro, Tajawal } from "next/font/google";
 
 import MotionProvider from "@/components/MotionProvider";
 import { getDictionary } from "@/get-dictionary";
@@ -11,6 +11,15 @@ const arabic = Tajawal({
   subsets: ["arabic", "latin"],
   weight: ["400", "500", "700"],
   display: "swap",
+});
+
+// The small labels (section names, dates, the footer), in both languages. Not
+// preloaded: the browser fetches only the alphabet the page uses.
+const label = Readex_Pro({
+  subsets: ["arabic", "latin"],
+  variable: "--font-label",
+  display: "swap",
+  preload: false,
 });
 
 // Only /en and /ar exist; anything else is a 404 instead of a half-rendered page.
@@ -59,7 +68,7 @@ const resetScrollOnReload = `(function(){try{var n=performance.getEntriesByType(
 
 export default async function RootLayout({ children, params }) {
   const { lang } = await params;
-  const bodyFont = lang === "ar" ? `${arabic.className} antialiased` : "antialiased";
+  const bodyFont = lang === "ar" ? `${arabic.className} ${label.variable} antialiased` : `${label.variable} antialiased`;
 
   // The head script also applies the accent colour the visitor picked on an earlier
   // visit (a data-accent attribute on <html>), before anything is painted.

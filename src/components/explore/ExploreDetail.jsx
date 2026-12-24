@@ -193,7 +193,7 @@ export default function ExploreDetail({ lang, dict, cardDict, guideName, note, s
             <ProjectImage src={stop.imageUrl} alt={stop.title} sizes="(max-width: 700px) 100vw, 680px" unavailableLabel="" eager />
           </div>
           <div className="p-5 sm:p-7">
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-widest text-cyan">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-label text-[11px] font-medium uppercase tracking-wider text-cyan rtl:text-xs rtl:tracking-normal">
               <span>{format(cardDict.stop, { number: index + 1, total })}</span>
               {dateText && (
                 <>
@@ -216,7 +216,7 @@ export default function ExploreDetail({ lang, dict, cardDict, guideName, note, s
             {stop.tags?.length > 0 && (
               <ul className="mt-4 flex flex-wrap gap-2" aria-label={dict.builtWith}>
                 {stop.tags.map((tag) => (
-                  <li key={tag} className="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-mono text-[11px] text-white/70">
+                  <li key={tag} className="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-label text-[11px] text-white/70">
                     {tag}
                   </li>
                 ))}
@@ -224,7 +224,7 @@ export default function ExploreDetail({ lang, dict, cardDict, guideName, note, s
             )}
             {note && (
               <p className="mt-5 rounded-xl border border-cyan/20 bg-cyan/[0.06] px-4 py-3 text-sm leading-relaxed text-white/85">
-                <span className="mb-0.5 block font-mono text-[10px] uppercase tracking-widest text-cyan">{guideName}</span>
+                <span className="mb-0.5 block font-label text-[11px] font-medium uppercase tracking-wider text-cyan rtl:text-xs rtl:tracking-normal">{guideName}</span>
                 {note}
               </p>
             )}

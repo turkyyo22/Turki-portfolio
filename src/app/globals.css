@@ -27,6 +27,33 @@
      stay readable on the dark cards and distinct for colour-blind visitors. */
   --chart-main: #00A3C4;
   --chart-contrast: #E8590C;
+
+  /* The admin area ("Backstage"): a calm grey workshop, easy on the eyes for long
+     edits and never as dark as the site it shows. Yellow tape marks where you are
+     and what still needs you; pink tape marks text the AI wrote. */
+  --floor: #38383E;
+  --paper: #444449;
+  --ink: #EAE9EC;
+  --soft: #BFBEC5;
+  --rule: #59585F;
+  --edge: #9D9BA6;
+  --tape: #F2C94C;
+  --tape-ink: #1E1D21;
+  --spike: #F2A0BE;
+  --danger: #FFBFB6;
+  --good: #93D9B3;
+
+  --floor-rgb: 56 56 62;
+  --paper-rgb: 68 68 73;
+  --ink-rgb: 234 233 236;
+  --soft-rgb: 191 190 197;
+  --rule-rgb: 89 88 95;
+  --edge-rgb: 157 155 166;
+  --tape-rgb: 242 201 76;
+  --tape-ink-rgb: 30 29 33;
+  --spike-rgb: 242 160 190;
+  --danger-rgb: 255 191 182;
+  --good-rgb: 147 217 179;
 }
 
 /* The other accent colours a visitor can pick (see src/lib/accent.js, which

@@ -38,6 +38,30 @@ export function shareSquares(lines = LINES_BY_MAKER) {
 /** What the first version already had, from the top layer to the bottom one. */
 export const BASE_LAYERS = ["languages", "content", "dashboard", "assistant", "background"];
 
+/** The dashboard's pictures, taken with sample messages (dashboard-<id>.<lang>.webp). */
+export const VIEW_SHOTS = ["overview", "editor", "assistant"];
+export const viewShot = (id, lang) => versionShot(`dashboard-${id}`, lang);
+
+/** What the small dashboard on the page starts with. */
+export const DEMO_SKILLS = ["Flutter", "React.js", "Python"];
+export const MOST_DEMO_SKILLS = 6;
+export const DEMO_QUESTIONS = ["roles", "now", "start"];
+
+/** The skills with one more at the end, or the same list when the name is empty, already there, or one too many. */
+export function addSkill(skills, name) {
+  const skill = name.trim().replace(/\s+/g, " ");
+  const known = skills.some((item) => item.toLowerCase() === skill.toLowerCase());
+  return !skill || known || skills.length >= MOST_DEMO_SKILLS ? skills : [...skills, skill];
+}
+
+/** The list with one item moved a place up. */
+export function moveUp(list, index) {
+  if (index < 1 || index >= list.length) return list;
+  const next = [...list];
+  [next[index - 1], next[index]] = [next[index], next[index - 1]];
+  return next;
+}
+
 /** Three prompts Turki wrote, and what kind of request each of their parts is. */
 export const PROMPTS = [
   { id: "features", parts: ["goal", "question", "approval", "quality"] },

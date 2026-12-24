@@ -232,7 +232,7 @@ export default function AskAiCard({ dict, lang }) {
                 <CoreBot size={58} floating />
               </motion.span>
               <div>
-                <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-cyan">{dict.eyebrow}</p>
+                <p className="font-label text-xs font-medium uppercase tracking-[0.14em] text-cyan rtl:tracking-normal">{dict.eyebrow}</p>
                 <h2 className="text-xl font-bold text-white">{dict.title}</h2>
               </div>
             </div>
@@ -336,7 +336,7 @@ function SuggestionCard({ text, number, onAsk }) {
         style={{ transform: "translateZ(-12px) translateY(5px)" }}
       />
       <span className="relative flex items-center gap-3 rounded-xl border border-cyan/25 bg-[#0c1626] px-3.5 py-3 text-sm text-white/85 shadow-[0_14px_28px_-12px_rgba(0,0,0,0.9)] transition-colors duration-200 group-hover:border-cyan/70 group-hover:bg-[#10203a] group-hover:text-white">
-        <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan/15 font-mono text-[11px] font-bold text-cyan">
+        <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan/15 font-label text-[11px] font-bold text-cyan">
           {String(number).padStart(2, "0")}
         </span>
         <span className="flex-1">{text}</span>

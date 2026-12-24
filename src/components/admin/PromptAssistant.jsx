@@ -5,16 +5,28 @@ import { useEffect, useRef, useState } from "react";
 import { planPromptEdit } from "@/lib/adminApi";
 import { ASSISTANT_LIMITS } from "@/lib/assistant/limits";
 import { applyPromptEdit, parsePrompt, sectionBody } from "@/lib/assistant/promptSections";
+import { format } from "@/lib/i18n";
+import { useAdminText } from "./AdminText";
+import Button from "./ui/Button";
+import Field, { inputClass, Switch } from "./ui/Field";
+import { Note } from "./ui/Page";
+import Tabs from "./ui/Tabs";
 
+const MODE_PANEL = "prompt-edit-mode";
 const toLines = (text) => text.replace(/\r\n?/g, "\n").split("\n");
-const isCtrlEnter = (event) => event.key === "Enter" && (event.ctrlKey || event.metaKey);
+const onCtrlEnter = (run) => (event) => {
+  if (event.key !== "Enter" || !(event.ctrlKey || event.metaKey)) return;
+  event.preventDefault();
+  run();
+};
 
 /**
- * "＋ Add info" and "✎ Edit a section" for the assistant prompt.
+ * "Add info" and "Edit a section" for the assistant prompt.
  * The AI suggests a change to one section, you see exactly what will change,
  * and only "Apply" puts it in the draft (it goes live when you publish).
  */
 export default function PromptAssistant({ prompt, disabled = false, onApply }) {
+  const { t, errorText } = useAdminText();
   const [panel, setPanel] = useState(null); // null | "add" | "edit"
   const [note, setNote] = useState("");
   const [sectionId, setSectionId] = useState("");
@@ -26,6 +38,7 @@ export default function PromptAssistant({ prompt, disabled = false, onApply }) {
   const [error, setError] = useState("");
   const [proposal, setProposal] = useState(null); // { snapshot, plan, result, note, edited }
   const running = useRef(null);
+  const texts = t.assist;
 
   useEffect(() => () => running.current?.abort(), []);
 
@@ -48,11 +61,11 @@ export default function PromptAssistant({ prompt, disabled = false, onApply }) {
   const propose = (snapshot, plan, sourceNote) => {
     const result = applyPromptEdit(snapshot, plan);
     if (!result.ok) {
-      setError("This change couldn't be applied to the prompt. Try again.");
+      setError(texts.errors.notApplied);
       return;
     }
     if (!result.unchanged && result.text === snapshot) {
-      setError("That doesn't change anything in this section yet.");
+      setError(texts.errors.noChange);
       return;
     }
     setProposal({ snapshot, plan, result, note: sourceNote, edited: null });
@@ -69,7 +82,7 @@ export default function PromptAssistant({ prompt, disabled = false, onApply }) {
       const plan = await planPromptEdit({ ...request, prompt: snapshot, signal: controller.signal });
       propose(snapshot, plan, request.note);
     } catch (failure) {
-      if (failure?.name !== "AbortError") setError(failure?.message || "Something went wrong. Try again.");
+      if (failure?.name !== "AbortError") setError(errorText(failure));
     } finally {
       if (running.current === controller) {
         running.current = null;
@@ -89,8 +102,8 @@ export default function PromptAssistant({ prompt, disabled = false, onApply }) {
       return;
     }
     clearProposal();
-    const newLines = toLines(change.trim());
-    propose(prompt, action === "replace" ? { action: "edit", sectionId: selected.id, replaceAll: true, newLines } : { action: "edit", sectionId: selected.id, replaceLines: [], newLines }, change);
+    const plan = { action: "edit", sectionId: selected.id, newLines: toLines(change.trim()) };
+    propose(prompt, action === "replace" ? { ...plan, replaceAll: true } : { ...plan, replaceLines: [] }, change);
   };
 
   const previewDirect = () => {
@@ -102,13 +115,12 @@ export default function PromptAssistant({ prompt, disabled = false, onApply }) {
   const apply = () => {
     if (!proposal || proposal.result.unchanged) return;
     if (prompt !== proposal.snapshot) {
-      setError("The prompt changed while you were reviewing. Run it again so nothing is overwritten.");
+      setError(texts.errors.stale);
       return;
     }
-    const result =
-      proposal.edited === null ? proposal.result : applyPromptEdit(proposal.snapshot, { ...proposal.plan, newLines: toLines(proposal.edited) });
+    const result = proposal.edited === null ? proposal.result : applyPromptEdit(proposal.snapshot, { ...proposal.plan, newLines: toLines(proposal.edited) });
     if (!result.ok) {
-      setError("This change couldn't be applied to the prompt.");
+      setError(texts.errors.notApplied);
       return;
     }
     onApply(result.text, { range: result.range, label: result.section.label, isNew: result.section.isNew });
@@ -124,162 +136,145 @@ export default function PromptAssistant({ prompt, disabled = false, onApply }) {
     askAi({ mode: "section", note: proposal.note, sectionId: targetId, action: "add" });
   };
 
+  const aiLook = polish ? { look: "ai", icon: "ai" } : {};
+  const count = format(t.prompt.count, { count: note.length.toLocaleString("en"), max: ASSISTANT_LIMITS.maxAssistNoteChars.toLocaleString("en") });
+
   return (
-    <div className="flex flex-col gap-3">
+    <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <ToolbarButton active={panel === "add"} disabled={disabled} onClick={() => open("add")}>
-          <span aria-hidden="true" className="text-base leading-none">＋</span> Add info
-        </ToolbarButton>
-        <ToolbarButton active={panel === "edit"} disabled={disabled} onClick={() => open("edit")}>
-          <span aria-hidden="true">✎</span> Edit a section
-        </ToolbarButton>
-        <span className="text-xs text-white/40">The AI suggests, you approve. Changes go to the draft, not live.</span>
+        <Button icon="plus" aria-expanded={panel === "add"} disabled={disabled} onClick={() => open("add")} className={panel === "add" ? "!border-ink bg-floor" : ""}>
+          {texts.add}
+        </Button>
+        <Button icon="edit" aria-expanded={panel === "edit"} disabled={disabled} onClick={() => open("edit")} className={panel === "edit" ? "!border-ink bg-floor" : ""}>
+          {texts.edit}
+        </Button>
+        <span className="text-xs leading-5 text-soft">{texts.hint}</span>
       </div>
 
       {panel === "add" && (
-        <div className="rounded-xl border border-cyan/25 bg-cyan/[0.04] p-4">
-          <label htmlFor="assist-note" className="text-sm font-semibold text-white/90">
-            What should T.A Core know or do?
-          </label>
-          <p className="mt-1 text-xs text-white/50">Write it in Arabic or English. The AI finds the right section and writes it in the prompt&apos;s style.</p>
-          <textarea
-            id="assist-note"
-            dir="auto"
-            value={note}
-            maxLength={ASSISTANT_LIMITS.maxAssistNoteChars}
-            onChange={(event) => setNote(event.target.value)}
-            onKeyDown={(event) => {
-              if (!isCtrlEnter(event)) return;
-              event.preventDefault();
-              findPlace();
-            }}
-            placeholder="e.g. I got the AWS Cloud Practitioner certificate. / مثال: لا تستخدم الإيموجي في الردود."
-            className="mt-3 h-24 w-full resize-y rounded-lg border border-white/10 bg-black/50 p-3 text-sm text-white focus:border-cyan/50 focus:outline-none"
-          />
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[11px] text-white/40">
-              {note.length.toLocaleString()} / {ASSISTANT_LIMITS.maxAssistNoteChars.toLocaleString()} · Ctrl+Enter
+        <div className="backstage-in rounded-md bg-floor p-4">
+          <Field label={texts.addTitle} hint={texts.addHint}>
+            {(field) => (
+              <textarea
+                {...field}
+                dir="auto"
+                value={note}
+                maxLength={ASSISTANT_LIMITS.maxAssistNoteChars}
+                onChange={(event) => setNote(event.target.value)}
+                onKeyDown={onCtrlEnter(findPlace)}
+                placeholder={texts.addPlaceholder}
+                className={`${inputClass} min-h-24`}
+              />
+            )}
+          </Field>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs text-soft">
+              {count} · <bdi>Ctrl+Enter</bdi>
             </span>
-            <AiButton busy={busy} disabled={!note.trim()} onClick={findPlace}>
-              Find the right place
-            </AiButton>
+            <Button look="ai" icon="ai" busy={busy} disabled={!note.trim()} onClick={findPlace}>
+              {busy ? texts.thinking : texts.find}
+            </Button>
           </div>
         </div>
       )}
 
       {panel === "edit" && selected && (
-        <div className="rounded-xl border border-cyan/25 bg-cyan/[0.04] p-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <label htmlFor="assist-section" className="text-sm font-semibold text-white/90">
-              Section
-            </label>
-            <select
-              id="assist-section"
-              dir="auto"
-              value={selected.id}
-              onChange={(event) => {
-                setSectionId(event.target.value);
-                setDirect(null);
+        <div className="backstage-in space-y-4 rounded-md bg-floor p-4">
+          <div className="grid items-end gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+            <Field label={texts.section}>
+              {(field) => (
+                <select
+                  {...field}
+                  dir="auto"
+                  value={selected.id}
+                  onChange={(event) => {
+                    setSectionId(event.target.value);
+                    setDirect(null);
+                    clearProposal();
+                  }}
+                  className={inputClass}
+                >
+                  {sections.map((section) => (
+                    <option key={section.id} value={section.id}>
+                      {section.label}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </Field>
+            <Tabs
+              panelId={MODE_PANEL}
+              label={texts.modes.label}
+              tabs={[
+                { id: "change", label: texts.modes.change },
+                { id: "direct", label: texts.modes.direct },
+              ]}
+              value={editMode}
+              onChange={(mode) => {
+                setEditMode(mode);
                 clearProposal();
               }}
-              className="min-w-0 max-w-full flex-1 rounded-lg border border-white/10 bg-black/60 px-3 py-2 text-sm text-white focus:border-cyan/50 focus:outline-none"
-            >
-              {sections.map((section) => (
-                <option key={section.id} value={section.id}>
-                  {section.label}
-                </option>
-              ))}
-            </select>
+              className="justify-self-start bg-paper"
+            />
           </div>
 
-          <div role="tablist" aria-label="How to edit" className="mt-3 flex gap-1 border-b border-white/10">
-            {[
-              ["change", "Describe a change"],
-              ["direct", "Edit directly"],
-            ].map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                role="tab"
-                aria-selected={editMode === value}
-                onClick={() => {
-                  setEditMode(value);
-                  clearProposal();
-                }}
-                className={`px-3 py-2 text-xs font-semibold ${editMode === value ? "border-b-2 border-cyan text-cyan" : "text-white/50 hover:text-white/80"}`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          {editMode === "change" ? (
-            <div className="mt-3">
-              <details className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
-                <summary className="cursor-pointer text-xs text-white/60">Current text of this section</summary>
-                <pre dir="auto" className="mt-2 max-h-48 overflow-auto whitespace-pre-wrap font-mono text-xs leading-relaxed text-white/70">
-                  {currentBody || "(empty)"}
-                </pre>
-              </details>
-              <textarea
-                aria-label="The change or the new text"
-                dir="auto"
-                value={change}
-                maxLength={ASSISTANT_LIMITS.maxAssistNoteChars}
-                onChange={(event) => setChange(event.target.value)}
-                onKeyDown={(event) => {
-                  if (!isCtrlEnter(event)) return;
-                  event.preventDefault();
-                  changeSection("add");
-                }}
-                placeholder="Write new text, or describe the change. e.g. Answers must be at most 2 lines. / أضف أنه يتحسن في العرض أمام الجمهور."
-                className="mt-3 h-24 w-full resize-y rounded-lg border border-white/10 bg-black/50 p-3 text-sm text-white focus:border-cyan/50 focus:outline-none"
-              />
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-                <label className="flex items-center gap-2 text-xs text-white/70">
-                  <input type="checkbox" checked={polish} onChange={(event) => setPolish(event.target.checked)} className="accent-cyan" />
-                  Polish with AI (matches the style, avoids duplicates and contradictions)
-                </label>
-                <div className="flex flex-wrap gap-2">
-                  <AiButton busy={busy} disabled={!change.trim()} onClick={() => changeSection("add")} plain={!polish}>
-                    Add to it
-                  </AiButton>
-                  <AiButton busy={busy} disabled={!change.trim()} onClick={() => changeSection("replace")} plain={!polish}>
-                    Replace it
-                  </AiButton>
+          <div id={MODE_PANEL} role="tabpanel" aria-label={texts.modes[editMode]}>
+            {editMode === "change" ? (
+              <div className="space-y-4">
+                <details className="rounded-md border border-rule bg-paper px-3 py-2">
+                  <summary className="cursor-pointer text-sm">{texts.currentText}</summary>
+                  <pre dir="auto" className="mt-2 max-h-48 overflow-auto whitespace-pre-wrap font-mono text-xs leading-relaxed text-soft">
+                    {currentBody || texts.emptySection}
+                  </pre>
+                </details>
+                <Field label={texts.change}>
+                  {(field) => (
+                    <textarea
+                      {...field}
+                      dir="auto"
+                      value={change}
+                      maxLength={ASSISTANT_LIMITS.maxAssistNoteChars}
+                      onChange={(event) => setChange(event.target.value)}
+                      onKeyDown={onCtrlEnter(() => changeSection("add"))}
+                      placeholder={texts.changePlaceholder}
+                      className={`${inputClass} min-h-24`}
+                    />
+                  )}
+                </Field>
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <Switch label={texts.polish} hint={texts.polishHint} checked={polish} onChange={setPolish} />
+                  <div className="flex flex-wrap gap-2">
+                    <Button {...aiLook} busy={busy} disabled={!change.trim()} onClick={() => changeSection("add")}>
+                      {busy ? texts.thinking : texts.addTo}
+                    </Button>
+                    <Button {...aiLook} disabled={busy || !change.trim()} onClick={() => changeSection("replace")}>
+                      {texts.replaceIt}
+                    </Button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ) : (
-            <div className="mt-3">
-              <textarea
-                aria-label={`Text of ${selected.label}`}
-                dir="auto"
-                value={direct ?? currentBody}
-                onChange={(event) => setDirect(event.target.value)}
-                spellCheck={false}
-                className="h-48 w-full resize-y rounded-lg border border-white/10 bg-black/50 p-3 font-mono text-sm leading-relaxed text-white focus:border-cyan/50 focus:outline-none"
-              />
-              <div className="mt-2 flex justify-end">
-                <button
-                  type="button"
-                  onClick={previewDirect}
-                  disabled={direct === null || direct === currentBody}
-                  className="rounded-lg border border-cyan/40 px-4 py-2 text-sm font-semibold text-cyan transition-colors hover:bg-cyan/10 disabled:opacity-40"
-                >
-                  Preview changes
-                </button>
-              </div>
-            </div>
-          )}
+            ) : (
+              <>
+                <textarea
+                  aria-label={format(texts.directLabel, { label: selected.label })}
+                  dir="auto"
+                  value={direct ?? currentBody}
+                  onChange={(event) => setDirect(event.target.value)}
+                  spellCheck={false}
+                  className={`${inputClass} min-h-48 font-mono !text-sm`}
+                />
+                <div className="mt-3 flex justify-end">
+                  <Button onClick={previewDirect} disabled={direct === null || direct === currentBody}>
+                    {texts.previewDirect}
+                  </Button>
+                </div>
+              </>
+            )}
+          </div>
         </div>
       )}
 
-      {error && (
-        <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">
-          {error}
-        </p>
-      )}
+      {error && <Note>{error}</Note>}
 
       {proposal && (
         <ProposalCard
@@ -296,89 +291,67 @@ export default function PromptAssistant({ prompt, disabled = false, onApply }) {
   );
 }
 
+function proposalTitle(result, texts) {
+  const label = result.section?.label;
+  if (result.unchanged) return label ? format(texts.coveredIn, { label }) : texts.covered;
+  if (result.section.isNew) return format(texts.newSection, { label });
+  return format(result.removed.length > 0 ? texts.willChange : texts.willAdd, { label });
+}
+
 /** What the AI (or you) suggested: where it goes and exactly which lines change. */
 function ProposalCard({ proposal, sections, busy, onEdit, onApply, onMove, onCancel }) {
+  const { t } = useAdminText();
+  const texts = t.assist;
   const { result, plan, note, edited } = proposal;
-  const label = result.section?.label;
-  const title = result.unchanged
-    ? label
-      ? `Already covered in «${label}»`
-      : "Already covered"
-    : result.section.isNew
-      ? `New section «${label}»`
-      : result.removed.length > 0
-        ? `Will change «${label}»`
-        : `Will be added to «${label}»`;
   const canMove = Boolean(note) && !result.section?.isNew;
+  const lineClass = "flex gap-2 whitespace-pre-wrap break-words px-3 py-1";
 
   return (
-    <div role="region" aria-label="Suggested change" className="rounded-xl border border-white/15 bg-black/40 p-4">
-      <p className="text-sm font-semibold text-cyan" dir="auto">
-        {title}
-      </p>
+    <div role="region" aria-label={texts.suggestion} className="backstage-in rounded-md border border-ink p-4">
+      <p className="font-semibold">{proposalTitle(result, texts)}</p>
       {plan.explanation && (
-        <p className="mt-1 text-xs text-white/60" dir="auto">
+        <p className="mt-1 text-sm leading-6 text-soft" dir="auto">
           {plan.explanation}
         </p>
       )}
 
       {!result.unchanged && (
-        <div className="mt-3 overflow-hidden rounded-lg border border-white/10 font-mono text-xs leading-relaxed">
+        <div className="mt-3 overflow-hidden rounded border border-rule font-mono text-xs leading-relaxed">
           {result.removed.map((line, index) => (
-            <p key={`r${index}`} dir="auto" className="whitespace-pre-wrap bg-red-500/10 px-3 py-1 text-red-200/90 line-through decoration-red-300/50">
-              <span aria-hidden="true" className="me-2 select-none text-red-400 no-underline">−</span>
-              {line || " "}
+            <p key={`r${index}`} dir="auto" className={`${lineClass} bg-danger/10 text-danger`}>
+              <span aria-hidden="true" className="select-none">−</span>
+              <span className="min-w-0 line-through">{line || " "}</span>
             </p>
           ))}
           {edited === null ? (
             result.added.map((line, index) => (
-              <p key={`a${index}`} dir="auto" className="whitespace-pre-wrap bg-emerald-500/10 px-3 py-1 text-emerald-100">
-                <span aria-hidden="true" className="me-2 select-none text-emerald-400">+</span>
-                {line || " "}
+              <p key={`a${index}`} dir="auto" className={`${lineClass} bg-good/10`}>
+                <span aria-hidden="true" className="select-none text-good">+</span>
+                <span className="min-w-0">{line || " "}</span>
               </p>
             ))
           ) : (
-            <textarea
-              aria-label="Edit the new text"
-              dir="auto"
-              value={edited}
-              onChange={(event) => onEdit(event.target.value)}
-              className="block h-32 w-full resize-y bg-emerald-500/10 p-3 text-xs text-emerald-50 focus:outline-none"
-            />
+            <textarea aria-label={texts.editLabel} dir="auto" value={edited} onChange={(event) => onEdit(event.target.value)} className="block h-32 w-full resize-y bg-good/10 p-3 -outline-offset-2" />
           )}
         </div>
       )}
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         {!result.unchanged && (
-          <button
-            type="button"
-            onClick={onApply}
-            disabled={busy}
-            className="rounded-lg bg-cyan px-4 py-2 text-sm font-bold text-black transition-colors hover:bg-cyan/80 disabled:opacity-40"
-          >
-            Apply to draft
-          </button>
+          <Button look="primary" onClick={onApply} disabled={busy}>
+            {texts.apply}
+          </Button>
         )}
-        {!result.unchanged && edited === null && (
-          <button
-            type="button"
-            onClick={() => onEdit(result.added.join("\n"))}
-            className="rounded-lg border border-white/15 px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/40"
-          >
-            Edit the text
-          </button>
-        )}
+        {!result.unchanged && edited === null && <Button onClick={() => onEdit(result.added.join("\n"))}>{texts.editText}</Button>}
         {canMove && (
           <select
-            aria-label={result.unchanged ? "Add it anyway to a section" : "Put it in another section"}
-            dir="auto"
+            aria-label={result.unchanged ? texts.addAnyway : texts.moveTo}
             value=""
             disabled={busy}
             onChange={(event) => onMove(event.target.value)}
-            className="rounded-lg border border-white/15 bg-black/60 px-3 py-2 text-sm text-white/80"
+            className="min-h-10 max-w-full rounded-md border border-edge bg-paper px-3 text-sm hover:border-ink"
           >
-            <option value="">{result.unchanged ? "Add it anyway to…" : "Put it in another section…"}</option>
+            <option value="">{result.unchanged ? texts.addAnyway : texts.moveTo}</option>
             {sections
               .filter((section) => section.id !== result.section?.id)
               .map((section) => (
@@ -388,45 +361,10 @@ function ProposalCard({ proposal, sections, busy, onEdit, onApply, onMove, onCan
               ))}
           </select>
         )}
-        <button type="button" onClick={onCancel} className="px-3 py-2 text-sm text-white/50 transition-colors hover:text-white">
-          {result.unchanged ? "Close" : "Cancel"}
-        </button>
+        <Button look="quiet" onClick={onCancel}>
+          {result.unchanged ? t.common.close : t.common.cancel}
+        </Button>
       </div>
     </div>
-  );
-}
-
-function ToolbarButton({ active, disabled, onClick, children }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-pressed={active}
-      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold transition-colors disabled:opacity-40 ${
-        active ? "border-cyan bg-cyan/15 text-cyan" : "border-white/15 text-white/80 hover:border-cyan/50 hover:text-cyan"
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
-
-function AiButton({ busy, disabled, onClick, plain = false, children }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={busy || disabled}
-      aria-busy={busy}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-cyan/40 bg-cyan/10 px-3 py-2 text-sm font-semibold text-cyan transition-colors hover:bg-cyan/20 disabled:cursor-not-allowed disabled:opacity-50"
-    >
-      {busy ? (
-        <span aria-hidden="true" className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-cyan border-t-transparent" />
-      ) : (
-        !plain && <span aria-hidden="true">✨</span>
-      )}
-      {busy ? "Thinking…" : children}
-    </button>
   );
 }

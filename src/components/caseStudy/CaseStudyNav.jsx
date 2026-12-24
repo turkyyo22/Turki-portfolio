@@ -85,7 +85,7 @@ export default function CaseStudyNav({ lang, slug, copy, accentDict }) {
             hrefLang={otherLang}
             lang={otherLang}
             title={copy.switchLanguage}
-            className="shrink-0 whitespace-nowrap rounded-lg border border-cyan/50 bg-glass px-2 py-1.5 font-mono text-xs text-cyan transition-all duration-200 hover:bg-cyan/15 sm:px-3 sm:text-sm"
+            className="shrink-0 whitespace-nowrap rounded-lg border border-cyan/50 bg-glass px-2 py-1.5 font-label text-xs text-cyan transition-all duration-200 hover:bg-cyan/15 sm:px-3 sm:text-sm"
           >
             {lang === "en" ? "عربي" : "English"}
           </Link>

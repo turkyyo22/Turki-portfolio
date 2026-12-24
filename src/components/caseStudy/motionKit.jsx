@@ -83,7 +83,7 @@ export function CaseSection({ id, eyebrow, title, lead, children }) {
     <section id={id} aria-labelledby={`${id}-title`} className="w-full pt-28 md:pt-36">
       <div className="mb-10 max-w-3xl md:mb-14">
         <Reveal y={12}>
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-cyan/80 rtl:text-sm rtl:font-semibold rtl:tracking-normal rtl:[font-family:inherit]">{eyebrow}</p>
+          <p className="mb-3 font-label text-xs font-medium uppercase tracking-[0.14em] text-cyan rtl:text-sm rtl:tracking-normal">{eyebrow}</p>
         </Reveal>
         <h2 id={`${id}-title`} className="text-balance text-3xl font-bold leading-tight text-white md:text-5xl md:leading-[1.15]">
           <RisingWords text={title} />

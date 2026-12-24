@@ -76,7 +76,7 @@ export default function QuickCarHero({ copy, isRtl }) {
         </dl>
         <ul aria-label={copy.stackLabel} className="mt-7 flex flex-wrap gap-2">
           {STACK.map((name) => (
-            <li key={name} className="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-mono text-[11px] text-white/70">
+            <li key={name} className="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-label text-[11px] text-white/70">
               <bdi>{name}</bdi>
             </li>
           ))}
