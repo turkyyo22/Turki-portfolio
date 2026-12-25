@@ -6,6 +6,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { useRouter } from "next/navigation";
 
 import CoreBot from "@/components/assistant/CoreBot";
+import { lookAtCursor } from "@/lib/botLook";
 import { auth } from "@/lib/firebase";
 import { useAdminText } from "./AdminText";
 import Button from "./ui/Button";
@@ -13,8 +14,6 @@ import Field, { inputClass } from "./ui/Field";
 import Icon from "./ui/Icon";
 
 const ADMIN_EMAIL = process.env.NEXT_PUBLIC_FIREBASE_ADMIN_EMAIL;
-
-const clampUnit = (value) => Math.max(-1, Math.min(1, value));
 
 /** The stage door: the site's robot on its dark stage, and the key to the workshop behind it. */
 export default function SignIn() {
@@ -27,13 +26,6 @@ export default function SignIn() {
   const texts = t.login;
 
   // The robot watches the cursor, except while the key is being typed.
-  const watch = (event) => {
-    const bot = botRef.current;
-    if (!bot || event.pointerType === "touch") return;
-    const box = bot.getBoundingClientRect();
-    bot.style.setProperty("--look-x", clampUnit((event.clientX - (box.left + box.width / 2)) / 300).toFixed(2));
-    bot.style.setProperty("--look-y", clampUnit((event.clientY - (box.top + box.height / 2)) / 300).toFixed(2));
-  };
   const looksAway = mood === "typing";
   const away = lang === "ar" ? 1 : -1;
   const look = looksAway ? { "--bot-look-x": away, "--bot-look-y": -1 } : { "--bot-look-x": "var(--look-x, 0)", "--bot-look-y": "var(--look-y, 0)" };
@@ -53,7 +45,7 @@ export default function SignIn() {
   };
 
   return (
-    <main onPointerMove={watch} className="grid min-h-dvh grid-rows-[minmax(15rem,34dvh)_1fr] lg:grid-cols-2 lg:grid-rows-1">
+    <main onPointerMove={(event) => lookAtCursor(botRef.current, event)} className="grid min-h-dvh grid-rows-[minmax(15rem,34dvh)_1fr] lg:grid-cols-2 lg:grid-rows-1">
       <section data-stage="" aria-label={texts.stage} className="relative isolate grid place-items-center overflow-hidden">
         {/* The light over the robot opens up once the key fits. */}
         <span

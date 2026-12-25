@@ -52,16 +52,24 @@ export function currentAccent() {
   return isAccent(id) ? id : DEFAULT_ACCENT;
 }
 
+/** Colours the page and tells the parts drawn in JavaScript. */
+function paint(id) {
+  const root = document.documentElement;
+  if (id === DEFAULT_ACCENT) root.removeAttribute(ATTRIBUTE);
+  else root.setAttribute(ATTRIBUTE, id);
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+// What the visitor picked since the page loaded. The saved value is usually the
+// same, but there is none when storage is blocked.
+let picked = null;
+
 /** Switches the page to `id` and remembers it for the visitor's next visit. */
 export function setAccent(id) {
   if (!isAccent(id) || id === currentAccent()) return;
+  picked = id;
 
-  const apply = () => {
-    const root = document.documentElement;
-    if (id === DEFAULT_ACCENT) root.removeAttribute(ATTRIBUTE);
-    else root.setAttribute(ATTRIBUTE, id);
-    window.dispatchEvent(new Event(CHANGE_EVENT));
-  };
+  const apply = () => paint(id);
   // Where the browser supports it, the old colours fade into the new ones.
   if (typeof document.startViewTransition === "function") {
     const transition = document.startViewTransition(apply);
@@ -78,6 +86,22 @@ export function setAccent(id) {
   } catch {
     // Storage can be blocked (private windows, strict settings); the colour still applies to this visit.
   }
+}
+
+/**
+ * Puts the visitor's colour back after a language switch. React then builds the
+ * page's <html> again without data-accent, and the <head> script above runs only
+ * when a page loads. AccentKeeper.jsx calls this before the new page is painted.
+ */
+export function restoreAccent() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem(STORAGE_KEY);
+  } catch {
+    // Storage is blocked; `picked` still knows this visit's choice.
+  }
+  const { id } = accentById(picked ?? saved);
+  if (id !== currentAccent()) paint(id);
 }
 
 /** Calls `handler` after every colour change. Returns a function that stops listening. */

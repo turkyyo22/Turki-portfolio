@@ -335,5 +335,19 @@
     "status": "System Status: Online",
     "version": "v{version}",
     "admin": "Admin sign-in"
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "text": "The link may be old, or missing a letter.",
+    "linksLabel": "Where to go next",
+    "home": "Back to the home page",
+    "says": "T.A says:",
+    "poke": "Poke T.A",
+    "remarks": [
+      "I looked everywhere, even under the keyboard.",
+      "I didn't eat it. I don't even eat.",
+      "Turki says it's a typo. I say it ran away.",
+      "Poking me won't bring it back. But I admire your persistence."
+    ]
   }
 }

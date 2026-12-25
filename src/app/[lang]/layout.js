@@ -1,26 +1,11 @@
-import { Readex_Pro, Tajawal } from "next/font/google";
-
+import AccentKeeper from "@/components/AccentKeeper";
 import MotionProvider from "@/components/MotionProvider";
 import { getDictionary } from "@/get-dictionary";
 import { applySavedAccentScript } from "@/lib/accent";
 import { LOCALES, directionOf } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
+import { arabic, label } from "../fonts";
 import "../globals.css";
-
-const arabic = Tajawal({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
-
-// The small labels (section names, dates, the footer), in both languages. Not
-// preloaded: the browser fetches only the alphabet the page uses.
-const label = Readex_Pro({
-  subsets: ["arabic", "latin"],
-  variable: "--font-label",
-  display: "swap",
-  preload: false,
-});
 
 // Only /en and /ar exist; anything else is a 404 instead of a half-rendered page.
 export const dynamicParams = false;
@@ -80,6 +65,7 @@ export default async function RootLayout({ children, params }) {
         <script dangerouslySetInnerHTML={{ __html: resetScrollOnReload + applySavedAccentScript }} />
       </head>
       <body className={bodyFont}>
+        <AccentKeeper lang={lang} />
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
