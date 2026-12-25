@@ -6,8 +6,11 @@ import ScrollToTop from "@/components/ScrollToTop";
 import CaseStudyEnd from "./CaseStudyEnd";
 import CaseStudyNav from "./CaseStudyNav";
 
-/** What every case-study page shares: its bar, background, closing section, footer and the assistant. */
-export default function CaseStudyPage({ lang, slug, copy, dict, children }) {
+/**
+ * What every case-study page shares: its bar, background, closing section, footer and the assistant.
+ * `greeting` is false on a page where the assistant is already on stage.
+ */
+export default function CaseStudyPage({ lang, slug, copy, dict, greeting = true, children }) {
   return (
     // "clip" rather than "hidden": parts of the pages stick while the page scrolls.
     <div className="relative min-h-screen overflow-x-clip">
@@ -31,7 +34,7 @@ export default function CaseStudyPage({ lang, slug, copy, dict, children }) {
       <Footer dict={dict.footer} lang={lang} />
       <div className="case-chrome">
         <MouseSpotlight />
-        <AssistantWidget lang={lang} dict={{ ...dict.assistant, suggestions: copy.end.questions }} />
+        <AssistantWidget lang={lang} dict={{ ...dict.assistant, suggestions: copy.end.questions }} greeting={greeting} />
         <ScrollToTop label={dict.nav.home} />
       </div>
     </div>

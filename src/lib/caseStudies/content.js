@@ -20,6 +20,10 @@ const texts = {
     en: () => import("../../../dictionaries/case-studies/cv-builder.en.json"),
     ar: () => import("../../../dictionaries/case-studies/cv-builder.ar.json"),
   },
+  "ta-core": {
+    en: () => import("../../../dictionaries/case-studies/ta-core.en.json"),
+    ar: () => import("../../../dictionaries/case-studies/ta-core.ar.json"),
+  },
 };
 
 /** A case study's text in one language. */

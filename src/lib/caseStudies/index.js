@@ -2,7 +2,7 @@ import { safeUrl } from "@/lib/content/normalize";
 
 // Which projects have a full case-study page, by the project's slug.
 // The page itself lives in src/app/[lang]/projects/<slug>/page.js.
-export const CASE_STUDIES = ["munset", "car-rental", "portfolio", "cv-builder"];
+export const CASE_STUDIES = ["munset", "car-rental", "portfolio", "cv-builder", "ta-core"];
 
 export const hasCaseStudy = (slug) => CASE_STUDIES.includes(slug);
 
