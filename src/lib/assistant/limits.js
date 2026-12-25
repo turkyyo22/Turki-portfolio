@@ -9,6 +9,9 @@ export const ASSISTANT_LIMITS = Object.freeze({
   maxProjectContentChars: 1500, // per project and language, when projects are added to the prompt
 });
 
+/** Questions one visitor may ask before being told to wait. */
+export const CHAT_RATE = Object.freeze({ perMinute: 10, perHour: 60 });
+
 export const ASSISTANT_SETTINGS_DOC = "settings/assistant";
 export const ASSISTANT_HISTORY_DOC = "settings/assistantHistory";
 export const ASSISTANT_HISTORY_SIZE = 10;

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-import { ASSISTANT_HISTORY_SIZE } from "@/lib/assistant/limits";
+import { ASSISTANT_HISTORY_SIZE, CHAT_RATE } from "@/lib/assistant/limits";
 import { validateChatRequest } from "@/lib/assistant/validateChatRequest";
 import ar from "../../../dictionaries/case-studies/portfolio.ar.json";
 import en from "../../../dictionaries/case-studies/portfolio.en.json";
@@ -134,8 +134,9 @@ describe("what the page says about the site", () => {
 
   it("each visitor has 10 questions a minute and 60 an hour", () => {
     const route = read("src/app/api/chat/route.js");
-    expect(route).toMatch(/limit: 10, windowMs: 60_000 /);
-    expect(route).toMatch(/limit: 60, windowMs: 60 \* 60_000 /);
+    expect(route).toMatch(/limit: CHAT_RATE\.perMinute, windowMs: 60_000 /);
+    expect(route).toMatch(/limit: CHAT_RATE\.perHour, windowMs: 60 \* 60_000 /);
+    expect(CHAT_RATE).toEqual({ perMinute: 10, perHour: 60 });
     for (const copy of [en, ar]) expect(copy.gates.always.limit.text).toMatch(/10.*60/);
   });
 

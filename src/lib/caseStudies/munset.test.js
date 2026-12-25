@@ -117,7 +117,7 @@ describe("the case study's drawings", () => {
 
 describe("case study links", () => {
   it("knows which projects have one", () => {
-    expect(CASE_STUDIES).toEqual(["munset", "car-rental", "portfolio", "cv-builder"]);
+    expect(CASE_STUDIES).toEqual(["munset", "car-rental", "portfolio", "cv-builder", "ta-core"]);
     expect(hasCaseStudy("munset")).toBe(true);
     expect(hasCaseStudy("")).toBe(false);
     expect(caseStudyPath("ar", "munset")).toBe("/ar/projects/munset");

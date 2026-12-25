@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { normalizePost } from "@/lib/content/normalize";
-import { buildSystemPrompt, formatProjects } from "./buildSystemPrompt";
+import { ABOUT_SELF, buildSystemPrompt, formatProjects } from "./buildSystemPrompt";
 import { GUARDRAILS } from "./guardrails";
 import { ASSISTANT_LIMITS } from "./limits";
 import { classifyModelError, providerOptionsFor, resolveModelId } from "./model";
@@ -30,13 +30,19 @@ describe("buildSystemPrompt", () => {
 
   it("tells the model the site language, just before the guardrails", () => {
     const prompt = buildSystemPrompt({ prompt: "Base", siteLanguage: "en" });
-    expect(prompt).toBe(`Base\n\n---\n\n### Conversation context\nThe visitor is browsing the English version of the website. Site language: English.\n\n---\n\n${GUARDRAILS}`);
+    expect(prompt).toBe(`Base\n\n---\n\n${ABOUT_SELF}\n\n---\n\n### Conversation context\nThe visitor is browsing the English version of the website. Site language: English.\n\n---\n\n${GUARDRAILS}`);
     expect(buildSystemPrompt({ prompt: "Base", siteLanguage: "fr" })).not.toContain("Conversation context");
+  });
+
+  it("lets the assistant talk about itself, within the locked rules", () => {
+    const prompt = buildSystemPrompt({ prompt: "Base" });
+    expect(prompt).toContain("Turki built you to learn how to connect AI");
+    expect(GUARDRAILS).toContain("yourself (T.A Core)");
   });
 
   it("leaves out empty sections", () => {
     const prompt = buildSystemPrompt({ prompt: "Base", posts: [], hasCv: false });
-    expect(prompt).toBe(`Base\n\n---\n\n${GUARDRAILS}`);
+    expect(prompt).toBe(`Base\n\n---\n\n${ABOUT_SELF}\n\n---\n\n${GUARDRAILS}`);
   });
 
   it("clips long project write-ups", () => {

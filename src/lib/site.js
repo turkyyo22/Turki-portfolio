@@ -3,4 +3,4 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://turki-portfolio-seven.vercel.app").replace(/\/+$/, "");
 
 /** The site's version, shown in the footer. Keep it the same as in package.json (a test checks). */
-export const SITE_VERSION = "3.0.0";
+export const SITE_VERSION = "3.1.0";

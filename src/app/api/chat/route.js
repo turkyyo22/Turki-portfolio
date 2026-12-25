@@ -2,6 +2,7 @@ import { google } from "@ai-sdk/google";
 import { streamText } from "ai";
 
 import { buildSystemPrompt } from "@/lib/assistant/buildSystemPrompt";
+import { CHAT_RATE } from "@/lib/assistant/limits";
 import { classifyModelError, providerOptionsFor, resolveModelId } from "@/lib/assistant/model";
 import { validateChatRequest, validateDraftPrompt } from "@/lib/assistant/validateChatRequest";
 import { clientKey, createRateLimiter } from "@/lib/rateLimit";
@@ -12,8 +13,8 @@ import { getCvFile, getPosts } from "@/lib/server/content";
 export const maxDuration = 30;
 
 const MAX_BODY_BYTES = 64 * 1024;
-const perMinute = createRateLimiter({ limit: 10, windowMs: 60_000 });
-const perHour = createRateLimiter({ limit: 60, windowMs: 60 * 60_000 });
+const perMinute = createRateLimiter({ limit: CHAT_RATE.perMinute, windowMs: 60_000 });
+const perHour = createRateLimiter({ limit: CHAT_RATE.perHour, windowMs: 60 * 60_000 });
 
 function jsonError(status, error, headers = {}) {
   return Response.json({ error }, { status, headers: { "Cache-Control": "no-store", ...headers } });

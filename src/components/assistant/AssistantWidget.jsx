@@ -43,8 +43,9 @@ function rememberIntroSeen() {
 /**
  * The floating assistant: launcher button, first-visit 3D intro and chat panel.
  * Anything on the page can open it with `askAssistant()` (see lib/assistant/events).
+ * With `greeting` off, the intro waits for another page.
  */
-export default function AssistantWidget({ lang, dict }) {
+export default function AssistantWidget({ lang, dict, greeting = true }) {
   const [isOpen, setIsOpen] = useState(false);
   const [intro, setIntro] = useState("pending"); // pending | visible | done
   const [hasUnread, setHasUnread] = useState(false);
@@ -110,13 +111,13 @@ export default function AssistantWidget({ lang, dict }) {
 
   // Play the intro once per visit, shortly after the page appears.
   useEffect(() => {
-    if (introAlreadySeen()) return undefined;
+    if (!greeting || introAlreadySeen()) return undefined;
     const id = window.setTimeout(() => {
       setIntro((state) => (state === "pending" ? "visible" : state));
       loadChatPanel(); // warm the chat code while the intro plays
     }, INTRO_DELAY_MS);
     return () => window.clearTimeout(id);
-  }, []);
+  }, [greeting]);
 
   const dismissIntro = useCallback(() => finishIntro("dismissed"), [finishIntro]);
   const closeChat = useCallback(() => setIsOpen(false), []);
