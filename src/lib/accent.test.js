@@ -187,3 +187,64 @@ describe("setAccent", () => {
     expect(currentAccent()).toBe(DEFAULT_ACCENT);
   });
 });
+
+describe("restoreAccent", () => {
+  /** The module as it is right after a page load, before the visitor picks anything. */
+  async function loadAgain() {
+    vi.resetModules();
+    return import("@/lib/accent");
+  }
+
+  it("puts the picked colour back when a language switch drops it, and tells listeners", async () => {
+    const browser = useFakeBrowser();
+    const accent = await loadAgain();
+    accent.setAccent("purple");
+    const listener = vi.fn();
+    accent.onAccentChange(listener);
+
+    browser.attributes.delete("data-accent"); // React builds <html> again without it
+    accent.restoreAccent();
+
+    expect(browser.attributes.get("data-accent")).toBe("purple");
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  it("uses the colour from an earlier visit when none was picked on this one", async () => {
+    const browser = useFakeBrowser({ saved: "mint" });
+    const accent = await loadAgain();
+    accent.restoreAccent();
+    expect(browser.attributes.get("data-accent")).toBe("mint");
+  });
+
+  it("remembers this visit's choice when storage is blocked", async () => {
+    const browser = useFakeBrowser({ storageBlocked: true });
+    const accent = await loadAgain();
+    accent.setAccent("amber");
+    browser.attributes.delete("data-accent");
+    accent.restoreAccent();
+    expect(browser.attributes.get("data-accent")).toBe("amber");
+  });
+
+  it("stays on the default after the visitor goes back to it", async () => {
+    const browser = useFakeBrowser({ saved: "purple" });
+    const accent = await loadAgain();
+    accent.setAccent("purple");
+    accent.setAccent(DEFAULT_ACCENT);
+    accent.restoreAccent();
+    expect(browser.attributes.has("data-accent")).toBe(false);
+  });
+
+  it.each([
+    ["nothing is saved", { saved: null }],
+    ["an unknown value is saved", { saved: "red" }],
+    ["storage is blocked", { storageBlocked: true }],
+  ])("leaves the page alone when %s", async (_, options) => {
+    const browser = useFakeBrowser(options);
+    const accent = await loadAgain();
+    const listener = vi.fn();
+    accent.onAccentChange(listener);
+    accent.restoreAccent();
+    expect(browser.attributes.has("data-accent")).toBe(false);
+    expect(listener).not.toHaveBeenCalled();
+  });
+});

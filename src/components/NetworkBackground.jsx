@@ -67,10 +67,16 @@ export function Network({ options }) {
     return () => window.clearTimeout(id);
   }, []);
 
-  if (!ready) return null;
+  // The library adds its canvas to the page first and pins it behind the content a
+  // moment later. This layer is out of the page's flow from the start, so the canvas
+  // never pushes the content down, even in a browser where the network can't start.
   return (
-    <ParticlesProvider init={initEngine}>
-      <Particles id="tsparticles" options={options} />
-    </ParticlesProvider>
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[-1]">
+      {ready && (
+        <ParticlesProvider init={initEngine}>
+          <Particles id="tsparticles" options={options} />
+        </ParticlesProvider>
+      )}
+    </div>
   );
 }

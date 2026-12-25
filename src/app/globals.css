@@ -468,6 +468,74 @@ body:has([data-plain-page]) .case-chrome {
   animation: classic-nudge 1.4s ease-in-out infinite;
 }
 
+/* The 404 page (see LostPage.jsx) is one file with both languages; <html lang> shows one. */
+html[lang="en"] .lost-page:not([lang="en"]),
+html[lang="ar"] .lost-page:not([lang="ar"]) {
+  display: none;
+}
+
+/* T.A Core's eyes sweep from side to side until there is a cursor to follow. The
+   variable is registered so that browsers can animate it smoothly. */
+@property --search-x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes lost-search {
+  0%,
+  10%,
+  90%,
+  100% {
+    --search-x: 0;
+  }
+  22%,
+  42% {
+    --search-x: -1;
+  }
+  58%,
+  78% {
+    --search-x: 1;
+  }
+}
+
+/* One digit fails now and then like a tired neon sign: two dips, then a long rest. */
+@keyframes lost-flicker {
+  0%,
+  86%,
+  90%,
+  94%,
+  100% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 0.35;
+  }
+  92% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes lost-remark {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.lost-search {
+  animation: lost-search 6s ease-in-out infinite;
+}
+
+.lost-flicker {
+  animation: lost-flicker 7s linear infinite;
+}
+
+.lost-remark {
+  display: inline-block;
+  animation: lost-remark 0.35s ease-out;
+}
+
 /* Honour the visitor's "reduce motion" setting for CSS animations too */
 @media (prefers-reduced-motion: reduce) {
   *,
