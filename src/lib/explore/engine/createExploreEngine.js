@@ -1,4 +1,4 @@
-import { ACESFilmicToneMapping, CubeCamera, FogExp2, HalfFloatType, LinearMipmapLinearFilter, PerspectiveCamera, Scene, Vector2, Vector3, WebGLCubeRenderTarget, WebGLRenderTarget, WebGLRenderer } from "three";
+import { ACESFilmicToneMapping, CubeCamera, FogExp2, HalfFloatType, LinearMipmapLinearFilter, Mesh, PerspectiveCamera, PlaneGeometry, Scene, Vector2, Vector3, WebGLCubeRenderTarget, WebGLRenderTarget, WebGLRenderer } from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
@@ -183,6 +183,8 @@ export async function createExploreEngine(options) {
   const life = { disposed: false };
 
   const renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  // Asking the graphics card for its error reports makes the page wait for it.
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV === "development";
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.25;
   const canvas = renderer.domElement;
@@ -201,9 +203,33 @@ export async function createExploreEngine(options) {
   let lights = null;
   let skyPicture = null;
   let mirror = null;
+  // --- Glow: the scene is drawn into a buffer, bright parts are blurred over it ---
+  let composer = null;
+  let bloom = null;
+  let grain = null;
+  if (settings.bloom) {
+    composer = new EffectComposer(renderer, new WebGLRenderTarget(2, 2, { type: HalfFloatType, samples: settings.samples }));
+    composer.addPass(new RenderPass(scene, camera));
+    bloom = new UnrealBloomPass(new Vector2(2, 2), 0.36, 0.45, 1.05);
+    bloom.materialHighPassFilter.fragmentShader = BRIGHT_PASS;
+    bloom.highPassUniforms.smoothWidth.value = 0.35;
+    composer.addPass(bloom);
+    composer.addPass(new OutputPass());
+    if (settings.detail) {
+      grain = new ShaderPass(GRAIN);
+      composer.addPass(grain);
+    }
+  }
+  const disposeGlow = () => {
+    if (!composer) return;
+    for (const pass of composer.passes) pass.dispose?.();
+    composer.dispose();
+  };
+
   const abandon = () => {
     life.disposed = true;
     disposeScene(scene);
+    disposeGlow();
     lights?.dispose();
     skyPicture?.dispose();
     mirror?.dispose();
@@ -212,11 +238,31 @@ export async function createExploreEngine(options) {
     renderer.forceContextLoss();
     return null;
   };
+  // Prepares the materials of `root` for the graphics card, without holding up the page.
+  // The buffer has to be the one the city is really drawn into: three.js writes a
+  // different program for the screen than for a buffer, and preparing the wrong one
+  // means doing it all again, with the page frozen, when the first frame is drawn.
+  // The same goes for the haze, so parts of the city name the `place` they will stand in.
+  const prepare = (root, place = null) => {
+    renderer.setRenderTarget(composer ? composer.readBuffer : null);
+    const ready = renderer.compileAsync(root, camera, place);
+    renderer.setRenderTarget(null);
+    return ready;
+  };
   const progress = async (fraction) => {
     onProgress?.(fraction);
     await nextFrame();
     return cancelled();
   };
+
+  let glowReady = null;
+  if (bloom) {
+    const glowScene = new Scene();
+    // Like the sheet the glow is drawn on, which has no normals.
+    const sheet = new PlaneGeometry(2, 2).deleteAttribute("normal");
+    for (const material of [bloom.materialHighPassFilter, ...bloom.separableBlurMaterials, bloom.compositeMaterial]) glowScene.add(new Mesh(sheet, material));
+    glowReady = prepare(glowScene);
+  }
 
   // --- The route and the buildings the tour stops at ---
   const occupied = new Set(stops.map((stop) => stop.place));
@@ -229,7 +275,17 @@ export async function createExploreEngine(options) {
   const random = createRandom(20260112);
   const base = { scene, shared, palette, random, settings };
   const low = !settings.detail;
+  // The robot comes first because it brings the only real lights: three.js writes
+  // every material anew when the number of lights changes.
+  const guide = createGuide({ scene, palette, calm });
+  const robotParts = [];
+  scene.traverse((object) => {
+    if (object.isMesh && object.visible) robotParts.push(object);
+  });
   const kit = createKit({ scene, shared, low, coverage: settings.samples > 0 });
+  // The buildings' materials take the graphics card longest, so it starts on them
+  // now, and works on them while the streets are laid out below.
+  const buildings = prepare(kit.sample(), scene);
   lights = createLightField({ bounds: LIT_GROUND, size: settings.lightMap });
   const glows = createGlows(base);
   const air = createAir({ ...base, low });
@@ -242,8 +298,10 @@ export async function createExploreEngine(options) {
   skyPicture = new WebGLCubeRenderTarget(settings.sky, { type: HalfFloatType, generateMipmaps: true, minFilter: LinearMipmapLinearFilter });
   const probe = new CubeCamera(1, 3000, skyPicture);
   probe.position.set(0, 30, -340);
+  for (const part of robotParts) part.visible = false;
   sky.update(0, probe);
   probe.update(renderer, scene);
+  for (const part of robotParts) part.visible = true;
   shared.uEnv.value = skyPicture.texture;
   shared.uEnvLevels.value = Math.max(1, Math.log2(settings.sky) - 3);
 
@@ -277,7 +335,6 @@ export async function createExploreEngine(options) {
   shared.uLightArea.value = lights.area;
   kit.build();
   for (const batch of [glows, lamps, bollards, air]) batch.build();
-  const guide = createGuide({ scene, palette, calm });
   if (await progress(0.8)) return abandon();
 
   // --- The camera, along the route ---
@@ -303,32 +360,13 @@ export async function createExploreEngine(options) {
   const rig = createRig({ camera, path, stops: rigStops, finalePoint: new Vector3(0, 20, END_PLAZA.z) });
   const tour = createTour(rigStops.map((stop) => stop.s), path.length);
 
-  // --- Glow: the scene is drawn into a buffer, bright parts are blurred over it ---
   host.appendChild(canvas);
-  let composer = null;
-  let bloom = null;
-  let grain = null;
-  if (settings.bloom) {
-    composer = new EffectComposer(renderer, new WebGLRenderTarget(2, 2, { type: HalfFloatType, samples: settings.samples }));
-    composer.addPass(new RenderPass(scene, camera));
-    bloom = new UnrealBloomPass(new Vector2(2, 2), 0.36, 0.45, 1.05);
-    bloom.materialHighPassFilter.fragmentShader = BRIGHT_PASS;
-    bloom.highPassUniforms.smoothWidth.value = 0.35;
-    composer.addPass(bloom);
-    composer.addPass(new OutputPass());
-    if (settings.detail) {
-      grain = new ShaderPass(GRAIN);
-      composer.addPass(grain);
-    }
-  }
-
+  // Without the glow and the grain. The city is still drawn into the same buffer:
+  // drawing it straight to the screen would need every material prepared again,
+  // which freezes the picture for seconds just when the computer is already slow.
   const dropGlow = () => {
-    if (!composer) return;
-    for (const pass of composer.passes) pass.dispose?.();
-    composer.dispose();
-    composer = null;
-    bloom = null;
-    grain = null;
+    if (bloom) bloom.enabled = false;
+    if (grain) grain.enabled = false;
   };
 
   const dropMirror = () => {
@@ -627,7 +665,8 @@ export async function createExploreEngine(options) {
     tick(elapsed);
   };
 
-  await renderer.compileAsync(scene, camera);
+  // Every other material, before the first frame.
+  await Promise.all([buildings, glowReady, prepare(scene)]);
   if (await progress(1)) {
     observer.disconnect();
     window.removeEventListener("pointermove", onPointerMove);
@@ -691,7 +730,7 @@ export async function createExploreEngine(options) {
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerCancel);
       disposeScene(scene);
-      dropGlow();
+      disposeGlow();
       lights.dispose();
       skyPicture.dispose();
       mirror?.dispose();
