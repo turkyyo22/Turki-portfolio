@@ -1,13 +1,12 @@
 "use client";
 
 import { ViewTransition, useEffect } from "react";
-import { motion } from "framer-motion";
 
 import { askAssistant } from "@/lib/assistant/events";
 import { caseStudyTransition } from "@/lib/caseStudies";
 import { STACK } from "@/lib/caseStudies/taCore";
 import { scrollToId } from "@/lib/smoothScroll";
-import { EASE, Reveal, RisingWords } from "../motionKit";
+import { OpeningWords, Reveal } from "../motionKit";
 import { TaSeat, TaSpeech, useStage } from "./TaStage";
 
 const BASE = { mood: "happy", hands: "wave", act: "hello" };
@@ -31,16 +30,16 @@ export default function TaHero({ copy, isRtl }) {
     <>
       <header className="grid w-full items-center gap-4 pt-24 lg:min-h-[100svh] lg:grid-cols-[1.02fr_1fr] lg:gap-10 lg:pb-6">
         <div className="max-lg:order-2">
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="font-label text-sm font-medium uppercase tracking-[0.14em] text-cyan rtl:tracking-normal">
+          <p className="font-label text-sm font-medium uppercase tracking-[0.14em] text-cyan rtl:tracking-normal">
             {copy.eyebrow}
-          </motion.p>
+          </p>
           <h1 className="mt-4 text-balance text-4xl font-bold leading-[1.12] text-white sm:text-5xl xl:text-6xl xl:leading-[1.1] rtl:leading-[1.25]">
             <bdi dir="ltr" className="mb-2 block w-fit bg-gradient-to-r from-cyan to-blue bg-clip-text py-1 text-xl text-transparent sm:text-2xl">
               {copy.name}
             </bdi>
-            <RisingWords text={copy.title} delay={0.1} />
+            <OpeningWords text={copy.title} />
           </h1>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5, ease: EASE }}>
+          <div className="opening">
             <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted md:text-lg">{copy.lead}</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <button
@@ -60,7 +59,7 @@ export default function TaHero({ copy, isRtl }) {
                 {copy.ask}
               </button>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         <div className="flex flex-col items-center">

@@ -52,6 +52,20 @@ export function RisingWords({ text, delay = 0 }) {
   );
 }
 
+/**
+ * The headline a page opens with. Its words rise into place too, but with CSS alone:
+ * they can be read from the first paint, before any script has loaded.
+ */
+export function OpeningWords({ text }) {
+  return text.split(" ").map((word, index) => (
+    <Fragment key={`${word}-${index}`}>
+      <span className="opening opening-word" style={{ "--opening-delay": `${index * 0.05}s` }}>
+        {word}
+      </span>{" "}
+    </Fragment>
+  ));
+}
+
 /** A number that counts up when it is first seen. The page's HTML holds the final value. */
 export function CountUp({ value, duration = 1.4, ease = EASE, className = "" }) {
   const ref = useRef(null);

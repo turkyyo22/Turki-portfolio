@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 
 import AskAiCard from "@/components/AskAiCard";
 import { openAssistant } from "@/lib/assistant/events";
@@ -14,7 +13,6 @@ const secondaryButton =
 
 export default function Hero({ dict, lang, cvAvailable, chatPrivacy }) {
   const [isDownloading, setIsDownloading] = useState(false);
-  const fromStart = lang === "ar" ? 40 : -40;
 
   const handleDownload = async () => {
     setIsDownloading(true);
@@ -29,12 +27,7 @@ export default function Hero({ dict, lang, cvAvailable, chatPrivacy }) {
 
   return (
     <section className="relative grid w-full items-center gap-10 pt-6 lg:min-h-[78vh] lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-      <motion.div
-        initial={{ opacity: 0, x: fromStart }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-        className="space-y-6"
-      >
+      <div className="opening opening-start space-y-6">
         <p className="text-cyan tracking-widest rtl:tracking-normal uppercase text-sm font-semibold drop-shadow-[0_0_8px_rgb(var(--accent-cyan-rgb)/0.8)]">
           {dict.eyebrow}
         </p>
@@ -104,16 +97,11 @@ export default function Hero({ dict, lang, cvAvailable, chatPrivacy }) {
             <path fillRule="evenodd" d="M10 3a.75.75 0 01.75.75v10.638l3.96-4.158a.75.75 0 111.08 1.04l-5.25 5.5a.75.75 0 01-1.08 0l-5.25-5.5a.75.75 0 111.08-1.04l3.96 4.158V3.75A.75.75 0 0110 3z" clipRule="evenodd" />
           </svg>
         </button>
-      </motion.div>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0, x: -fromStart }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
-        className="w-full max-w-md lg:justify-self-end"
-      >
+      <div className="opening opening-end w-full max-w-md lg:justify-self-end">
         <AskAiCard dict={dict.aiCard} lang={lang} privacy={chatPrivacy} />
-      </motion.div>
+      </div>
     </section>
   );
 }

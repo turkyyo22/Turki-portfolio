@@ -536,8 +536,46 @@ html[lang="ar"] .lost-page:not([lang="ar"]) {
   animation: lost-remark 0.35s ease-out;
 }
 
+/* The first text of a page. It slides into place with CSS, so it starts with the
+   first paint instead of waiting for the scripts, and it is never invisible:
+   the visitor can read it at once. `--opening-x` / `--opening-y` set where it comes from. */
+@keyframes opening {
+  from {
+    transform: translate(var(--opening-x, 0), var(--opening-y, 0)) rotate(var(--opening-turn, 0deg));
+  }
+}
+
+.opening {
+  --opening-y: 1.25rem;
+  animation: opening 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--opening-delay, 0s) backwards;
+}
+
+/* Along the reading direction, and from the other side with .opening-end. */
+.opening-start,
+.opening-end {
+  --opening-x: -2.5rem;
+  --opening-y: 0;
+}
+
+[dir="rtl"] .opening-start,
+[dir="ltr"] .opening-end {
+  --opening-x: 2.5rem;
+}
+
+/* One word of a headline. */
+.opening-word {
+  --opening-y: 0.5em;
+  --opening-turn: 4deg;
+  display: inline-block;
+}
+
 /* Honour the visitor's "reduce motion" setting for CSS animations too */
 @media (prefers-reduced-motion: reduce) {
+  /* Nothing to slide: the first text is simply there. */
+  .opening {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {

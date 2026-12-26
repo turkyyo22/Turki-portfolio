@@ -1,13 +1,12 @@
 "use client";
 
 import { ViewTransition } from "react";
-import { motion } from "framer-motion";
 
 import { askAssistant } from "@/lib/assistant/events";
 import { caseStudyTransition } from "@/lib/caseStudies";
 import { STACK } from "@/lib/caseStudies/sevenSeconds";
 import { scrollToId } from "@/lib/smoothScroll";
-import { EASE, Reveal, RisingWords } from "../motionKit";
+import { OpeningWords, Reveal } from "../motionKit";
 import AssemblingCv from "./AssemblingCv";
 
 export default function SevenHero({ copy, isRtl }) {
@@ -15,14 +14,14 @@ export default function SevenHero({ copy, isRtl }) {
     <>
       <header className="grid w-full items-center gap-10 pt-28 lg:min-h-[100svh] lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-8">
         <div>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="text-sm font-semibold uppercase tracking-widest text-cyan rtl:tracking-normal">
+          <p className="text-sm font-semibold uppercase tracking-widest text-cyan rtl:tracking-normal">
             {copy.eyebrow}
-          </motion.p>
+          </p>
           <h1 className="mt-4 text-balance text-4xl font-bold leading-[1.12] text-white sm:text-5xl xl:text-6xl xl:leading-[1.1] rtl:leading-[1.25]">
             <bdi className="mb-2 block bg-gradient-to-r from-cyan to-blue bg-clip-text py-1 text-xl text-transparent sm:text-2xl">{copy.name}</bdi>
-            <RisingWords text={copy.title} delay={0.1} />
+            <OpeningWords text={copy.title} />
           </h1>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5, ease: EASE }}>
+          <div className="opening">
             <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted md:text-lg">{copy.lead}</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <button
@@ -42,7 +41,7 @@ export default function SevenHero({ copy, isRtl }) {
                 {copy.ask}
               </button>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         <ViewTransition name={caseStudyTransition("cv-builder")} share="case-morph" default="none">

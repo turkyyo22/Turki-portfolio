@@ -8,7 +8,7 @@ import { caseStudyTransition } from "@/lib/caseStudies";
 import { REPO_URL } from "@/lib/caseStudies/munset";
 import { scrollToId } from "@/lib/smoothScroll";
 import MunsetLogo from "./MunsetLogo";
-import { EASE, RisingWords, SmallMotion } from "./motionKit";
+import { OpeningWords, SmallMotion } from "./motionKit";
 
 const secondaryButton =
   "inline-flex items-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-white/85 transition-all hover:border-cyan/50 hover:text-cyan active:scale-95";
@@ -27,25 +27,16 @@ export default function MunsetHero({ copy }) {
     <header ref={ref} className="relative flex min-h-[100svh] w-full items-center pb-24 pt-24 lg:pt-20">
       <motion.div style={{ y: drift, opacity: fade }} className="grid w-full items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div className="order-2 lg:order-1">
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="text-sm font-semibold uppercase tracking-widest text-cyan rtl:tracking-normal"
-          >
+          <p className="text-sm font-semibold uppercase tracking-widest text-cyan rtl:tracking-normal">
             {copy.eyebrow}
-          </motion.p>
+          </p>
           <h1 className="mt-4 text-balance text-4xl font-bold leading-[1.12] text-white sm:text-5xl lg:text-[3.3rem] lg:leading-[1.12] rtl:lg:text-6xl rtl:lg:leading-[1.12]">
             <span className="mb-2 block bg-gradient-to-r from-cyan to-blue bg-clip-text py-1 text-xl text-transparent sm:text-2xl rtl:bg-gradient-to-l">
               {copy.name}
             </span>
-            <RisingWords text={copy.title} delay={0.1} />
+            <OpeningWords text={copy.title} />
           </h1>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5, ease: EASE }}
-          >
+          <div className="opening">
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">{copy.lead}</p>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/60">{copy.note}</p>
 
@@ -78,7 +69,7 @@ export default function MunsetHero({ copy }) {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
         </div>
 
         <div className="order-1 flex justify-center lg:order-2">
