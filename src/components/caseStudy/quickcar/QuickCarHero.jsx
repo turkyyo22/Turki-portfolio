@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { askAssistant } from "@/lib/assistant/events";
 import { caseStudyTransition } from "@/lib/caseStudies";
 import { scrollToId } from "@/lib/smoothScroll";
-import { EASE, Reveal, RisingWords } from "../motionKit";
+import { OpeningWords, Reveal } from "../motionKit";
 import DriveScene from "./DriveScene";
 
 const STACK = ["HTML", "CSS", "JavaScript", "Firebase Auth", "Cloud Firestore"];
@@ -22,19 +22,14 @@ export default function QuickCarHero({ copy, isRtl }) {
     <>
       <header ref={ref} className="relative flex min-h-[100svh] w-full flex-col justify-between pt-24 lg:pt-28">
         <motion.div style={{ y: drift, opacity: fade }} className="my-auto pb-6 text-center">
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="text-sm font-semibold uppercase tracking-widest text-cyan rtl:tracking-normal"
-          >
+          <p className="text-sm font-semibold uppercase tracking-widest text-cyan rtl:tracking-normal">
             {copy.eyebrow}
-          </motion.p>
+          </p>
           <h1 className="mx-auto mt-4 max-w-5xl text-balance text-4xl font-bold leading-[1.12] text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.12] rtl:lg:text-6xl rtl:lg:leading-[1.15]">
             <bdi className="mb-2 block bg-gradient-to-r from-cyan to-blue bg-clip-text py-1 text-xl text-transparent sm:text-2xl">{copy.name}</bdi>
-            <RisingWords text={copy.title} delay={0.1} />
+            <OpeningWords text={copy.title} />
           </h1>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5, ease: EASE }}>
+          <div className="opening">
             <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted md:text-lg">{copy.lead}</p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <button
@@ -54,7 +49,7 @@ export default function QuickCarHero({ copy, isRtl }) {
                 <span aria-hidden="true">↓</span>
               </button>
             </div>
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* The road runs from one edge of the screen to the other. */}

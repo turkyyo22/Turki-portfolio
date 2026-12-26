@@ -51,6 +51,10 @@ export const viewport = {
 // restoration (and drop any #hash jump) so the page always starts at the top.
 const resetScrollOnReload = `(function(){try{var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;history.scrollRestoration="manual";if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);window.scrollTo(0,0);}catch(e){}})();`;
 
+// Blocks that appear as they are scrolled to start hidden and wait for a script.
+// Without JavaScript nothing would ever show them, so they are shown from the start.
+const showWithoutScripts = `[style*="opacity:0;"],[style$="opacity:0"]{opacity:1!important;transform:none!important}`;
+
 export default async function RootLayout({ children, params }) {
   const { lang } = await params;
   const bodyFont = lang === "ar" ? `${arabic.className} ${label.variable} antialiased` : `${label.variable} antialiased`;
@@ -63,6 +67,9 @@ export default async function RootLayout({ children, params }) {
     <html lang={lang} dir={directionOf(lang)} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: resetScrollOnReload + applySavedAccentScript }} />
+        <noscript>
+          <style dangerouslySetInnerHTML={{ __html: showWithoutScripts }} />
+        </noscript>
       </head>
       <body className={bodyFont}>
         <AccentKeeper lang={lang} />
