@@ -1,5 +1,5 @@
 // Model selection for the assistant. Override with the GEMINI_MODEL env var.
-export const DEFAULT_MODEL_ID = "gemini-2.5-flash";
+export const DEFAULT_MODEL_ID = "gemini-3.5-flash-lite";
 
 export function resolveModelId(env = process.env) {
   return (env.GEMINI_MODEL || "").trim() || DEFAULT_MODEL_ID;

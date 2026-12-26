@@ -119,7 +119,7 @@ describe("validateDraftPrompt", () => {
 
 describe("model settings", () => {
   it("defaults the model and honours GEMINI_MODEL", () => {
-    expect(resolveModelId({})).toBe("gemini-2.5-flash");
+    expect(resolveModelId({})).toBe("gemini-3.5-flash-lite");
     expect(resolveModelId({ GEMINI_MODEL: " gemini-3.5-flash " })).toBe("gemini-3.5-flash");
   });
 
