@@ -1,11 +1,11 @@
-import { BufferAttribute, BufferGeometry, Color, Euler, InstancedBufferAttribute, InstancedMesh, Matrix4, Quaternion, ShaderMaterial, Vector3 } from "three";
+import { BufferAttribute, BufferGeometry, Color, Euler, Group, InstancedBufferAttribute, InstancedMesh, Matrix4, Quaternion, ShaderMaterial, Vector3 } from "three";
 
 import { FOG, LIGHTING, NOISE, OUTPUT } from "./shaders";
 
 // The building kit: every solid piece of the city (walls, towers, cornices,
 // awnings, tanks, railings, kerbs, road paint, benches…) is an instance of one of
-// a few shapes below, drawn by one shared material. Each shape is a single
-// instanced mesh, so the whole city is about ten draw calls however many
+// a few shapes below, drawn by one of three materials (see GROUPS). Each shape is
+// a single instanced mesh per material, so the whole city is a few dozen draw calls however many
 // buildings it has.
 //
 // A piece is placed by its base centre (x, y, z), its size (w across, h up,
@@ -980,6 +980,7 @@ void main() {
   sOpen = top || bottom || vSize.y < 2.0 ? 1.0 : 0.7 + 0.3 * smoothstep(0.0, 1.1, m.y);
   float alpha = 1.0;
 
+#ifdef SURFACES
   if (style == 5) {
     // Light. Pattern 1: an old tube that stutters now and then.
     float stutter = pattern == 1 ? step(0.92, hash21(vec2(floor(uTime * 9.0), seed))) : 0.0;
@@ -1036,7 +1037,9 @@ void main() {
     alpha = max(bars, rails);
     sRough = 0.45;
     sMetal = 0.9;
-  } else if (top && (style <= 2 || style == 13)) {
+  } else
+#endif
+  if (top && (style <= 2 || style == 13)) {
     // A flat roof: strips of dark felt lapped over each other, gravel, a few puddles.
     float seams = (1.0 - smoothstep(0.02, 0.02 + groundPixel, abs(fract(ground.x * 0.4) - 0.5) / 0.4)) * resolved(groundPixel, 0.06);
     float gravel = noise21(ground * 14.0);
@@ -1049,10 +1052,15 @@ void main() {
     sHeight = gravel * 0.004 * resolved(groundPixel, 0.07) * (1.0 - puddle);
   } else if (bottom) {
     sAlbedo = vTint * 0.3;
+#ifdef FACADES
   } else if (style == 0 || style == 1) {
     facade(pattern, style == 1, n);
+#endif
+#ifdef PANES
   } else if (style == 2) {
     curtainWall(n);
+#endif
+#ifdef SURFACES
   } else if (style == 3 || style == 13) {
     vec2 at = top ? ground : m;
     float span = top ? groundPixel : gSpan;
@@ -1188,6 +1196,8 @@ void main() {
     sAlbedo = vTint * (0.75 + 0.35 * hash21(vec2(plank, seed))) * (0.85 + 0.3 * grain) * (1.0 - 0.6 * gap);
     sHeight = -gap * 0.006 + grain * 0.002;
     sRough = 0.75;
+#endif
+#ifdef PANES
   } else if (style == 18) {
     // A backlit panel: bands of colour and lines of lettering.
     vec2 extent = vec2(max(vFacade.z, 0.1), max(vSize.y, 0.1));
@@ -1246,6 +1256,7 @@ void main() {
         sMetal = mix(sMetal, solid * 0.8, opening);
       }
     }
+#endif
   }
 
   if (alpha < 1.0) {
@@ -1268,13 +1279,25 @@ void main() {
 }
 `;
 
+// The styles, in the groups they are drawn in. One program for every style took a
+// graphics card about six seconds to prepare on its own; three smaller ones are
+// quick, and are prepared side by side. The names are switches in the shader above.
+const GROUPS = ["FACADES", "PANES", "SURFACES"];
+const PANE_STYLES = new Set([STYLE.glass, STYLE.lightbox, STYLE.smoked, STYLE.entrance]);
+
+/** The group a style is drawn in. */
+export function groupOf(style) {
+  if (style === STYLE.wall || style === STYLE.shop) return "FACADES";
+  return PANE_STYLES.has(style) ? "PANES" : "SURFACES";
+}
+
 /**
- * The one material every piece of the kit is drawn with. `low` skips the rooms
+ * The material the pieces of one group (see GROUPS) are drawn with. `low` skips the rooms
  * behind windows, the relief of surfaces and the finer lighting; `coverage`
  * smooths the gaps in railings where the picture is drawn with multisampling.
  */
-export function createKitMaterial(shared, { low = false, coverage = false } = {}) {
-  const defines = {};
+export function createKitMaterial(shared, group, { low = false, coverage = false } = {}) {
+  const defines = { [group]: "" };
   if (low) defines.LOW = "";
   if (coverage) defines.COVERAGE = "";
   return new ShaderMaterial({
@@ -1292,10 +1315,10 @@ export function createKitMaterial(shared, { low = false, coverage = false } = {}
 const SOLID_STYLES = new Set([STYLE.wall, STYLE.shop, STYLE.glass, STYLE.plain]);
 
 /**
- * Collects pieces, then builds one instanced mesh per shape. `add` takes:
+ * Collects pieces, then builds one instanced mesh per shape and material. `add` takes:
  * x, y, z (the base centre), w, h, d (size), turn (around the vertical axis),
  * tilt (around the piece's own x axis), style, seed, lit, pattern, color.
- * `mesh` adds a shape of its own (see ringShape), drawn with the same material.
+ * `mesh` adds a shape of its own (see ringShape), drawn with the same materials.
  */
 export function createKit({ scene, shared, low = false, coverage = false }) {
   const lists = new Map(Object.keys(SHAPES).map((part) => [part, []]));
@@ -1308,7 +1331,20 @@ export function createKit({ scene, shared, low = false, coverage = false }) {
   const scale = new Vector3();
   const black = new Color(0, 0, 0);
 
+  const materials = Object.fromEntries(GROUPS.map((group) => [group, createKitMaterial(shared, group, { low, coverage })]));
+  const materialOf = (style) => materials[groupOf(style)];
+
   const kit = {
+    /** One small piece in each material, so the graphics card can prepare them before the city is laid out. */
+    sample() {
+      const group = new Group();
+      const geometry = SHAPES[PART.flat](low);
+      geometry.setAttribute("aLook", new InstancedBufferAttribute(new Float32Array(4), 4));
+      geometry.setAttribute("aTint", new InstancedBufferAttribute(new Float32Array(3), 3));
+      for (const material of Object.values(materials)) group.add(new InstancedMesh(geometry, material, 1));
+      return group;
+    },
+
     add(part, { x = 0, y = 0, z = 0, w = 1, h = 1, d = 1, turn = 0, tilt = 0, style = STYLE.plain, seed = 0, lit = 0, pattern = 0, color = black }) {
       if (!(w > 0 && h > 0 && d > 0)) return;
       lists.get(part).push(x, y, z, w, h, d, turn, tilt, style, seed, lit, pattern, color.r, color.g, color.b);
@@ -1335,35 +1371,37 @@ export function createKit({ scene, shared, low = false, coverage = false }) {
     },
 
     build() {
-      const material = createKitMaterial(shared, { low, coverage });
       const meshes = [];
       for (const [part, list] of lists) {
-        const count = list.length / 15;
-        if (count === 0) continue;
-        const geometry = SHAPES[part](low);
-        const look = new Float32Array(count * 4);
-        const tint = new Float32Array(count * 3);
-        const mesh = new InstancedMesh(geometry, material, count);
-        for (let i = 0; i < count; i += 1) {
-          const o = i * 15;
-          euler.set(list[o + 7], list[o + 6], 0);
-          rotation.setFromEuler(euler);
-          matrix.compose(position.set(list[o], list[o + 1], list[o + 2]), rotation, scale.set(list[o + 3], list[o + 4], list[o + 5]));
-          mesh.setMatrixAt(i, matrix);
-          look.set([list[o + 8], list[o + 9], list[o + 10], list[o + 11]], i * 4);
-          tint.set([list[o + 12], list[o + 13], list[o + 14]], i * 3);
+        for (const group of GROUPS) {
+          // Where in the list each piece of this group starts.
+          const pieces = [];
+          for (let o = 0; o < list.length; o += 15) if (groupOf(list[o + 8]) === group) pieces.push(o);
+          if (pieces.length === 0) continue;
+          const geometry = SHAPES[part](low);
+          const look = new Float32Array(pieces.length * 4);
+          const tint = new Float32Array(pieces.length * 3);
+          const mesh = new InstancedMesh(geometry, materialOf(list[pieces[0] + 8]), pieces.length);
+          pieces.forEach((o, i) => {
+            euler.set(list[o + 7], list[o + 6], 0);
+            rotation.setFromEuler(euler);
+            matrix.compose(position.set(list[o], list[o + 1], list[o + 2]), rotation, scale.set(list[o + 3], list[o + 4], list[o + 5]));
+            mesh.setMatrixAt(i, matrix);
+            look.set([list[o + 8], list[o + 9], list[o + 10], list[o + 11]], i * 4);
+            tint.set([list[o + 12], list[o + 13], list[o + 14]], i * 3);
+          });
+          geometry.setAttribute("aLook", new InstancedBufferAttribute(look, 4));
+          geometry.setAttribute("aTint", new InstancedBufferAttribute(tint, 3));
+          mesh.frustumCulled = false;
+          scene.add(mesh);
+          meshes.push(mesh);
         }
-        geometry.setAttribute("aLook", new InstancedBufferAttribute(look, 4));
-        geometry.setAttribute("aTint", new InstancedBufferAttribute(tint, 3));
-        mesh.frustumCulled = false;
-        scene.add(mesh);
-        meshes.push(mesh);
       }
       for (const single of singles) {
         const { geometry } = single;
         geometry.setAttribute("aLook", new InstancedBufferAttribute(new Float32Array(single.look), 4));
         geometry.setAttribute("aTint", new InstancedBufferAttribute(new Float32Array(single.tint), 3));
-        const mesh = new InstancedMesh(geometry, material, 1);
+        const mesh = new InstancedMesh(geometry, materialOf(single.look[0]), 1);
         euler.set(0, single.turn, 0);
         rotation.setFromEuler(euler);
         mesh.setMatrixAt(0, matrix.compose(position.set(single.x, single.y, single.z), rotation, scale.set(1, 1, 1)));

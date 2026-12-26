@@ -233,21 +233,20 @@ export default function ExploreHud({
       <div ref={bubbleRef} className="pointer-events-none fixed left-0 top-0 z-20 will-change-transform" style={{ transform: "translate3d(-999px, -999px, 0)" }}>
         {/* Centred above the point it is moved to; the line itself pops in from its bottom edge. */}
         <div aria-live="polite" aria-atomic="true" className="-translate-x-1/2 -translate-y-full">
-          <AnimatePresence mode="wait">
-            {line?.text && (
-              <motion.p
-                key={line.id}
-                initial={{ opacity: 0, scale: 0.92 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.18 }}
-                className="w-max max-w-[min(280px,calc(100vw-24px))] origin-bottom rounded-2xl border border-cyan/30 bg-[#050A15]/85 px-3.5 py-2.5 text-[13px] leading-snug text-white shadow-[0_0_18px_rgb(var(--accent-cyan-rgb)/0.18)] backdrop-blur-md"
-              >
-                <span className="mb-0.5 block font-label text-[11px] font-medium uppercase tracking-wider text-cyan rtl:text-xs rtl:tracking-normal">{dict.guide.name}</span>
-                {line.text}
-              </motion.p>
-            )}
-          </AnimatePresence>
+          {/* A new line replaces the old one at once. Waiting for the old one to fade out first
+              left the robot stuck on one line on slow phones. */}
+          {line?.text && (
+            <motion.p
+              key={line.id}
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.18 }}
+              className="w-max max-w-[min(280px,calc(100vw-24px))] origin-bottom rounded-2xl border border-cyan/30 bg-[#050A15]/85 px-3.5 py-2.5 text-[13px] leading-snug text-white shadow-[0_0_18px_rgb(var(--accent-cyan-rgb)/0.18)] backdrop-blur-md"
+            >
+              <span className="mb-0.5 block font-label text-[11px] font-medium uppercase tracking-wider text-cyan rtl:text-xs rtl:tracking-normal">{dict.guide.name}</span>
+              {line.text}
+            </motion.p>
+          )}
         </div>
       </div>
 

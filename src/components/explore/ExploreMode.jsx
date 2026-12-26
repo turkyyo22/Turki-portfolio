@@ -102,6 +102,19 @@ function showStopInAddress(slug) {
  * the visitor in (with sound, or without), and draws the controls, the robot's
  * lines and the project details on top of the city.
  */
+// The steps of building the city come in jumps, with waits between them. The bar
+// keeps gliding toward the next step meanwhile. It is moved by the browser itself,
+// so it doesn't stop while the page is busy building.
+const PREPARING_FROM = 0.8;
+function barStyle(progress) {
+  if (progress === null) return { transform: "scaleX(0)" };
+  let to = Math.max(progress, 0.06);
+  let seconds = 0.6;
+  if (progress === 0) [to, seconds] = [0.14, 4];
+  else if (progress < 1) [to, seconds] = progress >= PREPARING_FROM ? [0.98, 6] : [progress + 0.1, 1.2];
+  return { transform: `scaleX(${to})`, transition: `transform ${seconds}s cubic-bezier(0.2, 0.6, 0.3, 1)` };
+}
+
 export default function ExploreMode({ lang, dict, city }) {
   const device = useSyncExternalStore(subscribe, readDevice, noDevice);
   const [chosenQuality, setChosenQuality] = useState(null);
@@ -514,7 +527,7 @@ export default function ExploreMode({ lang, dict, city }) {
           >
             <Loader label={dict.loading.title} />
             <div className="h-1 w-56 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-              <div className="h-full rounded-full bg-gradient-to-r from-cyan to-blue transition-[width] duration-300 rtl:bg-gradient-to-l" style={{ width: `${Math.round(progress * 100)}%` }} />
+              <div className="h-full rounded-full bg-gradient-to-r from-cyan to-blue ltr:origin-left rtl:origin-right rtl:bg-gradient-to-l" style={barStyle(started ? progress : null)} />
             </div>
             <Link href={`/${lang}`} className="text-sm font-semibold text-white/60 underline decoration-white/20 underline-offset-4 transition-colors hover:text-cyan">
               {dict.loading.skip}

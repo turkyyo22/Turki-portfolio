@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { SHOP_HEIGHT, shopsOf } from "./kit";
+import { SHOP_HEIGHT, STYLE, createKitMaterial, groupOf, shopsOf } from "./kit";
 
 describe("shopsOf", () => {
   it("splits a front into shops side by side, none wider than the material draws them", () => {
@@ -29,5 +29,20 @@ describe("shopsOf", () => {
     expect(shut / shops.length).toBeLessThan(0.4);
     expect(new Set(shops.map((shop) => shop.neon)).size).toBe(5);
     expect(SHOP_HEIGHT).toBeGreaterThan(3);
+  });
+});
+
+describe("groupOf", () => {
+  // The part of the shader a group switches on: the code between its #ifdef and #endif lines.
+  const drawnBy = (group) => {
+    const { fragmentShader } = createKitMaterial({}, group);
+    const parts = fragmentShader.split(`#ifdef ${group}\n`).slice(1);
+    return parts.map((part) => part.split("\n#endif")[0]).join("\n");
+  };
+
+  it("draws every style with the material whose shader knows it", () => {
+    for (const [name, style] of Object.entries(STYLE)) {
+      expect(drawnBy(groupOf(style)), name).toMatch(new RegExp(`style == ${style}\\b`));
+    }
   });
 });

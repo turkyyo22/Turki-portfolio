@@ -200,7 +200,9 @@ void main() {
     // Headlamps on the road: two beams that widen and fade, brightest a few metres ahead.
     float aside = abs(p.x) * 2.0;
     float spread = 0.22 + vUv.y * 0.42;
-    float beam = pow(clamp(vUv.y, 0.0, 1.0), 0.7) * pow(1.0 - vUv.y, 1.8) * 3.2 * (1.0 - smoothstep(spread, spread + 0.3, aside));
+    // Along the very edge vUv can lie just past 1, and a power of a negative number
+    // is a broken pixel: it showed as a thin black line across the road.
+    float beam = pow(clamp(vUv.y, 0.0, 1.0), 0.7) * pow(clamp(1.0 - vUv.y, 0.0, 1.0), 1.8) * 3.2 * (1.0 - smoothstep(spread, spread + 0.3, aside));
     color = uHead * beam * 0.14;
   } else if (part == ${BEAM.tailPool}) {
     color = uTail * round * round * 0.22;
