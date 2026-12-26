@@ -21,8 +21,8 @@ describe("parsePrompt", () => {
   it("finds the default prompt's sections, including the ones the owner named", () => {
     const labels = parsePrompt(DEFAULT_PROMPT).sections.map((section) => section.label);
     expect(labels[0]).toBe("Introduction");
-    expect(labels).toEqual(expect.arrayContaining(["نقاط الضعف", "عن هذا النظام (الموقع)", "أسلوب الرد", "نقاط القوة", "معلومات أساسية"]));
-    expect(labels).toHaveLength(9);
+    expect(labels).toEqual(expect.arrayContaining(["نقاط الضعف", "عن هذا النظام (الموقع)", "أسلوب الرد", "خفة الدم", "نقاط القوة", "معلومات أساسية"]));
+    expect(labels).toHaveLength(10);
   });
 
   it("gives stable ids and ignores #### sub-headings", () => {
