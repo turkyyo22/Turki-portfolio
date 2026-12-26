@@ -31,6 +31,9 @@ export const LOADERS = {
 
 export const markMessageRead = (id) => updateDoc(doc(db, "messages", id), { isRead: true });
 
+/** Removes a visitor's message for good. */
+export const deleteMessage = (id) => deleteDoc(doc(db, "messages", id));
+
 /**
  * Adds or updates a log. A new picture is made smaller in the browser, then
  * uploaded through the server (which holds the imgbb key). If the upload fails,

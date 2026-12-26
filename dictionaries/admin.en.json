@@ -111,7 +111,11 @@
     "reply": "Reply by email",
     "unread": "Unread",
     "back": "All messages",
-    "pick": "Pick a message to read it."
+    "pick": "Pick a message to read it.",
+    "confirmDelete": "Delete the message from “{name}”?",
+    "confirmDeleteText": "Its name, email and text are removed for good. This can't be undone.",
+    "deleted": "Message deleted.",
+    "deleteFailed": "The message wasn't deleted. Try again."
   },
   "logs": {
     "title": "System logs",

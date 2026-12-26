@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 
+import PrivacyNote from "@/components/PrivacyNote";
 import SectionHeading from "@/components/SectionHeading";
 import { createDocument } from "@/lib/firestore/rest";
 
@@ -26,7 +27,7 @@ function lastSentAt() {
   }
 }
 
-export default function Contact({ dict, socials }) {
+export default function Contact({ lang, dict, socials }) {
   const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
   const [status, setStatus] = useState("idle"); // idle | sending | sent
   const [error, setError] = useState("");
@@ -160,6 +161,7 @@ export default function Contact({ dict, socials }) {
                   </>
                 )}
               </button>
+              <PrivacyNote lang={lang} copy={dict.privacy} />
             </form>
           )}
         </motion.div>

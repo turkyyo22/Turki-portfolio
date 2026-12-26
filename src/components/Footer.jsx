@@ -25,7 +25,7 @@ export default function Footer({ dict, lang }) {
         </p>
 
         {/* حالة النظام والإصدار */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-2 whitespace-nowrap min-[360px]:gap-3 sm:gap-6">
           <div className="flex items-center gap-2 group cursor-default">
             {/* النقطة النابضة */}
             <span className="w-2 h-2 rounded-full bg-cyan animate-pulse shadow-[0_0_8px_rgb(var(--accent-cyan-rgb))]"></span>
@@ -37,6 +37,12 @@ export default function Footer({ dict, lang }) {
           {/* فاصل زجاجي */}
           <div className="w-[1px] h-4 bg-white/10"></div>
           
+          <Link href={`/${lang}/privacy`} className="font-label text-xs text-muted underline-offset-4 transition-colors hover:text-cyan hover:underline rtl:text-sm">
+            {dict.privacy}
+          </Link>
+
+          <div className="w-[1px] h-4 bg-white/10"></div>
+
           {/* The version number doubles as a quiet link to the admin sign-in. */}
           <Link
             href={`/${lang}/admin`}

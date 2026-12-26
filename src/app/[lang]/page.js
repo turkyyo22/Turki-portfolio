@@ -64,11 +64,11 @@ export default async function Home({ params }) {
       />
 
       <main id="main" tabIndex={-1} className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-4 pb-8 pt-24 outline-none sm:px-8">
-        <Hero dict={heroDict} lang={lang} cvAvailable={cv.available} />
+        <Hero dict={heroDict} lang={lang} cvAvailable={cv.available} chatPrivacy={dict.assistant.privacy} />
         <ProjectsSection dict={dict.projects} lang={lang} posts={posts} />
         <ResumeSection dict={dict.resume} cv={cv} />
         <TechStack dict={dict.tech} lang={lang} skills={skills} />
-        <Contact dict={dict.contact} socials={socials} />
+        <Contact lang={lang} dict={dict.contact} socials={socials} />
       </main>
 
       <Footer dict={dict.footer} lang={lang} />
