@@ -12,6 +12,7 @@ import {
 } from "framer-motion";
 
 import CoreBot from "@/components/assistant/CoreBot";
+import PrivacyNote from "@/components/PrivacyNote";
 import { askAssistant } from "@/lib/assistant/events";
 import { ASSISTANT_LIMITS } from "@/lib/assistant/limits";
 
@@ -70,7 +71,7 @@ function toDecks(questions) {
  * with the light and the robot's eyes following. These effects only move with
  * the visitor's own mouse or scrolling, so they stay on with reduced motion.
  */
-export default function AskAiCard({ dict, lang }) {
+export default function AskAiCard({ dict, lang, privacy }) {
   const [question, setQuestion] = useState("");
   const [deckIndex, setDeckIndex] = useState(0);
   const frameRef = useRef(null);
@@ -261,6 +262,7 @@ export default function AskAiCard({ dict, lang }) {
                 {dict.send}
               </button>
             </form>
+            <PrivacyNote lang={lang} copy={privacy} className="mt-3 text-start" />
 
             <div className="mt-5 min-h-[10.75rem]" style={depth(24)}>
               <AnimatePresence mode="wait" initial>

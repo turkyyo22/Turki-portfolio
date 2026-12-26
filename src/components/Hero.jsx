@@ -12,7 +12,7 @@ import { scrollToId } from "@/lib/smoothScroll";
 const secondaryButton =
   "inline-flex items-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-white/85 transition-all hover:border-cyan/50 hover:text-cyan active:scale-95 disabled:opacity-50";
 
-export default function Hero({ dict, lang, cvAvailable }) {
+export default function Hero({ dict, lang, cvAvailable, chatPrivacy }) {
   const [isDownloading, setIsDownloading] = useState(false);
   const fromStart = lang === "ar" ? 40 : -40;
 
@@ -112,7 +112,7 @@ export default function Hero({ dict, lang, cvAvailable }) {
         transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
         className="w-full max-w-md lg:justify-self-end"
       >
-        <AskAiCard dict={dict.aiCard} lang={lang} />
+        <AskAiCard dict={dict.aiCard} lang={lang} privacy={chatPrivacy} />
       </motion.div>
     </section>
   );

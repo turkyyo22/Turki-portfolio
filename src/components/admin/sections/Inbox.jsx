@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 
-import { markMessageRead } from "@/lib/adminContent";
+import { deleteMessage, markMessageRead } from "@/lib/adminContent";
 import { formatDay } from "@/lib/adminDrafts";
+import { format } from "@/lib/i18n";
 import { useAdminText } from "../AdminText";
 import Button from "../ui/Button";
 import { useFeedback } from "../ui/Feedback";
@@ -13,7 +14,7 @@ import Tape from "../ui/Tape";
 /** Messages from the contact form: the list, and the one being read beside it (or in its place on phones). */
 export default function Inbox({ content }) {
   const { lang, t, errorText } = useAdminText();
-  const { toast } = useFeedback();
+  const { toast, confirm } = useFeedback();
   const [openId, setOpenId] = useState(null);
   const messages = content.data.messages;
   const open = messages.find((message) => message.id === openId);
@@ -25,6 +26,22 @@ export default function Inbox({ content }) {
     } catch (error) {
       console.error("Marking the message failed:", error);
       toast(errorText(error, { document: "messages" }), "danger");
+    }
+  };
+
+  const remove = async (message) => {
+    const question = { title: format(t.inbox.confirmDelete, { name: message.name || message.email }), text: t.inbox.confirmDeleteText, action: t.common.delete, danger: true };
+    if (!(await confirm(question))) return;
+    try {
+      await deleteMessage(message.id);
+      setOpenId((current) => (current === message.id ? null : current));
+      content.set("messages", (current) => current.filter((item) => item.id !== message.id));
+      toast(t.inbox.deleted);
+      // The button that was pressed is gone with the message.
+      document.getElementById("backstage-main")?.focus({ preventScroll: true });
+    } catch (error) {
+      console.error("Deleting the message failed:", error);
+      toast(t.inbox.deleteFailed, "danger");
     }
   };
 
@@ -87,6 +104,9 @@ export default function Inbox({ content }) {
                   <a href={`mailto:${open.email}`} className="inline-flex min-h-10 items-center rounded-md border border-edge px-4 text-sm font-medium transition-colors hover:border-ink">
                     {t.inbox.reply}
                   </a>
+                  <Button look="quiet" icon="delete" onClick={() => remove(open)} className="ms-auto hover:!bg-danger/10 hover:!text-danger">
+                    {t.common.delete}
+                  </Button>
                 </div>
               </article>
             ) : (

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 
 import { ASSISTANT_LIMITS } from "@/lib/assistant/limits";
 import { directionOf } from "@/lib/i18n";
+import PrivacyNote from "../PrivacyNote";
 import ChatMessage from "./ChatMessage";
 import CoreBot from "./CoreBot";
 
@@ -105,7 +106,7 @@ export default function ChatPanel({ lang, dict, messages, isLoading, suggestions
         )}
       </div>
 
-      <form onSubmit={submit} className="flex gap-2 border-t border-white/10 bg-black/30 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <form onSubmit={submit} className="flex gap-2 border-t border-white/10 bg-black/30 px-3 pb-2 pt-3">
         <label htmlFor="assistant-input" className="sr-only">
           {dict.placeholder}
         </label>
@@ -131,6 +132,7 @@ export default function ChatPanel({ lang, dict, messages, isLoading, suggestions
           </svg>
         </button>
       </form>
+      <PrivacyNote lang={lang} copy={dict.privacy} className="bg-black/30 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]" />
     </motion.section>
   );
 }

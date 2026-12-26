@@ -126,6 +126,11 @@
       "linkedin": "LinkedIn",
       "email": "Email",
       "phone": "Call"
+    },
+    "privacy": {
+      "text": "I use your details only to read and answer your message.",
+      "link": "Privacy",
+      "newTab": "(opens in a new tab)"
     }
   },
   "assistant": {
@@ -162,6 +167,11 @@
       "empty_response": "I couldn't generate an answer. Please try again.",
       "message_too_long": "That message is too long. Please shorten it.",
       "default": "Something went wrong. Please try again."
+    },
+    "privacy": {
+      "text": "T.A can make mistakes. Your questions go to Google's Gemini, so please keep private details out.",
+      "link": "Privacy",
+      "newTab": "(opens in a new tab)"
     }
   },
   "explore": {
@@ -334,7 +344,8 @@
     "copyright": "© 2026 Turki Aloufi. All rights reserved.",
     "status": "System Status: Online",
     "version": "v{version}",
-    "admin": "Admin sign-in"
+    "admin": "Admin sign-in",
+    "privacy": "Privacy"
   },
   "notFound": {
     "title": "This page doesn't exist",
@@ -349,5 +360,56 @@
       "Turki says it's a typo. I say it ran away.",
       "Poking me won't bring it back. But I admire your persistence."
     ]
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy | Turki Aloufi",
+      "description": "What this site keeps about you, where it goes, and how to have it deleted. In plain words."
+    },
+    "back": "Back to the home page",
+    "switchLanguage": "Switch to Arabic",
+    "eyebrow": "Privacy",
+    "title": "What happens to your data here",
+    "lead": "A short page in plain words: what the site keeps, where it goes, and how to have it deleted.",
+    "says": "T.A says:",
+    "remark": "I forget our whole chat when you leave the page. It's not rudeness, it's privacy.",
+    "whereLabel": "Where it goes",
+    "keepLabel": "How long it stays",
+    "items": {
+      "message": {
+        "title": "The message you send me",
+        "text": "The contact form saves your name, your email, your message and the time you sent it. I use them only to read your message and answer you.",
+        "where": "A Google Firebase database. I'm the only one who can read the messages through the site.",
+        "keep": "Until I delete it, or you ask me to."
+      },
+      "chat": {
+        "title": "Your chat with T.A",
+        "text": "Each question goes to Google's Gemini together with the recent part of your chat, so it can answer. Google handles it under its own terms and may use it to improve its services, so please don't type private details. T.A can also get things wrong.",
+        "where": "Google's Gemini, through this site's server.",
+        "keep": "This site doesn't save it, and it disappears when you leave the page. Google follows its own terms."
+      },
+      "device": {
+        "title": "What your browser remembers",
+        "text": "The colour you picked, your 3D City choices and last stop there, whether T.A has already greeted you, and when you last sent a message, so the form can ask you to wait a minute.",
+        "where": "Nowhere. It stays on your device.",
+        "keep": "Until you clear this site's data in your browser."
+      },
+      "visit": {
+        "title": "What any visit leaves behind",
+        "text": "As with any website, the companies that run it receive technical details such as your IP address. The site also counts chat questions per address to stop abuse.",
+        "where": "Vercel, which hosts the site, and Google, which stores its content.",
+        "keep": "The question count is only held in the server's memory for a while. The rest follows each company's policy."
+      }
+    },
+    "neverTitle": "What you won't find here",
+    "never": [
+      "No ads",
+      "No visitor tracking",
+      "No selling your data"
+    ],
+    "askTitle": "Want your message deleted?",
+    "askText": "Write to me from the same email you used, and I'll delete it. Questions about this page are welcome too.",
+    "askCta": "Write to me",
+    "updated": "Last updated: 26 December 2026"
   }
 }
